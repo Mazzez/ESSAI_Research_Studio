@@ -1,0 +1,269 @@
+% Analyse des 5 forces de Porter — ESSAI Research Studio (version noir et blanc)
+% À compiler avec LuaLaTeX (sur Overleaf : Menu > Paramètres > Compilateur > LuaLaTeX).
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[bidi=basic, french]{babel}
+\babelprovide[import]{arabic}
+\babelfont[arabic]{rm}[Renderer=HarfBuzz]{DejaVu Sans}
+\frenchsetup{og=«, fg=»}
+
+\usepackage[a4paper, top=2cm, bottom=2.3cm, left=2.2cm, right=2.2cm, footskip=1cm]{geometry}
+\usepackage{microtype}
+\usepackage{array, longtable, booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr, lastpage}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Analyse des 5 forces de Porter — ESSAI Research Studio},
+            pdfauthor={Chouchene Ibtihel, Dhaouadi Ela, Ben Hamad Bacem, Mazzez Mohamed Amine}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\urlstyle{same}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize ESSAI Learning · Analyse des 5 forces de Porter · ESSAI Research Studio}
+\fancyfoot[R]{\footnotesize \thepage\,/\,\pageref{LastPage}}
+
+% Intensité d'une force : noir = forte, blanc encadré = moyenne
+\newtcbox{\pilnoire}{on line, colback=black, colupper=white, boxrule=0pt, arc=5pt, boxsep=0pt,
+  left=4pt, right=4pt, top=1.5pt, bottom=1.5pt, fontupper=\small\bfseries}
+\newtcbox{\pilblanche}{on line, colback=white, colframe=black, boxrule=0.6pt, arc=5pt, boxsep=0pt,
+  left=4pt, right=4pt, top=1.5pt, bottom=1.5pt, fontupper=\small\bfseries}
+
+% Titre d'une force : numéro blanc sur fond noir
+\newcommand{\force}[2]{%
+  \tcbox[on line, colback=black, colupper=white, boxrule=0pt, arc=1.5pt,
+    left=3pt, right=3pt, top=1pt, bottom=1pt]{\textbf{#1}}\enspace\textbf{#2}}
+
+% Tableau d'une force. Le titre et la phrase du cours sont dans l'en-tête du tableau :
+% ils ne restent jamais seuls en bas d'une page. La ligne « Intensité » est collée à la
+% dernière ligne du tableau (\\* puis un trait sans coupure possible). Le tableau peut
+% continuer sur la page suivante (l'en-tête des colonnes est alors répété).
+\newcommand{\finTableau}{\noalign{\nobreak\vskip\aboverulesep\hrule height\heavyrulewidth
+  \nobreak\vskip 2mm}}
+\setlength{\LTpre}{5mm}
+\setlength{\LTpost}{2mm}
+\newenvironment{tableau}[4]{%
+  \def\intensiteTableau{#4}%
+  \small\renewcommand{\arraystretch}{1.25}%
+  \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.44\linewidth}
+                     >{\raggedright\arraybackslash}p{0.38\linewidth}
+                     >{\centering\arraybackslash}p{0.12\linewidth}@{}}
+  \multicolumn{3}{@{}l}{\large\force{#1}{#2}} \\[1.5mm]
+  \multicolumn{3}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.94\linewidth+4\tabcolsep\relax}@{}}%
+    {\footnotesize\itshape #3} \\[2mm]
+  \toprule
+  \textbf{Fait} & \textbf{Effet sur Research Studio} & \textbf{O / M} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Fait} & \textbf{Effet sur Research Studio} & \textbf{O / M} \\
+  \midrule
+  \endhead
+}{%
+  \finTableau
+  \multicolumn{3}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.94\linewidth+4\tabcolsep\relax}@{}}%
+    {\intensiteTableau} \\
+  \end{longtable}}
+
+\tcbset{carte/.style={colback=white, colframe=black, boxrule=0.6pt, arc=2pt,
+  colbacktitle=black, coltitle=white, fonttitle=\bfseries, left=4pt, right=4pt}}
+
+\begin{document}
+
+
+{\small\scshape ESSAI Learning · Document 04}\par\vspace{1mm}
+{\LARGE\bfseries Analyse des 5 forces de Porter —\\ ESSAI Research Studio\par}\vspace{1.5mm}
+{\large Management des organisations (2A) — Parcours 1 : ESSAI Learning\par}\vspace{2.5mm}
+{\small
+\textbf{Équipe :} Chouchene Ibtihel · Dhaouadi Ela · Ben Hamad Bacem · Mazzez Mohamed Amine\\
+\textbf{Enseignante :} Mme Lilia Trabelsi Masmoudi\\
+\textbf{Date :} 19 novembre 2026\par}
+\vspace{1mm}\noindent\rule{\linewidth}{0.8pt}\par
+{\small\itshape Étape 1 de la méthode du cours, suite du PESTEL. Suite : diagnostic interne, puis SWOT.\par}
+
+\section{Le cadre}
+\begin{itemize}[leftmargin=*, itemsep=3pt, topsep=4pt]
+  \item \textbf{Le but (cours, chapitre 3) :} étudier le \textbf{micro-environnement} de Research Studio, c'est-à-dire les acteurs proches qui agissent sur lui. Au centre : l'\textbf{intensité de la concurrence}. Autour : les \textbf{produits de substitution}, les \textbf{nouveaux entrants}, le \textbf{pouvoir des fournisseurs} et le \textbf{pouvoir des clients}. On en tire des \textbf{opportunités (O)} et des \textbf{menaces (M)} pour le SWOT.
+  \item \textbf{Le marché :} l'aide à l'étude et à la recherche pour les élèves et les enseignants de l'ESSAI : trouver et comprendre le bon cours, le bon livre, le bon article, et la bonne personne à contacter (alumni).
+  \item \textbf{Une particularité :} Research Studio est \textbf{gratuit} et interne à l'école. La pression ne porte donc pas sur le prix, mais sur l'\textbf{usage} : les élèves l'adoptent, ou l'ignorent.
+  \item \textbf{Comment lire les tableaux :} comme dans le PESTEL, un fait daté et sourcé $\rightarrow$ son effet sur Research Studio $\rightarrow$ O ou M, avec son poids (\textbf{fort}, \textbf{moyen} ou \textbf{faible}). Chaque force se termine par son \textbf{intensité}. Règle du cours : plus les forces sont fortes, moins le marché est attractif.
+\end{itemize}
+
+\section{Les cinq forces}
+
+\begin{center}
+\begin{tikzpicture}[
+  force/.style={draw=black, line width=0.8pt, rounded corners=4pt, fill=white, minimum height=1.6cm},
+  pilN/.style={fill=black, text=white, rounded corners=5pt, font=\small\bfseries, inner xsep=5pt, inner ysep=2.5pt},
+  pilB/.style={draw=black, line width=0.6pt, fill=white, rounded corners=5pt, font=\small\bfseries,
+               inner xsep=5pt, inner ysep=2.5pt},
+  fleche/.style={-{Stealth[length=3.2mm, width=2.6mm]}, line width=1.1pt, shorten <=2pt, shorten >=3pt}]
+  % Au centre : la concurrence
+  \node[fill=black, rounded corners=5pt, minimum width=4.8cm, minimum height=2.5cm] (C) at (0,0) {};
+  \node[text=white, font=\Large\bfseries] at ([yshift=6.5mm]C.center) {Concurrence};
+  \node[text=white, font=\footnotesize] at ([yshift=0.3mm]C.center) {entre les outils d'aide à l'étude};
+  \node[pilN, draw=white, line width=0.6pt] at ([yshift=-6.5mm]C.center) {intensité forte};
+  % Les quatre forces autour (noir = intensité forte, blanc encadré = moyenne)
+  \node[force, minimum width=5.4cm] (N) at (0,3.15) {};
+  \node[font=\bfseries] at ([yshift=3.6mm]N.center) {Nouveaux entrants};
+  \node[pilB] at ([yshift=-3.6mm]N.center) {intensité moyenne};
+  \node[force, minimum width=5.4cm] (S) at (0,-3.15) {};
+  \node[font=\bfseries] at ([yshift=3.6mm]S.center) {Produits de substitution};
+  \node[pilN] at ([yshift=-3.6mm]S.center) {intensité forte};
+  \node[force, minimum width=4.0cm] (F) at (-5.8,0) {};
+  \node[font=\bfseries] at ([yshift=3.6mm]F.center) {Fournisseurs};
+  \node[pilB] at ([yshift=-3.6mm]F.center) {intensité moyenne};
+  \node[force, minimum width=4.0cm] (K) at (5.8,0) {};
+  \node[font=\bfseries] at ([yshift=3.6mm]K.center) {Clients};
+  \node[pilN] at ([yshift=-3.6mm]K.center) {intensité forte};
+  \foreach \id in {N, S, F, K} { \draw[fleche] (\id) -- (C); }
+\end{tikzpicture}
+
+\smallskip
+{\small\itshape Figure 1 — Les cinq forces de Porter autour de Research Studio, avec leur intensité}
+\end{center}
+\begin{tableau}{2.1}{L'intensité de la concurrence (au centre)}{Le cours regarde : le nombre de concurrents, leurs moyens financiers et humains, la différenciation de leurs produits.}%
+  {\pilnoire{Intensité : forte}\enspace Beaucoup d'outils gratuits ou peu chers, portés par des entreprises aux moyens énormes, qui s'améliorent chaque mois. Leur point faible commun : aucun ne connaît les contenus propres à l'ESSAI.}
+\textbf{ChatGPT}, l'outil de référence : une version gratuite et, depuis janvier 2026, la formule Go à 8~\$ par mois (prix américain) dans tous les pays \hyperref[src:1]{[1]}. En Tunisie, 93~\% des 18-24 ans qui utilisent l'IA disent y mettre des informations scolaires ou universitaires (Medianet, février 2026) \hyperref[src:2]{[2]}. & Un concurrent très riche, qui progresse vite et que les élèves connaissent déjà. On ne le battra pas sur la culture générale : Research Studio doit gagner sur \textbf{les contenus de l'ESSAI} et la \textbf{source exacte}. & \textbf{M} fort \\
+\midrule[0.3pt]
+\textbf{Google : Gemini Notebook} (le nouveau nom de NotebookLM depuis juillet 2026, plus de 30 millions d'utilisateurs) \hyperref[src:3]{[3]}. Gemini Notebook répond \textbf{seulement à partir des documents qu'on lui donne}, avec une citation pour chaque affirmation. Sa version gratuite accepte 100 carnets de 50 sources \hyperref[src:4]{[4]}. & Le concurrent le plus proche de notre idée : un élève peut y déposer lui-même ses cours. Mais il n'a ni les TD corrigés, ni les PFE, ni la bibliothèque de l'ESSAI, et les documents partent chez Google. & \textbf{M} fort \\
+\midrule[0.3pt]
+\textbf{Des moteurs de recherche d'articles avec IA :} depuis novembre 2025, Google teste Scholar Labs (accès encore limité). Il cherche les articles qui répondent à une question et explique ce que chacun apporte \hyperref[src:5]{[5]}. & Un concurrent sur la couche « articles scientifiques » seulement : il ne connaît ni les cours ni les PFE de l'ESSAI. & \textbf{M} moyen \\
+\midrule[0.3pt]
+\textbf{ELM / « \foreignlanguage{arabic}{علم} »}, la bibliothèque virtuelle du ministère, appuyée sur l'IA, lancée en mai 2025 \hyperref[src:6]{[6]} : publications, cours et travaux de recherche, gratuits pour les étudiants, les enseignants et les chercheurs \hyperref[src:7]{[7]}. & Un concurrent public, gratuit et soutenu par l'État (M). Mais aussi un \textbf{partenaire possible} : Research Studio peut s'y relier ou y verser des contenus (O). Son usage réel par les élèves reste à vérifier. & \textbf{O\,+\,M} \\*
+\end{tableau}
+
+\begin{tableau}{2.2}{Les produits de substitution}{Un produit de substitution répond au même besoin d'une autre façon : ce n'est pas un concurrent direct. Le cours regarde : la facilité pour changer de produit, ses avantages et ses inconvénients.}%
+  {\pilnoire{Intensité : forte}\enspace Changer ne coûte rien (tout est gratuit, sans contrat), et ces habitudes sont déjà là. Research Studio devra être \textbf{plus rapide} qu'une recherche dans un groupe Facebook et \textbf{plus sûr} qu'une vidéo YouTube.}
+\textbf{YouTube :} 7,83 millions d'utilisateurs en Tunisie, et plus de 70~\% des Tunisiens l'utilisent chaque jour \hyperref[src:8]{[8]}. & \textbf{Avantages :} gratuit, rapide, des vidéos qui expliquent. \textbf{Inconvénients :} rien n'est fait pour les cours de l'ESSAI, la qualité varie, pas de source sûre. & \textbf{M} moyen \\
+\midrule[0.3pt]
+\textbf{Les groupes de promo} (Facebook, Drive, WhatsApp…) : les élèves y partagent cours, TD corrigés et anciens examens (pratique à mesurer dans le questionnaire). Facebook compte 7,80 millions d'utilisateurs en Tunisie \hyperref[src:8]{[8]}. & \textbf{Avantages :} gratuit, déjà en place, et ce sont \textbf{les mêmes documents} que ceux de Research Studio. \textbf{Inconvénients :} documents éparpillés, pas de recherche dans le contenu, rien n'est vérifié. & \textbf{M} fort \\
+\midrule[0.3pt]
+\textbf{L'aide humaine :} l'enseignant, le bibliothécaire, un camarade ou un ancien. & \textbf{Avantages :} une réponse sûre et adaptée. \textbf{Inconvénients :} peu de temps, pas disponible le soir ou la veille d'un examen. Research Studio ne la remplace pas : il peut \textbf{préparer} la question et orienter vers la bonne personne. & \textbf{M} faible \\*
+\end{tableau}
+
+\begin{tableau}{2.3}{La menace de nouveaux entrants}{Le cours regarde : le niveau de technologie, les barrières à l'entrée (ce qui rend l'entrée difficile), les investissements nécessaires, les brevets et l'image des acteurs déjà là.}%
+  {\pilblanche{Intensité : moyenne}\enspace Entrer est facile techniquement, mais réunir les contenus de l'ESSAI est difficile, sauf pour l'université elle-même.}
+\textbf{Peu de barrière technique :} des logiciels gratuits comme AnythingLLM (licence libre MIT, conçu pour le RAG) ou Open WebUI (138\,000 « étoiles » de développeurs sur GitHub) installent un « ChatGPT local » qui répond à partir de ses propres documents \hyperref[src:9]{[9]}. Les modèles ouverts sont gratuits (voir le PESTEL), et aucun brevet ne protège l'idée. & Un club, une startup ou une autre école peut construire un outil proche en quelques semaines. & \textbf{M} moyen \\
+\midrule[0.3pt]
+\textbf{Les universités lancent leurs plateformes d'IA :} en décembre 2025, l'Université de Tunis El Manar a lancé une plateforme avec IA qui met en relation étudiants et entreprises selon leurs compétences \hyperref[src:10]{[10]}. & L'Université de Carthage, dont dépend l'ESSAI, pourrait faire de même, avec plus de moyens. Plus tard, l'Université de Carthage pourrait reprendre le concept dans ses autres écoles, chacune avec son propre serveur local et ses propres données. & \textbf{M} moyen \\
+\midrule[0.3pt]
+\textbf{Une barrière forte, en notre faveur : les contenus de l'ESSAI.} Cours, TD corrigés, PFE et base alumni sont internes à l'école. Les mettre dans une IA demande l'accord de leurs auteurs (charte de l'UVT) \hyperref[src:11]{[11]} et celui des personnes (loi sur les données personnelles, voir le PESTEL). & Un acteur extérieur, même Google, ne peut pas réunir ces contenus sans l'école. C'est \textbf{notre vraie protection}, à condition d'obtenir ces accords les premiers. & \textbf{O} fort \\*
+\end{tableau}
+
+\begin{tableau}{2.4}{Le pouvoir des fournisseurs}{Le cours regarde : s'ils sont puissants ou organisés (monopole), le coût pour changer de fournisseur, leur différenciation. Les fournisseurs de Research Studio : les modèles d'IA, le matériel, la science ouverte, les enseignants et les alumni.}%
+  {\pilblanche{Intensité : moyenne}\enspace mais inégale : faible pour les modèles d'IA et les articles libres, forte pour le matériel.}
+\textbf{Les modèles d'IA :} beaucoup de fournisseurs (Qwen, Mistral, Gemma, DeepSeek…), des modèles gratuits, certains sous licence libre Apache 2.0 \hyperref[src:12]{[12]}. & Changer de modèle coûte peu : aucun fournisseur ne peut nous imposer ses conditions. & \textbf{O} fort \\
+\midrule[0.3pt]
+\textbf{Le matériel :} Nvidia vend environ \textbf{9 cartes graphiques sur 10} (début 2026, chiffres de Jon Peddie Research) \hyperref[src:13]{[13]}, et la pénurie de mémoire fait monter les prix \hyperref[src:14]{[14]}. & Un fournisseur presque en monopole, face à une école qui achète une seule machine : aucun poids pour négocier. & \textbf{M} fort \\
+\midrule[0.3pt]
+\textbf{La science ouverte :} en 2025, 44~\% des articles publiés dans le monde étaient en \textbf{accès libre} dès leur parution \hyperref[src:15]{[15]}. & Research Studio peut s'appuyer d'abord sur ces articles (en vérifiant leur licence) : cela \textbf{réduit} le pouvoir des éditeurs. & \textbf{O} moyen \\
+\midrule[0.3pt]
+\textbf{Les enseignants}, seuls fournisseurs de leurs cours et TD : leur accord est obligatoire (charte de l'UVT) \hyperref[src:11]{[11]}. & Un vrai pouvoir : sans eux, pas de première couche. Mais ils sont aussi \textbf{clients} (mise à jour des cours, recherche) : on peut leur proposer un échange gagnant-gagnant. & \textbf{M} moyen \\
+\midrule[0.3pt]
+\textbf{Les alumni}, fournisseurs de leur profil : chacun peut refuser d'apparaître (accord déjà prévu, voir le PESTEL). & Un pouvoir faible pour chacun, car les anciens sont nombreux : il suffit qu'assez d'entre eux acceptent. & \textbf{M} faible \\*
+\end{tableau}
+
+\begin{tableau}{2.5}{Le pouvoir des clients}{Le cours regarde : peuvent-ils faire pression ? Leur nombre, leur taille, s'ils sont unis ou non (concentration). Les clients de Research Studio : les élèves et les enseignants qui l'utilisent, et la direction de l'ESSAI qui décide.}%
+  {\pilnoire{Intensité : forte}\enspace La direction décide seule, et les élèves sont libres de partir à tout moment.}
+\textbf{Les élèves :} nombreux et non organisés, face à un outil gratuit : ils ne négocient pas de prix. Mais ils ont des choix gratuits (2.1 et 2.2), et changer ne leur coûte rien. & Leur pouvoir, c'est de \textbf{ne pas utiliser} l'outil. Il doit être aussi simple et rapide que ChatGPT, et accessible depuis chez soi. & \textbf{M} fort \\
+\midrule[0.3pt]
+\textbf{Les offres gratuites des géants oublient la Tunisie :} l'année gratuite de Google AI Plus pour les étudiants exclut la Tunisie \hyperref[src:16]{[16]}, et les 4 mois gratuits de ChatGPT Plus (rentrée 2026) sont réservés aux étudiants des États-Unis \hyperref[src:17]{[17]}. & Pour les versions avancées, les élèves de l'ESSAI doivent payer : un outil \textbf{gratuit et de qualité}, fourni par l'école, répond à un vrai besoin. & \textbf{O} moyen \\
+\midrule[0.3pt]
+\textbf{Les enseignants :} peu nombreux, mais écoutés. Ils conseillent des outils aux élèves, et ils sont aussi fournisseurs (2.4). & S'ils recommandent Research Studio, les élèves suivront ; s'ils refusent, le projet perd sa première couche. Il faut les associer \textbf{dès le début}. & \textbf{M} moyen \\
+\midrule[0.3pt]
+\textbf{La direction de l'ESSAI : un seul « acheteur ».} Elle décide de l'hébergement, du serveur et du budget, avec un budget public serré (voir le PESTEL). & Un pouvoir très \textbf{concentré} : un « non » arrête le projet. Il faut un dossier solide : coût, sécurité, accords. & \textbf{M} fort \\*
+\end{tableau}
+
+\section{Bilan : l'intensité des cinq forces}
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.54\linewidth}@{}}
+\toprule
+\textbf{Force} & \textbf{Intensité} & \textbf{En une phrase} \\
+\midrule
+Concurrence & \pilnoire{Forte} & Des géants gratuits et rapides, mais aucun ne connaît les contenus de l'ESSAI. \\
+\midrule[0.3pt]
+Produits de substitution & \pilnoire{Forte} & YouTube et les groupes de promo sont gratuits et déjà dans les habitudes. \\
+\midrule[0.3pt]
+Nouveaux entrants & \pilblanche{Moyenne} & Facile techniquement, difficile sans les contenus de l'école. \\
+\midrule[0.3pt]
+Fournisseurs & \pilblanche{Moyenne} & Faible pour les modèles et les articles libres, forte pour le matériel. \\
+\midrule[0.3pt]
+Clients & \pilnoire{Forte} & La direction décide seule ; les élèves partent sans frais. \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{tcolorbox}[colback=white, colframe=black, boxrule=0.6pt, arc=2pt, left=6pt, right=6pt]
+\textbf{Ce que Porter nous apprend :} le marché des assistants d'IA en général est \textbf{peu attractif} pour un projet d'école : on ne battra pas ChatGPT ou Google sur la culture générale. Mais une \textbf{niche est protégée} : les contenus propres à l'ESSAI (cours, TD corrigés, PFE, bibliothèque) et la base alumni, que les géants ne peuvent pas réunir sans l'école. Piste pour le choix de la stratégie (étape 6 de la méthode) : la \textbf{concentration}, c'est-à-dire viser un segment précis (les élèves et les enseignants de l'ESSAI) avec une offre différente.
+\end{tcolorbox}
+
+\section{Synthèse pour le SWOT}
+\begin{tcbraster}[raster columns=2, raster equal height, raster column skip=4mm]
+\begin{tcolorbox}[carte, title={Opportunités}]
+  \begin{enumerate}[leftmargin=*, itemsep=2pt, topsep=0pt]
+    \item Une \textbf{barrière à l'entrée en notre faveur} : sans l'école, personne ne peut réunir les contenus de l'ESSAI et la base alumni. (\emph{fort})
+    \item Des \textbf{modèles d'IA ouverts}, nombreux et gratuits : leurs fournisseurs n'ont pas de pouvoir sur nous. (\emph{fort})
+    \item Les offres étudiantes gratuites des géants \textbf{excluent la Tunisie} : un outil gratuit et de qualité répond à un vrai besoin. (\emph{moyen})
+    \item Beaucoup d'\textbf{articles en accès libre} (44~\% en 2025) : moins de dépendance aux éditeurs. (\emph{moyen})
+    \item \textbf{ELM}, l'outil du ministère, peut devenir un partenaire. (\emph{moyen})
+  \end{enumerate}
+\end{tcolorbox}
+\begin{tcolorbox}[carte, title={Menaces}]
+  \begin{enumerate}[leftmargin=*, itemsep=2pt, topsep=0pt]
+    \item Des \textbf{concurrents gratuits, riches et rapides} : ChatGPT, Gemini et Gemini Notebook, qui répond déjà à partir des documents de l'élève, avec ses sources. (\emph{fort})
+    \item Des \textbf{substituts gratuits et installés} : YouTube et les groupes de promo. (\emph{fort})
+    \item Un \textbf{fournisseur de matériel presque en monopole} (Nvidia), et une mémoire plus chère. (\emph{fort})
+    \item Des \textbf{clients puissants} : la direction décide seule, et les élèves peuvent partir sans frais. (\emph{fort})
+    \item De \textbf{nouveaux entrants possibles} : une plateforme de l'université, ou un autre projet (peu de barrière technique). (\emph{moyen})
+  \end{enumerate}
+\end{tcolorbox}
+\end{tcbraster}
+
+\section{À vérifier sur le terrain}
+\begin{itemize}[leftmargin=*, itemsep=3pt, topsep=4pt]
+  \item \textbf{Questionnaire aux élèves :} quels outils utilisent-ils pour étudier (ChatGPT, Gemini, Gemini Notebook, ELM, YouTube, groupes de promo) ? Qu'est-ce qui les ferait changer ?
+  \item \textbf{Enseignants :} acceptent-ils de verser leurs cours et leurs TD corrigés ? À quelles conditions ?
+  \item \textbf{Direction et service informatique :} quel budget pour le serveur ?
+\end{itemize}
+
+\section*{À retenir}
+\begin{tcolorbox}[colback=white, colframe=black, boxrule=0pt, leftrule=2.5pt, arc=0pt, left=6pt]
+\begin{itemize}[leftmargin=*, itemsep=3pt, topsep=4pt]
+  \item Porter regarde les \textbf{acteurs proches} : concurrents, substituts, nouveaux entrants, fournisseurs et clients.
+  \item Trois forces sont \textbf{fortes} (concurrence, substituts, clients) et deux sont \textbf{moyennes} : le marché des assistants d'IA en général est peu attractif pour un projet d'école.
+  \item Mais une \textbf{niche est protégée} : les contenus de l'ESSAI et la base alumni. C'est là que Research Studio doit se battre, pas contre ChatGPT.
+  \item \textbf{Prochaine étape :} le diagnostic interne, fonction par fonction (forces et faiblesses), puis le SWOT.
+\end{itemize}
+\end{tcolorbox}
+
+\section*{Sources}
+{\footnotesize
+\begin{enumerate}[label={[\arabic*]}, leftmargin=*, itemsep=1pt]
+  \item\label{src:1} OpenAI, « ChatGPT Go est désormais disponible dans le monde entier », 16/01/2026. \url{https://openai.com/fr-FR/index/introducing-chatgpt-go/}
+  \item\label{src:2} Medianet, enquête de février 2026 sur l'usage de l'IA en Tunisie. \url{https://www.medianet.tn/en/news1/detail/when-ai-becomes-a-digital-confidant-71-of-tunisians-have-already-shared-personal-information-with-it/all/1}
+  \item\label{src:3} Google (blog officiel), « NotebookLM is now Gemini Notebook », 16/07/2026. \url{https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/}
+  \item\label{src:4} Leptidigital, fiche « Gemini Notebook » (tarifs vérifiés le 23/10/2026). \url{https://www.leptidigital.fr/logiciels/notebooklm/}
+  \item\label{src:5} Google Scholar (blog officiel), « Scholar Labs: An AI Powered Scholar Search », 18/11/2025. \url{https://scholar.googleblog.com/2025/}
+  \item\label{src:6} African Manager (en arabe), lancement de la plateforme « \foreignlanguage{arabic}{علم} » au Centre de calcul El-Khawarizmi, 03/05/2025. \url{https://ar.africanmanager.com/?p=458319}
+  \item\label{src:7} Managers, « Septembre prochain, les universités tunisiennes s'équipent d'une plate-forme d'IA 100~\% nationale », 30/04/2024. \url{https://managers.tn/2024/04/30/septembre-prochain-les-universites-tunisiennes-sequipent-dune-plate-forme-dia-100-nationale}
+  \item\label{src:8} Medianet, « YouTube 2026: Tunisia's New National Screen », 2026. \url{https://www.medianet.tn/en/news1/detail/youtube-2026-tunisias-new-national-screen/all/1}
+  \item\label{src:9} DEV Community, « Open WebUI vs AnythingLLM vs PrivateGPT: 2026 Comparison », 19/05/2026. \url{https://dev.to/jovan_chan_9500711396d4e6/open-webui-vs-anythingllm-vs-privategpt-2026-2lf0}
+  \item\label{src:10} Business News, « L'Université de Tunis El Manar lance une plateforme numérique basée sur l'IA pour rapprocher étudiants et entreprises », 05/12/2025. \url{https://businessnews.com.tn/?p=1376734}
+  \item\label{src:11} Université Virtuelle de Tunis, \emph{Charte de bon usage de l'intelligence artificielle à l'université tunisienne}, version consolidée, décembre 2025. \url{https://pedagogie.uvt.rnu.tn/documents/2026/CHARTE_BONUSAGE_IA.pdf}
+  \item\label{src:12} DEV Community, « Best Open Source LLM in 2026: Open Weights Worth Running », 2026. \url{https://dev.to/nishilbhave/best-open-source-llm-in-2026-open-weights-worth-running-1p12}
+  \item\label{src:13} TweakTown, « Desktop GPU shipments hold steady in Q1 2026 with NVIDIA maintaining 90\% market share » (données Jon Peddie Research), 2026. \url{https://www.tweaktown.com/news/112161/desktop-gpu-shipments-hold-steady-in-q1-2026-with-nvidia-maintaining-90-market-share/index.html}
+  \item\label{src:14} RTBF, « Crise de la RAM : 2026 était déjà difficile, mais Samsung annonce une situation encore pire en 2027 », 2026. \url{https://www.rtbf.be/article/crise-de-la-ram-2026-etait-deja-difficile-mais-samsung-annonce-une-situation-encore-pire-en-2027-11766293}
+  \item\label{src:15} STM, « Gold OA continues to drive open access growth as the market matures » (STM Open Access Dashboard), 2026. \url{https://stm-assoc.org/?p=40362}
+  \item\label{src:16} Google (blog officiel, France), « Commencez le semestre avec un an d'accès à Gemini, sans frais ! », 01/09/2026 (note 1 : Tunisie exclue). \url{https://blog.google/intl/fr-fr/nouveautes-produits/explorez-obtenez-des-reponses/offre-google-etudiants-ai-plus-gemini/}
+  \item\label{src:17} OpenAI (centre d'aide), « Offre de rentrée ChatGPT pour les étudiants », 2026. \url{https://help.openai.com/fr-fr/articles/20001493-offre-de-rentr%C3%A9e-chatgpt-pour-les-%C3%A9tudiants}
+\end{enumerate}
+}
+
+\end{document}

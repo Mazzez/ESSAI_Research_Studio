@@ -1,0 +1,213 @@
+% Compiler avec pdfLaTeX, LuaLaTeX ou XeLaTeX.
+% Deux compilations permettent de résoudre les renvois et la pagination.
+% Texte de référence : ESSAI-Learning_07_Vision-et-mission-2.pdf (24 novembre 2026).
+% Vision et mission retouchées en décembre 2026 (nouvelle orientation), comme dans le .md du document 07.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage[french]{babel}
+\frenchsetup{og=«,fg=»}
+\babelhyphenation{ESSAI}
+\usepackage[a4paper,top=2cm,bottom=2.3cm,left=2.2cm,right=2.2cm,footskip=1cm]{geometry}
+\usepackage{microtype}
+\usepackage{array,tabularx,booktabs,ragged2e}
+\usepackage{xltabular} % tableau de la partie 3 : il peut se couper entre deux lignes
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr,lastpage}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{
+  pdftitle={Vision et mission — ESSAI Research Studio},
+  pdfauthor={Mazzez Mohamed Amine, Bacem Ben Hamad, Ela Dhaouadi, Ibtihel Chouchene},
+  pdfsubject={Projet de Management des organisations — ESSAI Learning, document 07},
+  pdfdisplaydoctitle=true
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.30}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,parsep=0pt,topsep=2pt,partopsep=0pt}
+\raggedbottom
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize ESSAI Learning · Vision et mission · ESSAI Research Studio}
+\fancyfoot[R]{\footnotesize \thepage\,/\,\pageref*{LastPage}}
+
+% Les deux formulations reprennent mot pour mot les énoncés du document validé.
+\newtcolorbox{enonce}[1]{
+  colback=white,colframe=black,colbacktitle=black,coltitle=white,
+  title={#1},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  boxsep=0pt,left=9pt,right=10pt,top=8pt,bottom=8pt,
+  toptitle=3.5pt,bottomtitle=3.5pt,before skip=9pt,after skip=9pt}
+\newcommand{\source}[1]{\hyperref[src:#1]{[\ref*{src:#1}]}}
+
+
+\begin{document}
+
+{\small\scshape ESSAI Learning · Document 07\par}
+\vspace{1mm}
+{\LARGE\bfseries Vision et mission — ESSAI Research Studio\par}
+\vspace{1.5mm}
+{\large Management des organisations (2A) — Parcours 1 : ESSAI Learning\par}
+\vspace{2.5mm}
+{\small
+\textbf{Équipe :} Mazzez Mohamed Amine · Bacem Ben Hamad · Ela Dhaouadi · Ibtihel Chouchene\\
+\textbf{Enseignante :} Mme Lilia Trabelsi Masmoudi\\
+\textbf{Date :} 24 novembre 2026\par}
+\vspace{1mm}
+\noindent\rule{\linewidth}{0.8pt}\par
+
+\section{La vision et la mission retenues}
+
+ESSAI Research Studio est un projet d’assistant de recherche destiné aux étudiants et aux enseignants de l’ESSAI. Le premier usage envisagé concerne les élèves de troisième année qui préparent leur projet de fin d’études (PFE). Ils pourraient partir d’une notion vue en cours et retrouver les ouvrages, travaux d’élèves et articles qui permettent de l’approfondir \source{cahier}\,\source{swot}.
+
+Le chapitre 3 du cours distingue la \textbf{vision}, qui exprime l’avenir souhaité pour l’organisation, et la \textbf{mission}, qui définit le rôle qu’elle se donne pour y parvenir \source{cours}. Le PESTEL et les cinq forces de Porter nous ont aidés à cerner les possibilités offertes par l’environnement. Le diagnostic interne a précisé les moyens et les limites du projet. La vision et la mission expriment ce que l’équipe veut accomplir à partir de ce diagnostic \source{pestel}\,\source{porter}\,\source{interne}\,\source{choix}.
+
+En décembre 2026, l’équipe a précisé la place de l’outil. Research Studio ne cherche plus à remplacer les assistants d’IA que les étudiants utilisent déjà, comme ChatGPT, Claude ou Gemini : il leur apporte le contexte de l’ESSAI. L’outil prépare le \emph{prompt}, c’est-à-dire la consigne donnée à l’IA ; l’étudiant le pose à l’IA de son choix, puis vérifie la réponse dans les sources de l’école. La réponse directe en local reste possible, au second plan, pour ce qui ne doit pas sortir de l’école, comme un sujet d’examen. La vision et la mission ont été retouchées en conséquence \source{orientation}.
+
+\begin{enonce}{Vision}
+{\large\bfseries « Voir chaque génération de l'ESSAI construire sur le savoir des précédentes, et utiliser l'IA avec confiance, pour faire de l'école un exemple à suivre. »\par}
+\end{enonce}
+
+\begin{enonce}{Mission}
+{\large\bfseries « Nous réunissons, relions et gardons le savoir de l'ESSAI, pour que chaque étudiant et chaque enseignant pose la bonne question à l'IA de son choix, puis trouve la bonne source, et la bonne personne. »\par}
+\end{enonce}
+
+\subsection*{Ce que ces engagements changeraient pour les utilisateurs}
+
+Un étudiant qui souhaite appliquer une méthode dans son PFE pourrait demander à Research Studio de préparer sa question. L’outil retrouverait le corrigé de travaux dirigés (TD) qui introduit la méthode, le chapitre qui la développe et un projet antérieur qui l’a mobilisée, puis rédigerait un \emph{prompt} adapté à son niveau. L’étudiant poserait ce \emph{prompt} à l’IA qu’il utilise déjà, puis relirait les passages cités avant de choisir sa méthode. L’assistant pourrait également lui proposer le profil LinkedIn et l’email d’un diplômé expert du domaine qui a accepté d’être contacté \source{swot}.
+
+Pour un enseignant, relier un chapitre de cours à un article récent aiderait à préparer une mise à jour du cours avec l’IA de son choix, ou à montrer comment la même méthode intervient dans une autre matière. Un contenu sensible, comme un sujet d’examen, se préparerait plutôt avec la réponse directe en local. Dans tous les cas, l’utilisateur doit pouvoir revenir à la source exacte \source{interne}\,\source{swot}\,\source{orientation}.
+
+\subsection*{Une règle : le \emph{prompt} sort, les documents restent}
+
+Le \emph{prompt} part vers l’IA de l’étudiant, donc souvent à l’étranger. Or la charte de l’Université virtuelle de Tunis demande de ne mettre aucune donnée personnelle dans un outil externe, et aucun document protégé dans une IA sans l’accord de son auteur \source{pestel}. Le \emph{prompt} contient donc la question, le niveau, les notions, la méthode et les références (titre, chapitre). Il ne contient jamais le texte d’un cours, d’un TD corrigé, d’un PFE ou d’un livre, ni le nom d’une personne : ces passages se lisent dans Research Studio, sur le serveur de l’école.
+
+\section{Comment l’équipe a fait son choix}
+
+Le 22 novembre 2026, l’équipe a formulé trois propositions de vision et trois propositions de mission. Le tableau restitue les six énoncés et le choix de l’équipe, consigné le 24 novembre \source{choix}. La vision réunie et la mission C ont ensuite été retouchées en décembre 2026 \source{orientation}.
+
+\begingroup\small
+\hyphenpenalty=10000
+\noindent\begin{tabularx}{\linewidth}{@{}L{.185\linewidth}YL{.185\linewidth}@{}}
+\toprule
+\textbf{Proposition} & \textbf{Formulation examinée} & \textbf{Décision} \\
+\midrule
+\textbf{Vision A} & « Voir chaque génération de l'ESSAI construire sur le savoir des précédentes. » & \textbf{Retenue}, réunie avec C. \\
+\midrule[0.3pt]
+\textbf{Vision B} & « Voir les étudiants de l'ESSAI lire, vérifier et créer à partir de sources fiables. » & Non retenue. \\
+\midrule[0.3pt]
+\textbf{Vision C} & « Voir l'ESSAI montrer l'exemple d'une IA de confiance au service du savoir. » & \textbf{Retenue}, réunie avec A. \\
+\midrule[0.3pt]
+\textbf{Visions A et C}\newline (réunies) & « Voir chaque génération de l'ESSAI construire sur le savoir des précédentes, avec une IA de confiance qui fait de l'école un exemple à suivre. » & \textbf{Retenue}, puis retouchée (décembre 2026). \\
+\midrule[0.3pt]
+\textbf{Mission A}\newline (produit) & « Nous offrons à l'ESSAI un assistant de recherche qui répond à partir des sources de l'école et montre où lire. » & Non retenue. \\
+\midrule[0.3pt]
+\textbf{Mission B}\newline (personnes) & « Nous aidons chaque étudiant et chaque enseignant de l'ESSAI à trouver la bonne source, et la bonne personne. » & Non retenue. \\
+\midrule[0.3pt]
+\textbf{Mission C}\newline (produit et personnes) & « Nous réunissons, relions et gardons le savoir de l'ESSAI, pour que chaque étudiant et chaque enseignant trouve la bonne source, et la bonne personne. » & \textbf{Retenue}, puis retouchée (décembre 2026). \\
+\bottomrule
+\end{tabularx}\par
+\endgroup
+
+\subsection*{Pourquoi réunir les visions A et C\,?}
+
+La vision A place les générations d’élèves au centre du projet. Un cours, un PFE ou un article repéré par une promotion peut servir à la suivante. La vision C précise ce qui rendrait l’ESSAI exemplaire dans cet usage de l’IA. Chaque réponse devrait pouvoir être vérifiée à partir de sa source, et le traitement des données s’effectuerait à l’école. Dans le PESTEL du groupe, ces choix rejoignent les orientations de la charte de l’Université virtuelle de Tunis sur les sources vérifiables et l’objectif de souveraineté numérique \source{pestel}. Plus tard, l’Université de Carthage pourrait reprendre le concept dans ses autres écoles, chacune avec son propre serveur local et ses propres données \source{porter}.
+
+La vision B mettait l’accent sur la lecture et la vérification des sources. Le constat qui la motivait, une possible baisse de la lecture de livres et d’articles pendant les projets, reste une hypothèse à examiner auprès des étudiants \source{swot}\,\source{choix}.
+
+\subsection*{Pourquoi retenir la mission C\,?}
+
+La mission A décrit le service documentaire. La mission B précise ce qu’un étudiant ou un enseignant pourrait en retirer. La mission C conjugue ces deux orientations et ajoute le verbe « garder », qui engage l’équipe à penser la continuité du service. Les verbes « réunir » et « relier » décrivent le travail sur les documents. La fin de la phrase en précise l’utilité pour les deux publics visés par le cahier des charges \source{cahier}\,\source{choix}.
+
+L’accès aux supports pédagogiques et aux projets des promotions précédentes dépend des accords obtenus à l’école. Réunir ces ressources et mobiliser le réseau des diplômés constitue ainsi la barrière à l’entrée identifiée dans l’analyse de Porter \source{porter}.
+
+\subsection*{Pourquoi retoucher la vision et la mission en décembre 2026\,?}
+
+Les étudiants et les enseignants utilisent déjà des assistants d’IA performants, et l’analyse de Porter montrait qu’un projet d’école ne pourrait pas rivaliser avec eux sur la culture générale. Plutôt que de les concurrencer, Research Studio les complète \source{porter}\,\source{orientation}.
+
+Dans la vision, l’expression « une IA de confiance » désignait un outil, comme si Research Studio répondait lui-même. « Utiliser l’IA avec confiance » désigne une façon de faire, quelle que soit l’IA ; la première moitié de la phrase ne change pas. Dans la mission, l’équipe ajoute seulement « pose la bonne question à l’IA de son choix, puis ». Le mot « puis » marque l’ordre des étapes : interroger l’IA, puis vérifier dans la source. Les verbes « réunir », « relier » et « garder » restent, et « garder » prend un second sens : les documents restent à l’école \source{orientation}.
+
+\section{Du diagnostic aux objectifs}
+
+Le tableau relie les engagements du projet aux constats du diagnostic. Les codes reprennent la numérotation de la matrice SWOT (document 06). \textbf{F} désigne une force, \textbf{Fa} une faiblesse, \textbf{O} une opportunité et \textbf{M} une menace \source{swot}.
+
+\begingroup\small
+\hyphenpenalty=10000
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\begin{xltabular}{\linewidth}{@{}L{.20\linewidth}YL{.25\linewidth}@{}}
+\toprule
+\textbf{Engagement} & \textbf{Application envisagée à l’ESSAI} & \textbf{Repères} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Engagement} & \textbf{Application envisagée à l’ESSAI} & \textbf{Repères} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\textbf{Réunir les ressources} &
+Associer trois ensembles documentaires. Le premier rassemble les cours et les TD corrigés. Le deuxième comprend les livres de la bibliothèque, les PFE et les projets de fin d’année (PFA). Le troisième réunit les articles scientifiques. &
+F1 (contenus reliés), O3 (barrière à l’entrée) \\
+\midrule[0.3pt]
+\textbf{Relier et citer} &
+Relier les notions par un graphe de connaissances. Après la réponse de l’IA, indiquer le module, le chapitre, la page ou l’article qui permet de la vérifier. &
+F1 (source exacte), O2 (charte de l’UVT) \\
+\midrule[0.3pt]
+\textbf{Préparer la question} &
+Rédiger un \emph{prompt} qui apporte le contexte de l’ESSAI (niveau, notions, méthode, références), que l’étudiant pose à l’IA qu’il utilise déjà. &
+F1 (contenus reliés), M1 (concurrents gratuits), M3 (clients puissants) \\
+\midrule[0.3pt]
+\textbf{Garder et transmettre} &
+Conserver les ressources pour les promotions suivantes. Les cours et les projets resteraient accessibles au-delà des échanges dans les groupes de promotion. Seul le \emph{prompt} sort de l’école. &
+F3 (mémoire durable), F2 (LLM local), M2 (substituts) \\
+\midrule[0.3pt]
+\textbf{Orienter vers une personne} &
+Proposer à l’étudiant le profil LinkedIn et l’email d’un diplômé expert du domaine qui a accepté d’être contacté. &
+F4 (pont vers les alumni) \\
+\midrule[0.3pt]
+\textbf{Héberger l’IA à l’école} &
+Utiliser un modèle de langue local pour chercher dans les documents, préparer les \emph{prompts} et répondre à ce qui ne doit pas sortir de l’école, sans abonnement à un service d’IA externe. &
+F2 (LLM local), F6 (coût faible), O1 (IA souveraine), O4 (modèles ouverts) \\
+\end{xltabular}
+\endgroup
+
+\subsection*{Pérennité et positionnement}
+
+La promesse de « garder » le savoir engage le projet au-delà du départ de notre promotion en 2028 (\textbf{Fa1} : la relève). Il reste à identifier une équipe de relève, à préciser qui mettra les documents à jour et à quel rythme (\textbf{Fa4} : les mises à jour), puis à confirmer avec le service informatique les conditions de maintenance \source{interne}\,\source{swot}. Face aux autres outils (\textbf{M1} : concurrents gratuits), ChatGPT, Claude ou Gemini deviennent des compléments, et ELM (\emph{E-learning Mentor}), le service du ministère, reste un concurrent, sans coopération \source{strategie}.
+
+\subsection*{Pistes pour les objectifs SMART}
+
+Un pilote sur un ou deux modules permettrait de tester le graphe sur un premier cours. Sur un jeu de questions, l’équipe pourrait mesurer la proportion de réponses accompagnées d’une référence exacte qui en justifie le contenu. Le périmètre du pilote, la fréquence d’actualisation et les modalités de transmission à la prochaine équipe restent à fixer \source{interne}. Préparer la question se mesurerait en comparant les réponses d’une IA avec et sans notre \emph{prompt}, lors des tests du 21 juin au 2 juillet 2027 \source{orientation}.
+
+\subsection*{Références}
+\begingroup\footnotesize
+\begin{enumerate}[label={\arabic*.},ref=\arabic*]
+  \item\label{src:cours} \emph{Management des organisations}, chapitre 3, diapositives 6–8 et 15.
+  \item\label{src:cahier} ESSAI, \emph{Cahier des charges du projet de Management des organisations}, parcours 1, p.~1.
+  \item\label{src:pestel} Équipe ESSAI Learning, \emph{Analyse PESTEL}, document 03, version 11, p.~1–4.
+  \item\label{src:porter} Équipe ESSAI Learning, \emph{Analyse des cinq forces de Porter}, document 04, version 4, p.~2–3 et 5.
+  \item\label{src:interne} Équipe ESSAI Learning, \emph{Diagnostic interne}, document 05, version 6, p.~3 et 5–7.
+  \item\label{src:swot} Équipe ESSAI Learning, \emph{ESSAI Research Studio}, synthèse SWOT, version 22, novembre 2026, p.~1.
+  \item\label{src:choix} Équipe ESSAI Learning, \emph{Vision et mission de ESSAI Research Studio : les propositions}, document de travail, 22 novembre 2026, et décision de l’équipe consignée le 24 novembre 2026.
+  \item\label{src:strategie} Équipe ESSAI Learning, \emph{Choix de la stratégie}, document 09, 29 novembre 2026, mis à jour le 3 décembre 2026.
+  \item\label{src:orientation} Équipe ESSAI Learning, nouvelle orientation de Research Studio et retouche de la vision et de la mission, décembre 2026.
+\end{enumerate}
+\endgroup
+
+\end{document}

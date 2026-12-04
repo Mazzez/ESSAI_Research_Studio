@@ -2,7 +2,7 @@
 
 **ESSAI Research Studio** · ESSAI Learning · Document 08 · 28 novembre 2026, mis à jour le 3 décembre 2026  
 Management des organisations (2A) · Parcours 1 · Étape 5 de la planification  
-**Équipe** · Mazzez Mohamed Amine, Bacem Ben Hamad, Ela Dhaouadi et Ibtihel Chouchene  
+**Équipe** · Ben Hamad Bacem, Chouchene Ibtihel, Dhaouadi Ela et Mazzez Mohamed Amine  
 **Enseignante** · Mme Lilia Trabelsi Masmoudi
 
 ## De la mission aux objectifs
@@ -25,7 +25,7 @@ L’équipe a retenu trois objectifs stratégiques (OS), sept objectifs tactique
 
 Le chapitre 3 définit un objectif SMART comme spécifique, mesurable, ambitieux mais accessible et réalisable, rattaché à la mission et défini dans le temps.
 
-*Sources — Cours de Management des organisations, chapitre 3, diapos 8 à 10. Document 07, Vision et mission, § 1. Cahier des charges, parcours 1, p. 1. Fiches de propositions de l’équipe (24 et 28 novembre 2026) et décisions du 3 décembre 2026.*
+*Sources — Cours de Management des organisations, chapitre 3, diapos 8 à 10. Document 07, Vision et mission, § 1. Cahier des charges, parcours 1, p. 1. Décisions de l’équipe du 3 décembre 2026.*
 
 ## OS1 · Réunir et relier les savoirs
 
@@ -58,7 +58,7 @@ D’ici **janvier 2028**, rendre six modules consultables sur un hébergement lo
 
 Les **quatre derniers modules**, de février à avril 2028, sont préparés par la relève : c’est son travail en autonomie (OT3.2). La couverture atteint ainsi dix modules avant juin 2028.
 
-*Repères — Document 06, Matrice SWOT, § 3, forces et faiblesses. Fiches d’objectifs de l’équipe, stratégiques p. 2, tactiques p. 1, opérationnels p. 1 et 2. Décisions du 3 décembre 2026.*
+*Repères — Document 06, Matrice SWOT, forces et faiblesses. Décisions du 3 décembre 2026.*
 
 ## OS2 · Trouver la bonne source
 
@@ -101,7 +101,7 @@ Fin **juin 2027**, après les examens du semestre 2, faire essayer le pilote par
 | **OP2.3.1** · Recruter vingt élèves volontaires qui suivent ou ont suivi les modules pilotes, et préparer un court questionnaire d’avis. | 17 au 28 mai 2027 | La liste des vingt volontaires, avec leur accord, et le questionnaire. |
 | **OP2.3.2** · Faire essayer le pilote aux vingt élèves, puis recueillir leur avis. | 21 juin au 2 juillet 2027 | Vingt questionnaires remplis et une synthèse d’une page : points forts, manques et part d’élèves prêts à le réutiliser. |
 
-*Repères — Document 06, Matrice SWOT, § 3, menaces. Fiches d’objectifs de l’équipe, stratégiques p. 2, tactiques p. 2, opérationnels p. 3 et 4. Décisions du 3 décembre 2026. Document 07, nouvelle orientation (décembre 2026).*
+*Repères — Document 06, Matrice SWOT, menaces. Décisions du 3 décembre 2026. Document 07, nouvelle orientation (décembre 2026).*
 
 ## OS3 · Garder et transmettre le savoir
 
@@ -133,4 +133,4 @@ D’ici **avril 2028**, la relève préparera seule les quatre derniers modules,
 
 À la **passation de juin 2028**, les dossiers d’avril et le test de mai montreront que la relève sait déjà ajouter des modules et contrôler la qualité.
 
-*Repères — Document 06, Matrice SWOT, § 3, faiblesses. Fiches d’objectifs de l’équipe, stratégiques p. 3, tactiques p. 3, opérationnels p. 5 et 6. Décisions du 3 décembre 2026.*
+*Repères — Document 06, Matrice SWOT, faiblesses. Décisions du 3 décembre 2026.*

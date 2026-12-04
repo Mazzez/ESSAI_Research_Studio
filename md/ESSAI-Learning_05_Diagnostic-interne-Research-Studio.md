@@ -1,7 +1,7 @@
 ---
 titre: "ESSAI Learning — 05. Diagnostic interne de ESSAI Research Studio"
 projet: "Management des organisations (2A) — Parcours 1 : ESSAI Learning"
-equipe: "Mazzez Mohamed Amine, Bacem Ben Hamad, Ela Dhaouadi, Ibtihel Chouchene"
+equipe: "Ben Hamad Bacem, Chouchene Ibtihel, Dhaouadi Ela, Mazzez Mohamed Amine"
 date: 2026-11-22
 statut: "Étape 2 de la méthode du cours (diagnostic interne). Suite : la matrice SWOT."
 ---
@@ -90,7 +90,7 @@ statut: "Étape 2 de la méthode du cours (diagnostic interne). Suite : la matri
 
 | Constat | Avantage ou désavantage | + / − |
 |---|---|---|
-| **Une mémoire durable de l'école.** Cours, TD corrigés, PFE et PFA restent accessibles d'une promotion à l'autre, au lieu de se perdre. | Ce que les groupes de promo ne font pas : les documents y sont éparpillés, et presque rien n'est gardé d'une promotion à l'autre (02 ; Porter, 2.2). | **+ fort** |
+| **Une mémoire durable de l'école.** Cours, TD corrigés, PFE et PFA restent accessibles d'une promotion à l'autre, au lieu de se perdre. | Ce que les groupes de promo ne font pas : les documents y sont éparpillés, et presque rien n'est gardé d'une promotion à l'autre (Porter, 2.2). | **+ fort** |
 | **Un stock à réunir.** Les documents sont éparpillés, dans des formats variés : PDF, diapositives, photos, scans *(à confirmer)*. | Avant la première réponse, il faut les réunir, les trier et les préparer. Une photo floue ou un scan mal lu donne une mauvaise réponse. | **− moyen** |
 | **Une mise à jour exigeante.** À chaque période, de nouveaux cours, PFE et articles à intégrer. | Un travail continu : sans lui, l'outil prend du retard, et les élèves retournent aux groupes de promo. | **− fort** |
 
@@ -146,7 +146,6 @@ statut: "Étape 2 de la méthode du cours (diagnostic interne). Suite : la matri
 - Cours de Management des organisations : chapitre 3 (le diagnostic interne, la méthode type) et chapitre 4 (les fonctions de l'entreprise).
 - ESSAI, *Cahier des charges — Projet Management des organisations*, 2026.
 - Équipe ESSAI Learning : décisions de la réunion de novembre 2026, et première fiche SWOT de Research Studio (novembre 2026).
-- ESSAI Learning — 02. Idées pour l'équipe, 01/11/2026.
 - ESSAI Learning — 03. Analyse PESTEL de ESSAI Research Studio, 18/11/2026 : les chiffres et les faits extérieurs cités ici y sont sourcés.
 - ESSAI Learning — 04. Analyse des 5 forces de Porter de ESSAI Research Studio, 19/11/2026 : idem.
 

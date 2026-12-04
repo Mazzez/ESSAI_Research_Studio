@@ -1,7 +1,7 @@
 ---
 titre: "ESSAI Learning — 03. Analyse PESTEL de ESSAI Research Studio"
 projet: "Management des organisations (2A) — Parcours 1 : ESSAI Learning"
-equipe: "Mazzez Mohamed Amine, Bacem Ben Hamad, Ela Dhaouadi, Ibtihel Chouchene"
+equipe: "Ben Hamad Bacem, Chouchene Ibtihel, Dhaouadi Ela, Mazzez Mohamed Amine"
 date: 2026-11-18
 statut: "Étape 1 de la méthode du cours (PESTEL). Suite : 5 forces de Porter, diagnostic interne, puis SWOT."
 ---
@@ -23,7 +23,7 @@ statut: "Étape 1 de la méthode du cours (PESTEL). Suite : 5 forces de Porter, 
 |---|---|---|
 | L'État a présenté sa **stratégie nationale de l'IA 2026-2030** (août 2026). Elle vise la **souveraineté numérique** (garder ses données et ses outils dans le pays) et met la protection des données au même niveau que l'innovation [1]. | Une IA locale, qui garde les données à l'école, suit la ligne de l'État : c'est un argument pour convaincre la direction. | **O fort** |
 | Le ministère de l'Enseignement supérieur prépare l'**intégration de l'IA à l'université** : atelier national de l'UVT en avril 2025, orientations stratégiques et plan d'action [2]. | Le sujet est prioritaire pour la tutelle : l'école a intérêt à montrer un projet concret. | **O moyen** |
-| Le ministère a lancé **ELM / « علم »** (E-learning Mentor) en mai 2025 : une bibliothèque virtuelle **appuyée sur l'IA**, pour les étudiants, les enseignants et le personnel. Il veut l'agrandir et invite les universités à y verser cours et références [3]. | Double effet. L'État soutient ce type d'outil, et Research Studio pourrait s'y relier (O). Mais un outil national gratuit recoupe une partie de notre idée (M) : à étudier dans Porter. | **O + M** |
+| Le ministère a lancé **ELM / « علم »** (E-learning Mentor) en mai 2025 : une bibliothèque virtuelle **appuyée sur l'IA**, pour les étudiants, les enseignants et le personnel. Il veut l'agrandir et invite les universités à y verser cours et références [3]. | Double effet. L'État soutient ce type d'outil (O). Mais un outil national gratuit recoupe une partie de notre idée (M) : à étudier dans Porter. | **O + M** |
 | **Un budget public serré :** déficit prévu à 6 % du PIB en 2026 [4]. Le projet de budget 2027 prévoit +4,4 % pour l'Enseignement supérieur [5], moins que l'inflation prévue en 2027 (5,4 %) [6] : avec la hausse des prix, ce budget baisse un peu. | Peu d'argent public pour un serveur avec carte graphique : il faudra d'autres financements (dons, partenaires). | **M fort** |
 
 ### E — Économique
@@ -38,7 +38,7 @@ statut: "Étape 1 de la méthode du cours (PESTEL). Suite : 5 forces de Porter, 
 
 | Fait | Effet sur Research Studio | O / M |
 |---|---|---|
-| **On lit de moins en moins :** les adultes passent 61 h par mois sur Facebook contre environ 5 h à lire (Emrhod, mai 2025) [12]. Le ministère de l'Éducation a fait de 2026 l'**« Année de la lecture »** à l'école [13]. | Notre problème de départ est réel et reconnu. Research Studio peut **ramener à la lecture**, s'il montre toujours le passage exact à lire. À confirmer chez les élèves de l'ESSAI (questionnaire). | **O fort** |
+| **On lit de moins en moins :** les adultes passent 61 h par mois sur Facebook contre environ 5 h à lire (Emrhod, mai 2025) [12]. Le ministère de l'Éducation a fait de 2026 l'**« Année de la lecture »** à l'école [13]. | Notre problème de départ est réel et reconnu. Research Studio peut **ramener à la lecture**, s'il montre toujours le passage exact à lire. À confirmer chez les élèves de l'ESSAI (questionnaire). | **O moyen** |
 | **L'IA fait déjà partie des habitudes :** 93 % des utilisateurs de 18 à 24 ans disent y mettre des informations scolaires ou universitaires (Medianet, février 2026) [14]. | Les élèves savent déjà utiliser un assistant (O). Mais ils sont habitués à ChatGPT (M), et leurs données partent à l'étranger, ce que l'outil local évite. | **O + M** |
 
 ### T — Technologique

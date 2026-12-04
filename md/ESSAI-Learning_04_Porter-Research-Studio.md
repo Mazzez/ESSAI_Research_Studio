@@ -1,7 +1,7 @@
 ---
 titre: "ESSAI Learning — 04. Analyse des 5 forces de Porter de ESSAI Research Studio"
 projet: "Management des organisations (2A) — Parcours 1 : ESSAI Learning"
-equipe: "Mazzez Mohamed Amine, Bacem Ben Hamad, Ela Dhaouadi, Ibtihel Chouchene"
+equipe: "Ben Hamad Bacem, Chouchene Ibtihel, Dhaouadi Ela, Mazzez Mohamed Amine"
 date: 2026-11-19
 statut: "Étape 1 de la méthode du cours, suite du PESTEL. Suite : diagnostic interne, puis SWOT."
 ---
@@ -26,7 +26,7 @@ statut: "Étape 1 de la méthode du cours, suite du PESTEL. Suite : diagnostic i
 | **ChatGPT**, l'outil de référence : une version gratuite et, depuis janvier 2026, la formule Go à 8 $ par mois (prix américain) dans tous les pays [1]. En Tunisie, 93 % des 18-24 ans qui utilisent l'IA disent y mettre des informations scolaires ou universitaires (Medianet, février 2026) [2]. | Un concurrent très riche, qui progresse vite et que les élèves connaissent déjà. On ne le battra pas sur la culture générale : Research Studio doit gagner sur **les contenus de l'ESSAI** et la **source exacte**. | **M fort** |
 | **Google : Gemini Notebook** (le nouveau nom de NotebookLM depuis juillet 2026, plus de 30 millions d'utilisateurs) [3]. Gemini Notebook répond **seulement à partir des documents qu'on lui donne**, avec une citation pour chaque affirmation. Sa version gratuite accepte 100 carnets de 50 sources [4]. | Le concurrent le plus proche de notre idée : un élève peut y déposer lui-même ses cours. Mais il n'a ni les TD corrigés, ni les PFE, ni la bibliothèque de l'ESSAI, et les documents partent chez Google. | **M fort** |
 | **Des moteurs de recherche d'articles avec IA :** depuis novembre 2025, Google teste Scholar Labs (accès encore limité). Il cherche les articles qui répondent à une question et explique ce que chacun apporte [5]. | Un concurrent sur la couche « articles scientifiques » seulement : il ne connaît ni les cours ni les PFE de l'ESSAI. | **M moyen** |
-| **ELM / « علم »**, la bibliothèque virtuelle du ministère, appuyée sur l'IA, lancée en mai 2025 [6] : publications, cours et travaux de recherche, gratuits pour les étudiants, les enseignants et les chercheurs [7]. | Un concurrent public, gratuit et soutenu par l'État (M). Mais aussi un **partenaire possible** : Research Studio peut s'y relier ou y verser des contenus (O). Son usage réel par les élèves reste à vérifier. | **O + M** |
+| **ELM / « علم »**, la bibliothèque virtuelle du ministère, appuyée sur l'IA, lancée en mai 2025 [6] : publications, cours et travaux de recherche, gratuits pour les étudiants, les enseignants et les chercheurs [7]. | Un concurrent public, gratuit et soutenu par l'État. Mais il n'a ni les TD corrigés, ni les PFE de l'ESSAI. Son usage réel par les élèves reste à vérifier. | **M moyen** |
 
 **Intensité : forte.** Beaucoup d'outils gratuits ou peu chers, portés par des entreprises aux moyens énormes, qui s'améliorent chaque mois. Leur point faible commun : aucun ne connaît les contenus propres à l'ESSAI.
 
@@ -100,10 +100,9 @@ statut: "Étape 1 de la méthode du cours, suite du PESTEL. Suite : diagnostic i
 2. Des **modèles d'IA ouverts**, nombreux et gratuits : leurs fournisseurs n'ont pas de pouvoir sur nous. — *fort*
 3. Les offres étudiantes gratuites des géants **excluent la Tunisie** : un outil gratuit et de qualité répond à un vrai besoin. — *moyen*
 4. Beaucoup d'**articles en accès libre** (44 % en 2025) : moins de dépendance aux éditeurs. — *moyen*
-5. **ELM**, l'outil du ministère, peut devenir un partenaire. — *moyen*
 
 **Menaces**
-1. Des **concurrents gratuits, riches et rapides** : ChatGPT, Gemini et Gemini Notebook, qui répond déjà à partir des documents de l'élève, avec ses sources. — *fort*
+1. Des **concurrents gratuits, riches et rapides** : ChatGPT, Gemini Notebook, qui répond déjà avec ses sources, et ELM. — *fort*
 2. Des **substituts gratuits et installés** : YouTube et les groupes de promo. — *fort*
 3. Un **fournisseur de matériel presque en monopole** (Nvidia), et une mémoire plus chère. — *fort*
 4. Des **clients puissants** : la direction décide seule, et les élèves peuvent partir sans frais. — *fort*

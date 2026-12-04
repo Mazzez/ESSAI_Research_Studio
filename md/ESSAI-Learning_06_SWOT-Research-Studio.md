@@ -1,7 +1,7 @@
 ---
 titre: "ESSAI Learning — 06. Matrice SWOT de ESSAI Research Studio"
 projet: "Management des organisations (2A) — Parcours 1 : ESSAI Learning"
-equipe: "Mazzez Mohamed Amine, Bacem Ben Hamad, Ela Dhaouadi, Ibtihel Chouchene"
+equipe: "Ben Hamad Bacem, Chouchene Ibtihel, Dhaouadi Ela, Mazzez Mohamed Amine"
 date: 2026-11-22
 statut: "Étape 3 de la méthode du cours (SWOT). Suite : la vision et la mission."
 ---
@@ -62,7 +62,7 @@ Un graphe de connaissances relie trois couches et est interrogé par un système
 
 *Ce qui peut la porter · PESTEL (03) et Porter (04)*
 
-1. Une **IA souveraine voulue par l'État** à l'université : stratégie 2026-2030, plan de l'UVT, et ELM, l'outil du ministère, qui peut devenir un partenaire. — *fort* · 03, 04
+1. Une **IA souveraine voulue par l'État** à l'université : stratégie 2026-2030, plan de l'UVT, et ELM, l'outil du ministère. — *fort* · 03
 2. La **charte de l'UVT** demande des outils internes et des sources vérifiées : c'est ce que fait Research Studio. — *fort* · 03
 3. Une **barrière à l'entrée en notre faveur** : sans l'école, personne ne peut réunir les contenus de l'ESSAI et la base alumni. — *fort* · 04
 4. Des **modèles d'IA ouverts**, nombreux et gratuits : le LLM local devient possible, et leurs fournisseurs n'ont pas de pouvoir sur nous. — *fort* · 03, 04
@@ -85,7 +85,6 @@ Un graphe de connaissances relie trois couches et est interrogé par un système
 
 *Les numéros renvoient aux synthèses pour le SWOT des documents 03 et 04.*
 
-- **IA souveraine :** PESTEL, opportunité 1, et Porter, opportunité 5 (ELM partenaire).
 - **Modèles d'IA ouverts :** PESTEL, opportunité 3, et Porter, opportunité 2.
 - **IA payante trop chère :** PESTEL, opportunité 4, et Porter, opportunité 3.
 - **Concurrents gratuits :** PESTEL, menace 4, et Porter, menace 1.

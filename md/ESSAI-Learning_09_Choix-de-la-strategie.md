@@ -22,7 +22,7 @@ La **domination par les coûts** apporte peu face aux assistants et aux groupes 
 
 ## Stratégie de groupe (corporate) · Quelle activité voulons-nous développer ?
 
-Research Studio prépare la question que l’étudiant ou l’enseignant pose à l’IA de son choix, avec le contexte de l’ESSAI. Il indique ensuite le module, le chapitre, la page ou l’article où lire le passage qui permet de vérifier la réponse. Pour ce qui ne doit pas sortir de l’école, comme un sujet d’examen, il répond lui-même, en local. Il peut aussi proposer à l’étudiant le profil LinkedIn et l’email d’un diplômé expert du domaine qui a accepté d’être contacté. Choisir de développer ce seul service, préparer la question et vérifier la réponse dans les sources de l’école, c’est la **spécialisation**.
+Research Studio prépare la question que l’étudiant ou l’enseignant pose à l’IA de son choix, avec le contexte de l’ESSAI. Il indique ensuite le module, le chapitre, la page ou l’article où lire le passage qui permet de vérifier la réponse. Si l’utilisateur le préfère, il répond lui-même, en local. Il peut aussi proposer à l’étudiant le profil LinkedIn et l’email d’un diplômé expert du domaine qui a accepté d’être contacté. Choisir de développer ce seul service, préparer la question et vérifier la réponse dans les sources de l’école, c’est la **spécialisation**.
 
 Les diplômés volontaires ont un seul rôle, **conseiller les étudiants hors de la plateforme**. La mise en relation avec les alumni est un autre sujet du cahier des charges (ESSAI Connect). Un diplômé peut recommander un chapitre que l’étudiant recherche ensuite dans Research Studio.
 

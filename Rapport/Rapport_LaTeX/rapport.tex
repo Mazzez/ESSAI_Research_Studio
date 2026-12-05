@@ -264,7 +264,7 @@ UVT & Université Virtuelle de Tunis\\
 
 Le module de Management des organisations de deuxième année demande aux élèves ingénieurs de l'ESSAI de mettre en pratique les concepts et les outils du cours sur une problématique réelle, selon un fil conducteur : observer, rechercher, aller sur le terrain, analyser, diagnostiquer, puis recommander (ESSAI, 2026a). Dans le parcours 1, qui prend l'ESSAI comme terrain de projet, le sujet ESSAI Learning demande comment concevoir une plateforme de partage de ressources et d'e-learning répondant aux besoins des étudiants et des enseignants de l'école.
 
-Notre équipe y répond avec ESSAI Research Studio, un assistant de recherche documentaire qui s'appuie sur les sources de l'école : cours et travaux dirigés (TD) corrigés, livres de la bibliothèque, projets de fin d'études (PFE) et articles scientifiques. Le projet part d'un constat, encore à vérifier sur le terrain : les étudiants lisent de moins en moins les livres et les articles liés à leurs études, surtout pendant un projet, et se tournent vers des assistants d'intelligence artificielle (IA) qui ne citent pas leurs sources. D'où la problématique de ce rapport :
+Notre équipe y répond avec ESSAI Research Studio, un assistant de recherche documentaire qui s'appuie sur les sources de l'école : cours et travaux dirigés (TD) corrigés, livres de la bibliothèque, projets de fin d'études (PFE) et articles scientifiques. Le projet part d'un constat, encore à vérifier sur le terrain : les étudiants lisent de moins en moins les livres et les articles liés à leurs études, surtout pendant un projet, et se tournent vers des assistants d'intelligence artificielle (IA). Ces assistants peuvent citer leurs sources, mais elles ne sont pas toujours fiables ni cohérentes avec ce qui est enseigné à l'ESSAI, et ils peuvent même inventer une réponse ou une référence (on parle d'« hallucination »). D'où la problématique de ce rapport :
 
 \begin{quote}
 \textbf{Comment l'ESSAI peut-elle mettre son propre savoir au service d'étudiants et d'enseignants qui utilisent déjà l'IA, en garantissant des sources vérifiables et la protection de ses documents, avec des moyens humains et financiers limités ?}
@@ -314,7 +314,7 @@ Le constat qui fonde le projet reste une hypothèse, mais plusieurs faits nation
 
 Research Studio repose sur trois couches de contenus : (1) les cours et les TD, avec leurs corrigés ; (2) les livres de la bibliothèque, les PFE et les PFA ; (3) les articles scientifiques et les nouveautés du domaine. Un graphe de connaissances relie chaque notion du cours aux chapitres de livres qui l'approfondissent, aux PFE qui l'ont appliquée et aux articles récents ; il est interrogé par un système RAG associé à un LLM hébergé sur un serveur local de l'école.
 
-Dans sa première version (novembre 2026), l'outil répondait lui-même à partir des sources de l'école. En décembre 2026, l'équipe l'a réorienté : Research Studio ne remplace pas l'IA que l'étudiant utilise déjà, il lui apporte le contexte de l'ESSAI (figure~\ref{fig:fonct}). L'outil prépare d'abord le prompt, c'est-à-dire la consigne donnée à l'IA ; l'utilisateur le pose à l'IA de son choix (ChatGPT, Claude ou Gemini), puis vérifie la réponse dans le passage exact indiqué : module, chapitre, page ou article. La réponse directe en local reste possible, au second plan, pour ce qui ne doit pas sortir de l'école, comme un sujet d'examen. L'outil peut aussi proposer le profil LinkedIn et l'email d'un diplômé expert du domaine qui a accepté d'être contacté. Les enseignants s'en servent de la même façon, par exemple pour mettre à jour un cours, lancer une recherche ou explorer un autre domaine.
+Dans sa première version (novembre 2026), l'outil répondait lui-même à partir des sources de l'école. En décembre 2026, l'équipe l'a réorienté : Research Studio ne remplace pas l'IA que l'étudiant utilise déjà, il lui apporte le contexte de l'ESSAI (figure~\ref{fig:fonct}). L'outil prépare d'abord le prompt, c'est-à-dire la consigne donnée à l'IA ; l'utilisateur le pose à l'IA de son choix (ChatGPT, Claude ou Gemini), puis vérifie la réponse dans le passage exact indiqué : module, chapitre, page ou article. La réponse directe en local reste possible si l'utilisateur la préfère. L'outil peut aussi proposer le profil LinkedIn et l'email d'un diplômé expert du domaine qui a accepté d'être contacté. Les enseignants s'en servent de la même façon, par exemple pour mettre à jour un cours, lancer une recherche ou explorer un autre domaine.
 
 \begin{figure}[!htp]
 \centering
@@ -323,7 +323,7 @@ Dans sa première version (novembre 2026), l'outil répondait lui-même à parti
   arr/.style={-{Stealth[length=2mm]}, semithick},
   lab/.style={font=\scriptsize, inner sep=1.5pt}]
   \node[box, text width=4.2cm] (g) {\textbf{Graphe de connaissances}\\[-1pt]{\footnotesize (1) cours et TD corrigés ; (2) livres, PFE et PFA ; (3) articles}};
-  \node[box, text width=4.2cm, below=3mm of g] (r) {\textbf{RAG et LLM local}\\[-1pt]{\footnotesize cherche les passages, prépare le prompt, répond en local pour le sensible}};
+  \node[box, text width=4.2cm, below=3mm of g] (r) {\textbf{RAG et LLM local}\\[-1pt]{\footnotesize cherche les passages, prépare le prompt, répond en local au choix de l'utilisateur}};
   \node[draw, dashed, rounded corners=3pt, fit=(g)(r), inner sep=6pt] (s) {};
   \node[font=\footnotesize\bfseries, anchor=south] at (s.north) {Serveur local de l'ESSAI};
   \node[font=\footnotesize\itshape, anchor=north] at (s.south) {les documents restent};
@@ -408,9 +408,9 @@ Le terrain étudié est la Tunisie, ainsi que le marché mondial de l'IA (tablea
 \endhead
 \bottomrule
 \endlastfoot
-Politique & Stratégie nationale de l'IA 2026-2030 : souveraineté numérique et protection des données (La Presse, 2026a). Plan de l'UVT pour l'IA à l'université (UVT, 2025a). ELM, bibliothèque virtuelle du ministère appuyée sur l'IA (African Manager, 2025). Déficit public prévu à 6~\% du PIB en 2026 (Service économique régional de Tunis, 2026) ; budget 2027 de l'Enseignement supérieur : +4,4~\%, moins que l'inflation prévue de 5,4~\% (Tuniscope, 2026a, 2026b). & IA locale dans la ligne de l'État (O fort) ; sujet prioritaire pour la tutelle (O moyen) ; ELM soutient ce type d'outil mais recoupe l'idée (O et M) ; peu d'argent public pour un serveur (M fort).\\
+Politique & Stratégie nationale de l'IA 2026-2030 : souveraineté numérique et protection des données (La Presse, 2026a). Plan de l'UVT pour l'IA à l'université (UVT, 2025a). ELM, bibliothèque virtuelle du ministère appuyée sur l'IA (African Manager, 2025). Déficit public prévu à 6~\% du PIB en 2026 (Service économique régional de Tunis, 2026) ; budget 2027 de l'Enseignement supérieur : +4,4~\%, moins que l'inflation prévue de 5,4~\% (Tuniscope, 2026a, 2026b). & IA locale dans la ligne de l'État (O fort) ; sujet prioritaire pour la tutelle (O moyen) ; ELM montre que l'État soutient ce type d'outil, mais recoupe l'idée (O et M) ; peu d'argent public pour un serveur (M fort).\\
 Économique & Croissance prévue de 2,3~\% en 2026 (Tuniscope, 2026c) ; inflation de 5,6~\% en octobre 2026 (La Presse, 2026b). ChatGPT Plus : 20~\$ par mois, soit environ 59~DT (OpenAI, 2026a). Pénurie mondiale de mémoire liée à l'IA : le matériel renchérit, et Samsung annonce pire en 2027 (RTBF, 2026). & Peu de moyens pour l'école et pour d'éventuels sponsors (M moyen) ; un outil gratuit de l'école a une vraie valeur (O fort) ; un serveur plus cher que prévu (M fort).\\
-Socioculturel & Recul de la lecture ; 2026, « Année de la lecture » (L'Économiste Maghrébin, 2025a, 2025b). 93~\% des 18-24 ans qui utilisent l'IA y mettent des informations scolaires (Medianet, 2026a). & Problème reconnu, à confirmer à l'ESSAI (O fort) ; élèves habitués à l'IA, mais à des outils étrangers (O et M).\\
+Socioculturel & Recul de la lecture ; 2026, « Année de la lecture » (L'Économiste Maghrébin, 2025a, 2025b). 93~\% des 18-24 ans qui utilisent l'IA y mettent des informations scolaires (Medianet, 2026a). & Problème reconnu, à confirmer à l'ESSAI (O moyen) ; élèves habitués à l'IA, mais à des outils étrangers (O et M).\\
 Technologique & Modèles ouverts (Qwen, Mistral, Gemma, DeepSeek), certains sous licence libre Apache 2.0 (DEV Community, 2026a) ; un modèle de 4 à 14 milliards de paramètres tourne sur une carte graphique courante (Layer3 Labs, 2026). Progrès rapides des géants (OpenAI, 2026a). Tunisie 29\textsuperscript{e} mondiale pour les publications sur l'IA (La Presse, 2026a). Erreurs des LLM, même avec un RAG (Magesh et al., 2025). & LLM local possible sans abonnement (O fort) ; un outil d'école vite dépassé (M fort) ; des compétences dans le pays (O moyen) ; sources vérifiées utiles, erreurs à tester (O et M).\\
 Écologique & Électricité des centres de données plus que doublée d'ici 2030 (Agence internationale de l'énergie, 2025) ; la charte de l'UVT demande des outils sobres (UVT, 2025b). Solaire dans les bâtiments publics : 65 millions de dinars en 2026 (Managers, 2025). & Contrainte, mais argument pour un petit modèle local, à mesurer (M moyen) ; électricité plus propre pour le serveur (O moyen).\\
 Légal & Loi organique n\textsuperscript{o}~2004-63 (2004) : déclaration à l'INPDP et accord écrit des personnes ; projet de loi plus strict, amendes jusqu'à 200\,000~DT (allAfrica, 2025 ; Business News, 2026). Droit d'auteur : extraits permis pour l'enseignement, avec la source (Loi n\textsuperscript{o}~2009-33, 2009) ; à notre lecture, rien sur la copie d'œuvres entières dans une IA. Charte de l'IA de l'UVT (UVT, 2025b). Pas de loi propre à l'IA en Tunisie (L'Économiste Maghrébin, 2026). & Accords et déclaration dès la conception (M moyen) ; accord des auteurs pour des œuvres entières (M fort) ; outil interne qui cite ses sources, comme le veut la charte (O fort) ; liberté d'expérimenter, mais des règles qui peuvent changer (M faible).\\
@@ -478,7 +478,7 @@ Research Studio est donc solide sur l'idée et fragile sur les moyens. Ses force
 
 \section{La matrice SWOT}
 
-La matrice SWOT réunit les forces (F) et les faiblesses (Fa) du diagnostic interne, et les opportunités (O) et les menaces (M) du diagnostic externe ; un point relevé à la fois par le PESTEL et par Porter n'est compté qu'une fois, avec le poids le plus fort (tableau~\ref{tab:swot}). Ses codes sont repris dans la suite du rapport. Cinq points ont ainsi été réunis : l'IA souveraine, les modèles ouverts, le coût de l'IA payante, les concurrents gratuits et le matériel plus cher.
+La matrice SWOT réunit les forces (F) et les faiblesses (Fa) du diagnostic interne, et les opportunités (O) et les menaces (M) du diagnostic externe ; un point relevé à la fois par le PESTEL et par Porter n'est compté qu'une fois, avec le poids le plus fort (tableau~\ref{tab:swot}). Ses codes sont repris dans la suite du rapport. Quatre points ont ainsi été réunis : les modèles ouverts, le coût de l'IA payante, les concurrents gratuits et le matériel plus cher.
 
 \begin{table}[!htp]
 \centering\footnotesize
@@ -503,7 +503,7 @@ La matrice SWOT réunit les forces (F) et les faiblesses (Fa) du diagnostic inte
 \midrule
 \hd{Opportunités (PESTEL et Porter)} & \hd{Menaces (PESTEL et Porter)}\\
 \midrule
-\textbf{O1} Une IA souveraine voulue par l'État à l'université : stratégie 2026-2030, plan de l'UVT, et ELM, l'outil du ministère, qui peut devenir un partenaire. \emph{Fort}\newline
+\textbf{O1} Une IA souveraine voulue par l'État à l'université : stratégie 2026-2030, plan de l'UVT, et ELM, l'outil du ministère. \emph{Fort}\newline
 \textbf{O2} La charte de l'UVT demande des outils internes et des sources vérifiées : c'est ce que fait Research Studio. \emph{Fort}\newline
 \textbf{O3} Une barrière à l'entrée en notre faveur : sans l'école, personne ne peut réunir les contenus de l'ESSAI et la base alumni. \emph{Fort}\newline
 \textbf{O4} Des modèles d'IA ouverts, nombreux et gratuits : le LLM local devient possible, et leurs fournisseurs n'ont pas de pouvoir sur nous. \emph{Fort}\newline
@@ -585,7 +585,7 @@ Le nombre d'élèves change peu, mais chaque promotion ajoute des cours et des P
 
 \section{Stratégie de groupe : la spécialisation}
 
-Au niveau des activités, l'équipe choisit la \textbf{spécialisation} : un seul service, préparer la question et vérifier la réponse dans les sources de l'école. La réponse en local pour le sensible reste rattachée à ce service, tout comme le profil LinkedIn et l'email d'un diplômé expert du domaine qui a accepté d'être contacté, que l'outil peut proposer. Les diplômés volontaires ont un seul rôle, conseiller les étudiants hors de la plateforme ; la mise en relation avec les alumni relève du sujet ESSAI Connect. Il n'y a \textbf{pas de coopération avec ELM} : la bibliothèque virtuelle du ministère reste un concurrent, dont Research Studio se distingue par les TD corrigés et les PFE propres à l'ESSAI. O1 (IA souveraine voulue par l'État) reste portée par la stratégie nationale et le plan de l'UVT.
+Au niveau des activités, l'équipe choisit la \textbf{spécialisation} : un seul service, préparer la question et vérifier la réponse dans les sources de l'école. La réponse directe en local, au choix de l'utilisateur, reste rattachée à ce service, tout comme le profil LinkedIn et l'email d'un diplômé expert du domaine qui a accepté d'être contacté, que l'outil peut proposer. Les diplômés volontaires ont un seul rôle, conseiller les étudiants hors de la plateforme ; la mise en relation avec les alumni relève du sujet ESSAI Connect. Il n'y a \textbf{pas de coopération avec ELM} : la bibliothèque virtuelle du ministère reste un concurrent, dont Research Studio se distingue par les TD corrigés et les PFE propres à l'ESSAI. O1 (IA souveraine voulue par l'État) reste portée par la stratégie nationale et le plan de l'UVT.
 
 \section{La proposition de valeur}
 
@@ -593,7 +593,7 @@ Chaque public reçoit une proposition de valeur qui part de ses habitudes, ce qu
 
 \begin{itemize}
 \item \textbf{Pour les élèves :} « Gardez votre IA : Research Studio lui donne le contexte de l'ESSAI, et vous montre où vérifier. » Le prompt apporte à l'IA le niveau, les notions et la méthode vus en cours ; l'élève obtient le passage exact à lire plutôt que des références inventées, sans changer d'outil ni payer d'abonnement, et, à force de voir de bons prompts, il apprend à en écrire lui-même.
-\item \textbf{Pour les enseignants :} « Vos cours restent à l'école, et vos élèves apprennent à utiliser l'IA avec de vraies sources. » Avec la règle « le prompt sort, les documents restent », un cours versé dans Research Studio ne part jamais vers une IA externe ; l'outil aide aussi à préparer un cours ou un TD avec leur propre IA, les contenus sensibles comme un sujet d'examen sont traités en local, et les élèves sont incités à vérifier leurs sources et à déclarer leur usage de l'IA, comme le demande la charte.
+\item \textbf{Pour les enseignants :} « Vos cours restent à l'école, et vos élèves apprennent à utiliser l'IA avec de vraies sources. » Avec la règle « le prompt sort, les documents restent », un cours versé dans Research Studio ne part jamais vers une IA externe ; l'outil aide aussi à préparer un cours ou un TD avec leur propre IA, ou en local s'ils le préfèrent, par exemple pour un sujet d'examen, et les élèves sont incités à vérifier leurs sources et à déclarer leur usage de l'IA, comme le demande la charte.
 \item \textbf{Pour la direction :} un outil sans abonnement, conforme à la charte de l'UVT, qui garde les documents à l'école.
 \end{itemize}
 
@@ -602,7 +602,7 @@ Chaque public reçoit une proposition de valeur qui part de ses habitudes, ce qu
 % =====================================================================
 \chapter{Plans d'action et budget}
 
-Le cours distingue l'objectif, qui dit quoi atteindre, du plan, qui dit comment : plan d'action, calendrier, programme d'activités et délégation des responsabilités ; le plan opérationnel chiffré constitue le budget. Trois niveaux sont retenus : stratégique (juin 2028, l'équipe avec la direction), tactique (année 2027, un responsable par fonction) et opérationnel (deux à six semaines, une personne par tâche).
+Le cours distingue l'objectif, qui dit quoi atteindre, du plan, qui dit comment : plan d'action, calendrier, programme d'activités et délégation des responsabilités ; le plan opérationnel chiffré constitue le budget. Trois niveaux sont retenus : stratégique (juin 2028, l'équipe avec la direction), tactique (2027 et début 2028, un responsable par fonction) et opérationnel (deux à six semaines, une personne par tâche).
 
 \section{Le plan stratégique}
 

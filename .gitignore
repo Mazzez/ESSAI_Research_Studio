@@ -1,0 +1,12 @@
+# Fichiers de macOS
+.DS_Store
+__MACOSX/
+
+# Fichiers produits par la compilation LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

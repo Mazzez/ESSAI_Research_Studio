@@ -110,7 +110,7 @@ statut: "Étape 1 de la méthode du cours, suite du PESTEL. Suite : diagnostic i
 
 ## 5. À vérifier sur le terrain
 
-- **Questionnaire aux élèves :** quels outils utilisent-ils pour étudier (ChatGPT, Gemini, Gemini Notebook, ELM, YouTube, groupes de promo) ? Qu'est-ce qui les ferait changer ?
+- **Questionnaire aux élèves :** quels outils utilisent-ils pour étudier (ChatGPT, Gemini, Gemini Notebook, YouTube, groupes de promo) ? Qu'est-ce qui les ferait changer ?
 - **Enseignants :** acceptent-ils de verser leurs cours et leurs TD corrigés ? À quelles conditions ?
 - **Direction et service informatique :** quel budget pour le serveur ?
 

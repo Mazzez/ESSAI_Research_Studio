@@ -85,7 +85,7 @@ statut: "Étape 1 de la méthode du cours (PESTEL). Suite : 5 forces de Porter, 
 
 ## 4. À vérifier sur le terrain
 
-- **Questionnaire :** les élèves connaissent-ils et utilisent-ils **ELM** ? Combien paient un abonnement d'IA ? Lisent-ils les livres et articles conseillés ?
+- **Questionnaire :** combien d'élèves paient un abonnement d'IA ? Lisent-ils les livres et articles conseillés ?
 - **Direction et DES :** l'ESSAI applique-t-elle la charte de l'UVT, ou a-t-elle ses propres règles sur l'IA ? Fait-elle partie du programme solaire des bâtiments publics ?
 - **Service informatique :** accès depuis l'extérieur.
 - **Base alumni :** les anciens ont-ils accepté d'être contactés ?

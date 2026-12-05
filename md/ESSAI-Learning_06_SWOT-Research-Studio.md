@@ -11,7 +11,7 @@ statut: "Étape 3 de la méthode du cours (SWOT). Suite : la vision et la missio
 ## 1. Le cadre
 
 - **Le but (cours, chapitre 3) :** résumer les deux diagnostics dans une seule matrice. Les **forces** et les **faiblesses** viennent de l'intérieur (diagnostic interne, 05). Les **opportunités** et les **menaces** viennent de l'extérieur (PESTEL, 03, et 5 forces de Porter, 04).
-- **D'où viennent les points :** de la synthèse de chacun des trois documents, sans rien ajouter. Quand le PESTEL et Porter disent la même chose, les deux points sont réunis en un seul, avec le poids le plus fort (voir la partie 4). Trois points du PESTEL ne sont pas repris, par choix de l'équipe : le droit d'auteur et les données personnelles (menace 3, poids fort), l'énergie consommée par l'IA (menace 5, poids moyen) et le recul de la lecture (opportunité 5, poids moyen).
+- **D'où viennent les points :** de la synthèse de chacun des trois documents, sans rien ajouter. Quand le PESTEL et Porter disent la même chose, les deux points sont réunis en un seul, avec le poids le plus fort (voir la partie 4). Quatre points du PESTEL ne sont pas repris, par choix de l'équipe : le droit d'auteur et les données personnelles (menace 3, poids fort), l'énergie consommée par l'IA (menace 5, poids moyen), le recul de la lecture (opportunité 5, poids moyen) et le solaire dans les bâtiments publics (opportunité 6, poids moyen).
 - **Comment lire :** chaque point garde son poids (**fort** ou **moyen**). Les opportunités et les menaces indiquent aussi leur document d'origine (03, 04, ou les deux).
 - **Le format :** la matrice tient sur une fiche d'une page (version PDF), avec le projet en bref.
 
@@ -21,7 +21,7 @@ statut: "Étape 3 de la méthode du cours (SWOT). Suite : la vision et la missio
 
 *hypothèse à vérifier*
 
-Les étudiants lisent de moins en moins les livres et les articles liés à leurs études, surtout pendant un projet. Ils se tournent vers des assistants d'IA qui ne citent pas leurs sources.
+Les étudiants lisent de moins en moins les livres et les articles liés à leurs études, surtout pendant un projet. Ils se tournent vers des assistants d'IA. Ces assistants peuvent citer leurs sources, mais elles ne sont pas toujours fiables ni cohérentes avec ce qui est enseigné à l'ESSAI, et ils peuvent même inventer une réponse ou une référence (« hallucination »).
 
 ### La solution
 
@@ -68,7 +68,6 @@ Un graphe de connaissances relie trois couches et est interrogé par un système
 4. Des **modèles d'IA ouverts**, nombreux et gratuits : le LLM local devient possible, et leurs fournisseurs n'ont pas de pouvoir sur nous. — *fort* · 03, 04
 5. L'**IA payante coûte cher** aux étudiants, et les offres gratuites des géants excluent la Tunisie : un outil gratuit de l'école a de la valeur. — *fort* · 03, 04
 6. Beaucoup d'**articles en accès libre** (44 % en 2025) : moins de dépendance aux éditeurs. — *moyen* · 04
-7. Le **solaire** dans les bâtiments publics : une énergie propre possible pour le serveur. — *moyen* · 03
 
 ### Menaces
 
@@ -92,7 +91,7 @@ Un graphe de connaissances relie trois couches et est interrogé par un système
 
 ## À retenir
 
-- Le SWOT réunit le **dedans** (05) et le **dehors** (03 et 04) sur une seule page : 6 forces, 5 faiblesses, 7 opportunités et 6 menaces.
+- Le SWOT réunit le **dedans** (05) et le **dehors** (03 et 04) sur une seule page : 6 forces, 5 faiblesses, 6 opportunités et 6 menaces.
 - Les **forces de l'idée** rencontrent des **opportunités fortes** : IA souveraine, charte de l'UVT, et des contenus que personne d'autre ne peut réunir.
 - Les **faiblesses de moyens** (argent, matériel, relève) rencontrent les **menaces les plus fortes** : budgets serrés, matériel plus cher, concurrents gratuits.
 - **Prochaine étape :** la vision et la mission (étape 4 de la méthode).

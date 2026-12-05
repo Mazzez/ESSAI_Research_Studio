@@ -14,7 +14,7 @@ Le chapitre 3 résume la planification en trois questions. Voici les réponses d
 | --- | --- |
 | **Quoi ?** | Un plan stratégique jusqu’en juin 2028, quatre plans tactiques (un par fonction) et un plan opérationnel pour chacun des dix-sept objectifs opérationnels du 08. |
 | **Quand ?** | De janvier 2027 (premiers accords des enseignants) à juin 2028 (passation à la relève), avec trois moments de décision : le financement du serveur (janvier à avril 2027), le bilan du pilote (début juillet 2027) et la relève (octobre 2027). |
-| **Combien ?** | Une seule dépense : **6 517 DT** pour acheter le serveur avec carte graphique (faiblesse Fa2 : aucun budget, et un serveur à trouver), en mai 2027, financés par l’ASIA (Association de la Statistique et de l’Intelligence Artificielle), l’association de l’école. Le matériel et la solution restent la propriété de l’ESSAI. Les activités ne coûtent que du temps : les élèves de l’équipe et de la relève sont des volontaires. |
+| **Combien ?** | Une seule dépense : **9 000 DT** pour acheter le serveur avec carte graphique (faiblesse Fa2 : aucun budget, et un serveur à trouver), en mai 2027, financés par l’ASIA (Association de la Statistique et de l’Intelligence Artificielle), l’association de l’école. Le matériel et la solution restent la propriété de l’ESSAI. Les activités ne coûtent que du temps : les élèves de l’équipe et de la relève sont des volontaires. |
 
 ## Des objectifs aux plans
 
@@ -183,32 +183,38 @@ Les échéances et les preuves sont celles du 08. Les tableaux ajoutent qui agit
 
 Le budget est le plan opérationnel chiffré. Il ne compte qu’une dépense : l’achat du serveur avec carte graphique (faiblesse Fa2 : aucun budget, et un serveur à trouver). Les activités du plan ne coûtent que du temps, et le temps reste la ressource la plus rare (faiblesse Fa3 : une équipe qui a peu de temps).
 
-*Les prix ont été relevés le 3 décembre 2026 sur des sites de vente tunisiens. Ils sont TTC (toutes taxes comprises) et changent vite.*
+*Les prix ont été relevés les 3 et 5 décembre 2026 sur des sites de vente tunisiens. Ils sont TTC (toutes taxes comprises) et changent vite.*
 
 ### 5.1 Quel serveur choisir ?
 
 Le LLM local, le modèle d’IA qui cherche dans les documents, prépare les prompts et répond en local, tourne sur une carte graphique. D’après le PESTEL (03), un modèle de 4 à 14 milliards de paramètres tourne sur une carte graphique courante. Une carte de 16 Go de mémoire suffit donc, en principe, pour dix modules et pour les tests de 2028 ; le pilote dira quelle taille de modèle donne de bonnes réponses.
 
-**Pour combien de personnes ?** Research Studio doit servir environ **180 comptes** : environ 160 élèves ingénieurs (55 par niveau, en 1A, 2A et 3A) et environ 20 enseignants. Chacun se connecte avec son mail institutionnel (@essai.ucar.tn). Le nombre de comptes pèse peu sur le stockage : l’historique et les accords de 180 personnes tiennent largement sur un SSD de 1 To. Ce qui compte, c’est le nombre de questions posées **en même temps**. Hypothèse à vérifier : aux heures chargées (avant les examens ou les rendus de PFE), une dizaine de personnes attendent une réponse au même moment. Une carte de 16 Go peut traiter plusieurs questions à la fois, surtout avec un modèle de 7 à 8 milliards de paramètres ; avec un modèle de 14 milliards, elle en traite moins et les réponses ralentissent. Le serveur sert dès le pilote : le choix entre A et B se fait donc avant l’achat, en avril 2027. L’essai des vingt élèves en salle (OP2.3.2) mesurera le temps de réponse sur ce serveur. S’il est trop long, l’équipe choisira un modèle plus petit.
+**Pour combien de personnes ?** Research Studio doit servir environ **180 comptes** : environ 160 élèves ingénieurs (55 par niveau, en 1A, 2A et 3A) et environ 20 enseignants. Chacun se connecte avec son mail institutionnel (@essai.ucar.tn). Le nombre de comptes pèse peu sur le stockage : l’historique et les accords de 180 personnes prennent peu de place. Le SSD de 2 To garde surtout les documents des dix modules, l’index qui sert à retrouver les passages et les modèles d’IA à essayer. Ce qui compte, c’est le nombre de questions posées **en même temps**. Hypothèse à vérifier : aux heures chargées (avant les examens ou les rendus de PFE), une dizaine de personnes attendent une réponse au même moment. Une carte de 16 Go peut traiter plusieurs questions à la fois, surtout avec un modèle de 7 à 8 milliards de paramètres ; avec un modèle de 14 milliards, elle en traite moins et les réponses ralentissent. Le serveur sert dès le pilote : le choix entre A et B se fait donc avant l’achat, en avril 2027. L’essai des vingt élèves en salle (OP2.3.2) mesurera le temps de réponse sur ce serveur. S’il est trop long, l’équipe choisira un modèle plus petit.
 
 | | **A · PC complet avec carte 16 Go** (recommandée) | **B · PC avec carte 32 Go** |
 | --- | --- | --- |
-| Matériel | PC avec une RTX 5060 Ti 16 Go, 32 Go de mémoire vive, un SSD de 1 To et une alimentation de 750 W, sans Windows : un système libre et gratuit suffit | Une RTX 5090 32 Go, plus un PC capable de la recevoir |
-| Prix relevé | 4 769 DT, en stock | 18 599 DT pour la carte seule |
-| Pour nos objectifs | Suffisant, avec une garantie d’un an | Plus que nécessaire : la carte seule coûte près de quatre fois le PC complet de l’option A |
+| Carte graphique | RTX 5060 Ti, 16 Go de mémoire | RTX 5090, 32 Go de mémoire |
+| Processeur | AMD Ryzen 7 5800X, 8 cœurs (unités de calcul) : il ne freine pas la carte | AMD Ryzen 7 9700X, 8 cœurs, sur une carte mère X870 avec un port PCIe 5.0 x16, la prise la plus rapide pour la carte |
+| Mémoire vive | 64 Go (DDR4) | 64 Go (DDR5, plus récente) |
+| Stockage | Le SSD de 1 To livré avec le PC, plus un SSD de 2 To ajouté | Un SSD de 2 To |
+| Alimentation et boîtier | 750 W et boîtier, livrés avec le PC | 1 000 W, à la norme ATX 3.1 (faite pour ces cartes), avec le câble à 16 broches (12V-2x6) que demande la carte ; un boîtier qui accepte une carte de 42 cm ; un ventirad (refroidisseur du processeur) |
+| Système | Livré avec Windows 11 Pro ; un système libre et gratuit suffit pour le serveur | Un système libre et gratuit |
+| Prix relevé | 6 928 DT, en stock : le PC (5 999 DT) et le SSD de 2 To (929 DT) | 26 852 DT : la carte (18 599 DT) et les pièces du PC (8 253 DT) |
+| Pour nos objectifs | Suffisant, avec une garantie d’un an | Plus que nécessaire, pour près de quatre fois le prix de l’option A |
 
-Les PC de ce type coûtent de 4 769 à 6 559 DT ; le plus cher inclut Windows, inutile pour un serveur.
+Dans un serveur d’IA, c’est la carte graphique qui fait tourner le modèle. Le processeur prépare surtout les documents et les recherches : 8 cœurs suffisent. Le même PC avec un processeur plus récent (Ryzen 7 9700X) et de la mémoire DDR5 coûte 9 259 DT, soit 3 260 DT de plus pour un gain faible sur nos tâches.
 
 ### 5.2 Le budget d’achat · option A
 
 | Poste | Détail | Montant |
 | --- | --- | --- |
-| Serveur | Le PC complet décrit en 5.1, avec un système libre et gratuit | 4 769 DT |
+| Serveur | Le PC complet décrit en 5.1 : Ryzen 7 5800X, RTX 5060 Ti 16 Go et 64 Go de mémoire vive | 5 999 DT |
+| SSD de 2 To | Ajouté dans le serveur, pour les documents, l’index et les modèles d’IA | 929 DT |
 | Onduleur | 1 500 VA : une batterie qui protège le serveur pendant une coupure de courant et laisse le temps de l’éteindre proprement | 489 DT |
 | Disque de sauvegarde | Un disque dur externe de 2 To, pour garder une copie des documents hors du serveur | 409 DT |
-| **Sous-total** | | **5 667 DT** |
-| Imprévus (15 %) | Le matériel d’IA devient plus cher (menace M5), et l’achat aura lieu en mai 2027, cinq mois après le relevé des prix | 850 DT |
-| **Total d’achat** | | **6 517 DT** |
+| **Sous-total** | | **7 826 DT** |
+| Imprévus (15 %) | Le matériel d’IA devient plus cher (menace M5), et l’achat aura lieu en mai 2027, cinq mois après le relevé des prix | 1 174 DT |
+| **Total d’achat** | | **9 000 DT** |
 
 ### 5.3 Ce que le budget ne compte pas
 
@@ -220,9 +226,9 @@ Les PC de ce type coûtent de 4 769 à 6 559 DT ; le plus cher inclut Windows, i
 
 ### 5.4 Le budget total et son financement
 
-Le budget total du plan est donc de **6 517 DT** : l’achat du serveur, en mai 2027. Financement proposé : l’**ASIA** (Association de la Statistique et de l’Intelligence Artificielle), l’association de l’école, paie cet achat, à partir du dossier d’hébergement d’avril 2027 (OP1.2.3). La propriété du matériel (serveur, onduleur, disque) et de la solution reste réservée à l’ESSAI : l’association finance, mais ne possède ni le matériel ni Research Studio.
+Le budget total du plan est donc de **9 000 DT** : l’achat du serveur, en mai 2027. Financement proposé : l’**ASIA** (Association de la Statistique et de l’Intelligence Artificielle), l’association de l’école, paie cet achat, à partir du dossier d’hébergement d’avril 2027 (OP1.2.3). La propriété du matériel (serveur, onduleur, disque) et de la solution reste réservée à l’ESSAI : l’association finance, mais ne possède ni le matériel ni Research Studio.
 
-**Ce que cela représente par compte.** Si l’on répartit l’achat sur quatre ans (hypothèse), il coûte 6 517 ÷ 4 ≈ 1 629 DT par an. Pour environ 180 comptes (160 élèves et 20 enseignants), cela fait environ **9 DT par compte et par an**, soit à peu près **0,75 DT par mois**. Un abonnement ChatGPT Plus coûte 20 $ par mois (environ 59 DT) à un seul élève (PESTEL). Ce n’est qu’un ordre de grandeur : Research Studio ne remplace pas ChatGPT, il lui apporte le contexte de l’ESSAI, que ChatGPT ne connaît pas. Cet ordre de grandeur montre pourtant que la solution est efficiente : elle atteint l’objectif à faible coût.
+**Ce que cela représente par compte.** Si l’on répartit l’achat sur quatre ans (hypothèse), il coûte 9 000 ÷ 4 = 2 250 DT par an. Pour environ 180 comptes (160 élèves et 20 enseignants), cela fait environ **12,5 DT par compte et par an**, soit à peu près **1 DT par mois**. Un abonnement ChatGPT Plus coûte 20 $ par mois (environ 59 DT) à un seul élève (PESTEL). Ce n’est qu’un ordre de grandeur : Research Studio ne remplace pas ChatGPT, il lui apporte le contexte de l’ESSAI, que ChatGPT ne connaît pas. Cet ordre de grandeur montre pourtant que la solution est efficiente : elle atteint l’objectif à faible coût.
 
 **Si l’ASIA ne peut pas financer l’option A**, l’équipe demande d’abord l’appui de l’Université de Carthage, par qui passent déjà les changements de matériel. Plus tard, l’Université de Carthage pourrait reprendre le concept dans ses autres écoles, chacune avec son propre serveur local et ses propres données (Porter, 2.3). L’équipe cherche ensuite un soutien extérieur : un don de matériel d’une entreprise qui recrute des diplômés de l’ESSAI.
 
@@ -244,7 +250,7 @@ Ce document traduit les objectifs du 08 en plans et en budget (étape 7 de la m�
 
 Le serveur est installé à l’ESSAI en mai 2027, puis le pilote est testé après les examens, fin juin 2027, y compris le test « avec et sans notre prompt ». La relève est formée en décembre 2027 et travaille seule dès février 2028, quand l’équipe part en PFE, jusqu’à la passation de juin 2028.
 
-Le budget ne compte qu’une dépense : 6 517 DT, financés par l’ASIA, soit environ 9 DT par compte et par an. Le matériel, la solution et les données restent à l’ESSAI, pour ses seuls élèves et enseignants. Trois moments de décision et trois points de contrôle permettent d’ajuster le plan sans changer ses objectifs.
+Le budget ne compte qu’une dépense : 9 000 DT, financés par l’ASIA, soit environ 12,5 DT par compte et par an. Le matériel, la solution et les données restent à l’ESSAI, pour ses seuls élèves et enseignants. Trois moments de décision et trois points de contrôle permettent d’ajuster le plan sans changer ses objectifs.
 
 ## Sources
 
@@ -258,13 +264,20 @@ Le budget ne compte qu’une dépense : 6 517 DT, financés par l’ASIA, soit e
 
 - 03 (PESTEL), 04 (Porter), 05 (diagnostic interne), 06 (SWOT), 07 (vision et mission, retouchées en décembre 2026), 08 (objectifs, mis à jour en décembre 2026) et 09 (stratégie, mise à jour en décembre 2026).
 
-**Sources web, consultées le 3 décembre 2026 (prix TTC)**
+**Sources web (prix TTC), consultées le 5 décembre 2026, et le 3 décembre pour les sources 4, 11 et 12**
 
-1. Tunisianet, PC de bureau Gamer IRON / i5-14600KF / RTX 5060 Ti 16G / 32 Go (IRON-362-32G) : 4 769 DT, en stock. https://www.tunisianet.com.tn/pc-de-bureau-gamer/96713-pc-de-bureau-gamer-iron-i5-14600kf-rtx-5060-ti-16g-32-go.html
-2. Tunisianet, PC de bureau ASUS / Ryzen 5 7600 / RTX 5060 Ti 16G / 32 Go DDR5 / 1 To SSD / Windows 11 Pro : 6 559 DT, en stock. https://www.tunisianet.com.tn/pc-de-bureau/100532-pc-de-bureau-asus-ryzen-5-7600-rtx-5060-ti-16g-32-go-ddr5-1-to-ssd-windows-11-pro.html
-3. Tunisianet, cartes graphiques : RTX 5090 32 Go (Gigabyte Aorus Master Ice) à 18 599 DT. https://www.tunisianet.com.tn/410-carte-graphique-tunisie?page=2
-4. Spacenet, onduleur Kebos PG1500, 1 500 VA / 900 W : 489 DT, en stock. https://spacenet.tn/onduleur-in-one/105367-onduleur-in-line-kebos-pg1500-1500va-noir.html
-5. Tunisianet, disque dur externe Seagate Expansion 2 To (STKM2000400) : 409 DT, en stock. https://www.tunisianet.com.tn/disque-dur-externe-tunisie/93125-disque-dur-externe-25-seagate-expansion-usb-30-stkm2000400-2-to.html
+1. Tunisianet, PC de bureau ASUS / Ryzen 7 5800X / RTX 5060 Ti 16G / 64 Go / 1 To SSD / Windows 11 Pro : 5 999 DT, en stock. https://www.tunisianet.com.tn/pc-de-bureau/100496-pc-de-bureau-asus-ryzen-7-5800x-rtx-5060-ti-16g-64-go-1-to-ssd-windows-11-pro.html
+2. Tunisianet, SSD M.2 TeamGroup MP33 Pro 2 To : 929 DT, en stock. https://www.tunisianet.com.tn/disques-ssd/46370-disque-dur-interne-ssd-m2-teamgroup-mp33-pro-1-to-TM8FPD002T0C101.html
+3. Tunisianet, PC de bureau ASUS / Ryzen 7 9700X / RTX 5060 Ti 16G / 64 Go DDR5 / 1 To SSD / Windows 11 Pro : 9 259 DT, en stock. https://www.tunisianet.com.tn/pc-de-bureau/100530-pc-de-bureau-asus-ryzen-7-9700x-rtx-5060-ti-16g-64-go-ddr5-1-to-ssd-windows-11-pro.html
+4. Tunisianet, cartes graphiques : RTX 5090 32 Go (Gigabyte Aorus Master Ice) à 18 599 DT. https://www.tunisianet.com.tn/410-carte-graphique-tunisie?page=2
+5. Tunisianet, processeur AMD Ryzen 7 9700X / Tray : 1 099 DT, en stock. https://www.tunisianet.com.tn/processeur/93882-processeur-amd-ryzen-7-9700x-tray.html
+6. Tunisianet, carte mère Gigabyte X870 AORUS ELITE WIFI 7 / AM5 / ATX / DDR5 : 1 139 DT, en stock. https://www.tunisianet.com.tn/carte-mere/88112-carte-mere-gigabyte-x870-aorus-elite-wifi-7-am5-atx-ddr5.html
+7. Tunisianet, mémoire XPG Lancer RGB DDR5 6000 MHz 64 Go (2 x 32 Go) : 4 099 DT, en stock. https://www.tunisianet.com.tn/barrette-memoire/95589-ram-xpg-lancer-rgb-ddr5-6000-mhz-64-go-2-x-32-go-rgb-noir.html
+8. Tunisianet, alimentation be quiet! Pure Power 12, 1 000 W, ATX 3.1 : 569 DT, en stock. https://www.tunisianet.com.tn/boite-alimentation-pc-tunisie/86708-boite-d-alimentation-be-quiet-pure-power-12-1000-watts-80-plus-gold-atx-noir.html
+9. Tunisianet, boîtier ASUS A32 PLUS TG (carte graphique jusqu’à 420 mm) : 309 DT, en stock. https://www.tunisianet.com.tn/boitier/93629-boitier-gamer-moyen-tour-asus-a32-plus-tg-atx-argb-noir.html
+10. Tunisianet, ventirad DeepCool AK400 DIGITAL SE : 109 DT, en stock. https://www.tunisianet.com.tn/refroidisseur-ventilateur-boitier/98204-refroidisseur-d-air-pour-processeur-deepcool-ak400-digital-se-noir.html
+11. Spacenet, onduleur Kebos PG1500, 1 500 VA / 900 W : 489 DT, en stock. https://spacenet.tn/onduleur-in-one/105367-onduleur-in-line-kebos-pg1500-1500va-noir.html
+12. Tunisianet, disque dur externe Seagate Expansion 2 To (STKM2000400) : 409 DT, en stock. https://www.tunisianet.com.tn/disque-dur-externe-tunisie/93125-disque-dur-externe-25-seagate-expansion-usb-30-stkm2000400-2-to.html
 
 ## Annexe · Les modules utiles aux PFE
 

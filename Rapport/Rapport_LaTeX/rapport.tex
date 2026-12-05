@@ -188,7 +188,7 @@ Nous adressons également nos sincères remerciements à l'ensemble des enseigna
 % =====================================================================
 \chapter*{Résumé}
 \addcontentsline{toc}{chapter}{Résumé}
-Ce rapport présente ESSAI Research Studio, le projet conçu par notre équipe dans le cadre du module de Management des organisations (2\textsuperscript{e} année, ESSAI), en réponse au sujet ESSAI Learning du cahier des charges. Research Studio est un assistant de recherche documentaire réservé aux étudiants et aux enseignants de l'ESSAI. Un graphe de connaissances relie les cours et les travaux dirigés corrigés, les livres, les projets de fin d'études et les articles scientifiques ; un système RAG et un LLM hébergé sur un serveur local de l'école s'appuient sur ce graphe. L'outil prépare la question que l'utilisateur pose à l'IA de son choix, puis indique le passage exact qui permet de vérifier la réponse : les documents ne quittent jamais l'école. En suivant la méthode du cours (PESTEL, cinq forces de Porter, diagnostic interne, SWOT, vision et mission, objectifs, stratégie, plans et budget), le rapport met en évidence une niche protégée, retient une stratégie de concentration et de spécialisation, et planifie un pilote en 2027 puis une passation à une relève d'élèves en juin 2028, pour une dépense unique de 6\,517~DT.
+Ce rapport présente ESSAI Research Studio, le projet conçu par notre équipe dans le cadre du module de Management des organisations (2\textsuperscript{e} année, ESSAI), en réponse au sujet ESSAI Learning du cahier des charges. Research Studio est un assistant de recherche documentaire réservé aux étudiants et aux enseignants de l'ESSAI. Un graphe de connaissances relie les cours et les travaux dirigés corrigés, les livres, les projets de fin d'études et les articles scientifiques ; un système RAG et un LLM hébergé sur un serveur local de l'école s'appuient sur ce graphe. L'outil prépare la question que l'utilisateur pose à l'IA de son choix, puis indique le passage exact qui permet de vérifier la réponse : les documents ne quittent jamais l'école. En suivant la méthode du cours (PESTEL, cinq forces de Porter, diagnostic interne, SWOT, vision et mission, objectifs, stratégie, plans et budget), le rapport met en évidence une niche protégée, retient une stratégie de concentration et de spécialisation, et planifie un pilote en 2027 puis une passation à une relève d'élèves en juin 2028, pour une dépense unique de 9\,000~DT.
 
 \vspace{6pt}
 \textbf{Mots-clés :} management stratégique ; diagnostic stratégique ; intelligence artificielle ; RAG ; LLM local ; graphe de connaissances ; ESSAI.
@@ -351,16 +351,16 @@ Notre démarche suit la méthode type du chapitre 3 du cours (figure~\ref{fig:me
 \begin{tikzpicture}[font=\scriptsize,
   st/.style={draw, rounded corners=2pt, align=center, text width=1.68cm, minimum height=1.0cm, inner sep=2pt},
   arr/.style={-{Stealth[length=1.6mm]}, semithick}]
-  \node[st] (a) {\textbf{1. Diagnostic externe}\\ doc.~03 et 04};
-  \node[st, right=3.4mm of a] (b) {\textbf{2. Diagnostic interne}\\ doc.~05};
-  \node[st, right=3.4mm of b] (c) {\textbf{3. Matrice SWOT}\\ doc.~06};
-  \node[st, right=3.4mm of c] (d) {\textbf{4. Vision et mission}\\ doc.~07};
-  \node[st, right=3.4mm of d] (e) {\textbf{5. Objectifs}\\ doc.~08};
-  \node[st, right=3.4mm of e] (f) {\textbf{6. Stratégie}\\ doc.~09};
-  \node[st, right=3.4mm of f] (g) {\textbf{7. Plans et budget}\\ doc.~10};
+  \node[st] (a) {\textbf{1. Diagnostic externe}};
+  \node[st, right=3.4mm of a] (b) {\textbf{2. Diagnostic interne}};
+  \node[st, right=3.4mm of b] (c) {\textbf{3. Matrice SWOT}};
+  \node[st, right=3.4mm of c] (d) {\textbf{4. Vision et mission}};
+  \node[st, right=3.4mm of d] (e) {\textbf{5. Objectifs}};
+  \node[st, right=3.4mm of e] (f) {\textbf{6. Stratégie}};
+  \node[st, right=3.4mm of f] (g) {\textbf{7. Plans et budget}};
   \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/g} \draw[arr] (\x) -- (\y);
 \end{tikzpicture}
-\caption{La démarche suivie : la méthode type du cours et les documents de travail de l'équipe}\label{fig:methode}
+\caption{La démarche suivie : la méthode type du cours}\label{fig:methode}
 \end{figure}
 
 Le travail de terrain prévu porte sur les points que les analyses ont laissés ouverts (tableau~\ref{tab:terrain}). Ses résultats ne sont pas encore intégrés au présent rapport : les points qui en dépendent restent présentés comme des hypothèses. La validation principale de l'outil aura lieu après les examens du semestre 2, du 21 juin au 2 juillet 2027, sur de vraies questions d'élèves (chapitre~4).
@@ -372,7 +372,7 @@ Le travail de terrain prévu porte sur les points que les analyses ont laissés 
 \toprule
 \hd{Public} & \hd{Ce qu'il faut vérifier} & \hd{Méthode}\\
 \midrule
-Élèves & Outils utilisés pour étudier (ChatGPT, Gemini, Gemini Notebook, ELM, YouTube, groupes de promotion) et ce qui les ferait changer ; connaissance et usage d'ELM ; abonnement payant à une IA ; lecture des livres et des articles conseillés ; partage de cours, de TD corrigés et d'anciens examens dans les groupes de promotion & Questionnaire\\
+Élèves & Outils utilisés pour étudier (ChatGPT, Gemini, Gemini Notebook, YouTube, groupes de promotion) et ce qui les ferait changer ; abonnement payant à une IA ; lecture des livres et des articles conseillés ; partage de cours, de TD corrigés et d'anciens examens dans les groupes de promotion & Questionnaire\\
 Enseignants & Accord pour verser leurs cours et leurs TD corrigés, et à quelles conditions & Entretiens\\
 Direction de l'ESSAI & Application de la charte de l'UVT ou règles propres à l'école sur l'IA ; budget pour le serveur ; participation au programme solaire des bâtiments publics ; responsable de la relève côté école & Entretien\\
 Service informatique & Accès à l'outil depuis l'extérieur de l'école & Entretien\\
@@ -712,7 +712,7 @@ OP3.1.2 · Formation guidée de la relève & 6–17 déc. 2027 & Relève et Qual
 
 \section{Le budget et son financement}\label{sec:budget}
 
-Le budget ne compte qu'une dépense : l'achat du serveur, qui répond à Fa2 (aucun budget, serveur à trouver). Deux options ont été comparées à partir de prix TTC relevés le 3 décembre 2026 sur des sites tunisiens (tableau~\ref{tab:options}). Comme un modèle de 4 à 14 milliards de paramètres tourne sur une carte courante, l'option A suffit en principe : elle est retenue (tableau~\ref{tab:budget}). Les 180 comptes pèsent peu sur le stockage : l'historique et les accords tiennent largement sur un SSD de 1~To. Ce qui compte est le nombre de questions posées en même temps, estimé à une dizaine aux heures chargées, avant les examens ou les rendus de PFE (hypothèse). L'essai en salle de juin 2027 mesurera le temps de réponse ; s'il est trop long, l'équipe choisira un modèle plus petit.
+Le budget ne compte qu'une dépense : l'achat du serveur, qui répond à Fa2 (aucun budget, serveur à trouver). Deux options ont été comparées à partir de prix TTC relevés les 3 et 5 décembre 2026 sur des sites tunisiens (tableau~\ref{tab:options}). Comme un modèle de 4 à 14 milliards de paramètres tourne sur une carte courante, l'option A suffit en principe : elle est retenue (tableau~\ref{tab:budget}). Dans un serveur d'IA, c'est la carte graphique qui fait tourner le modèle ; le processeur prépare surtout les documents et les recherches, et 8~cœurs (unités de calcul) suffisent. Les 180 comptes pèsent peu sur le stockage : le SSD de 2~To sert surtout aux documents, à l'index qui retrouve les passages et aux modèles d'IA. Ce qui compte est le nombre de questions posées en même temps, estimé à une dizaine aux heures chargées, avant les examens ou les rendus de PFE (hypothèse). L'essai en salle de juin 2027 mesurera le temps de réponse ; s'il est trop long, l'équipe choisira un modèle plus petit.
 
 \begin{table}[!htp]
 \centering\footnotesize
@@ -721,28 +721,32 @@ Le budget ne compte qu'une dépense : l'achat du serveur, qui répond à Fa2 (au
 \toprule
  & \hd{A · PC complet avec carte de 16~Go (retenue)} & \hd{B · PC avec carte de 32~Go}\\
 \midrule
-Matériel & RTX 5060 Ti 16~Go, 32~Go de mémoire vive, SSD de 1~To, alimentation de 750~W, système libre et gratuit & RTX 5090 32~Go, plus un PC capable de la recevoir\\
-Prix relevé & 4\,769~DT, en stock (Tunisianet, 2026a) & 18\,599~DT pour la carte seule (Tunisianet, 2026b)\\
-Pour nos objectifs & Suffisant, avec une garantie d'un an & Plus que nécessaire : la carte seule coûte près de quatre fois le PC complet de l'option A\\
+Carte graphique & RTX 5060 Ti, 16~Go de mémoire & RTX 5090, 32~Go de mémoire\\
+Processeur & AMD Ryzen 7 5800X, 8~cœurs : il ne freine pas la carte & AMD Ryzen 7 9700X, 8~cœurs, sur une carte mère X870 avec un port PCIe 5.0 x16, le plus rapide pour la carte\\
+Mémoire vive et stockage & 64~Go (DDR4) ; SSD de 1~To livré avec le PC, plus un SSD de 2~To ajouté & 64~Go (DDR5, plus récente) ; SSD de 2~To\\
+Alimentation et boîtier & 750~W et boîtier, livrés avec le PC & 1\,000~W (norme ATX 3.1) avec le câble à 16~broches de la carte ; boîtier pour une carte de 42~cm ; ventirad (refroidisseur du processeur)\\
+Prix relevé & 6\,928~DT, en stock : PC 5\,999~DT (Tunisianet, 2026a) et SSD 929~DT (Tunisianet, 2026d) & 26\,852~DT : carte 18\,599~DT (Tunisianet, 2026b) et pièces du PC 8\,253~DT (Tunisianet, 2026e)\\
+Pour nos objectifs & Suffisant, avec une garantie d'un an & Plus que nécessaire, pour près de quatre fois le prix de l'option A\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \begin{table}[!htp]
 \centering\small
-\caption{Budget d'achat (option A), prix TTC relevés le 3 décembre 2026}\label{tab:budget}
+\caption{Budget d'achat (option A), prix TTC relevés les 3 et 5 décembre 2026}\label{tab:budget}
 \begin{tabularx}{\textwidth}{@{}L{3.4cm} Y r@{}}
 \toprule
 \hd{Poste} & \hd{Détail} & \hd{Montant}\\
 \midrule
-Serveur & PC complet de l'option A, avec un système libre et gratuit (Tunisianet, 2026a) & 4\,769~DT\\
+Serveur & PC complet de l'option A : Ryzen 7 5800X, RTX 5060 Ti 16~Go et 64~Go de mémoire vive (Tunisianet, 2026a) & 5\,999~DT\\
+SSD de 2~To & Ajouté dans le serveur (Tunisianet, 2026d) & 929~DT\\
 Onduleur & 1\,500~VA : protège le serveur pendant une coupure et laisse le temps de l'éteindre (Spacenet, 2026) & 489~DT\\
 Disque de sauvegarde & Disque externe de 2~To, pour garder une copie des documents hors du serveur (Tunisianet, 2026c) & 409~DT\\
 \midrule
-\textbf{Sous-total} & & \textbf{5\,667~DT}\\
-Imprévus (15~\%) & M5 (matériel d'IA plus cher) ; achat cinq mois après le relevé des prix & 850~DT\\
+\textbf{Sous-total} & & \textbf{7\,826~DT}\\
+Imprévus (15~\%) & M5 (matériel d'IA plus cher) ; achat cinq mois après le relevé des prix & 1\,174~DT\\
 \midrule
-\textbf{Total d'achat} & Achat en mai 2027, financé par l'ASIA & \textbf{6\,517~DT}\\
+\textbf{Total d'achat} & Achat en mai 2027, financé par l'ASIA & \textbf{9\,000~DT}\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -756,7 +760,7 @@ Le budget ne compte pas :
 \end{itemize}
 Le financement proposé repose sur l'ASIA (Association de la Statistique et de l'Intelligence Artificielle), l'association de l'école, à partir du dossier d'hébergement d'avril 2027. Le matériel et la solution restent la propriété de l'ESSAI : l'association finance, mais ne possède ni le matériel ni Research Studio. Si l'ASIA ne peut pas financer l'option A, l'équipe sollicitera d'abord l'Université de Carthage, par qui passent déjà les changements de matériel, puis un don de matériel d'une entreprise qui recrute des diplômés de l'ESSAI.
 
-Réparti sur quatre ans (hypothèse), l'achat revient à environ 1\,629~DT par an, soit environ 9~DT par compte et par an (0,75~DT par mois), quand ChatGPT Plus coûte 20~\$ par mois, soit environ 59~DT, à un seul élève (OpenAI, 2026a). Ce n'est qu'un ordre de grandeur, puisque Research Studio complète ces assistants, mais il montre que la solution est efficiente : elle atteint l'objectif à faible coût.
+Réparti sur quatre ans (hypothèse), l'achat revient à 2\,250~DT par an, soit environ 12,5~DT par compte et par an (environ 1~DT par mois), quand ChatGPT Plus coûte 20~\$ par mois, soit environ 59~DT, à un seul élève (OpenAI, 2026a). Ce n'est qu'un ordre de grandeur, puisque Research Studio complète ces assistants, mais il montre que la solution est efficiente : elle atteint l'objectif à faible coût.
 
 \section{Points de contrôle et plans de repli}
 
@@ -783,7 +787,7 @@ Moins de 34 sur 40 en février 2028 & 18 février 2028 & La relève corrige les 
 \chapter*{Conclusion générale}
 \addcontentsline{toc}{chapter}{Conclusion générale}
 
-Ce rapport a appliqué la démarche managériale du cours à ESSAI Research Studio. Le diagnostic externe montre un marché des assistants d'IA peu attractif pour un projet d'école, mais une niche protégée : les contenus propres à l'ESSAI, que personne ne peut réunir sans l'école. Le diagnostic interne montre un projet solide sur l'idée et fragile sur les moyens. L'équipe en a tiré une réorientation : Research Studio apporte le contexte de l'ESSAI à l'IA des étudiants et montre où vérifier, selon la règle « le prompt sort, les documents restent ». La vision, la mission et trois objectifs SMART traduisent cette ambition ; la concentration et la spécialisation la rendent réaliste. Le plan prévoit un pilote testé fin juin 2027, dix modules en avril 2028 et une passation à une relève formée en juin 2028, pour une seule dépense de 6\,517~DT financée par l'ASIA.
+Ce rapport a appliqué la démarche managériale du cours à ESSAI Research Studio. Le diagnostic externe montre un marché des assistants d'IA peu attractif pour un projet d'école, mais une niche protégée : les contenus propres à l'ESSAI, que personne ne peut réunir sans l'école. Le diagnostic interne montre un projet solide sur l'idée et fragile sur les moyens. L'équipe en a tiré une réorientation : Research Studio apporte le contexte de l'ESSAI à l'IA des étudiants et montre où vérifier, selon la règle « le prompt sort, les documents restent ». La vision, la mission et trois objectifs SMART traduisent cette ambition ; la concentration et la spécialisation la rendent réaliste. Le plan prévoit un pilote testé fin juin 2027, dix modules en avril 2028 et une passation à une relève formée en juin 2028, pour une seule dépense de 9\,000~DT financée par l'ASIA.
 
 Ce travail comporte des limites. Le constat de départ reste une hypothèse pour les élèves de l'ESSAI, et les vérifications de terrain (questionnaire, entretiens) ne sont pas encore intégrées à l'analyse. Plusieurs chiffres sont des estimations : le temps de préparation d'un module, le nombre de questions simultanées et les prix du matériel, qui changent vite. L'apport du graphe par rapport à un RAG simple, comme celui du prompt par rapport à une question posée directement, reste à démontrer. Le projet dépend enfin de décisions extérieures (accord des enseignants, avis de la direction, financement de l'ASIA) et, pour durer, de la relève.
 
@@ -828,9 +832,11 @@ Les prochaines étapes sont le choix des deux modules pilotes avant le 11 janvie
 \item Service économique régional de Tunis. (2026). \emph{Brèves économiques Tunisie \& Libye, semaine du 21/09/2026}. \url{https://www.tresor.economie.gouv.fr/Articles/96a6658e-78fa-41e6-9cbc-edd3c028e79a/files/4593b4a2-edff-4895-9b47-89f36907b792}
 \item Spacenet. (2026). \emph{Onduleur in-line Kebos PG1500, 1500 VA} [Fiche produit, consultée le 3 décembre 2026]. \url{https://spacenet.tn/onduleur-in-one/105367-onduleur-in-line-kebos-pg1500-1500va-noir.html}
 \item STM. (2026). \emph{Gold OA continues to drive open access growth as the market matures}. \url{https://stm-assoc.org/?p=40362}
-\item Tunisianet. (2026a). \emph{PC de bureau Gamer IRON, i5-14600KF, RTX 5060 Ti 16G, 32 Go} [Fiche produit, consultée le 3 décembre 2026]. \url{https://www.tunisianet.com.tn/pc-de-bureau-gamer/96713-pc-de-bureau-gamer-iron-i5-14600kf-rtx-5060-ti-16g-32-go.html}
+\item Tunisianet. (2026a). \emph{PC de bureau ASUS, Ryzen 7 5800X, RTX 5060 Ti 16G, 64 Go, 1 To SSD} [Fiche produit, consultée le 5 décembre 2026]. \url{https://www.tunisianet.com.tn/pc-de-bureau/100496-pc-de-bureau-asus-ryzen-7-5800x-rtx-5060-ti-16g-64-go-1-to-ssd-windows-11-pro.html}
 \item Tunisianet. (2026b). \emph{Cartes graphiques} [Catalogue, consulté le 3 décembre 2026]. \url{https://www.tunisianet.com.tn/410-carte-graphique-tunisie?page=2}
 \item Tunisianet. (2026c). \emph{Disque dur externe Seagate Expansion 2 To} [Fiche produit, consultée le 3 décembre 2026]. \url{https://www.tunisianet.com.tn/disque-dur-externe-tunisie/93125-disque-dur-externe-25-seagate-expansion-usb-30-stkm2000400-2-to.html}
+\item Tunisianet. (2026d). \emph{Disque SSD M.2 TeamGroup MP33 Pro, 2 To} [Fiche produit, consultée le 5 décembre 2026]. \url{https://www.tunisianet.com.tn/disques-ssd/46370-disque-dur-interne-ssd-m2-teamgroup-mp33-pro-1-to-TM8FPD002T0C101.html}
+\item Tunisianet. (2026e). \emph{Composants informatiques : processeur AMD Ryzen 7 9700X, carte mère Gigabyte X870 AORUS ELITE WIFI 7, mémoire XPG Lancer DDR5 de 64 Go, alimentation be quiet! Pure Power 12 de 1000 W, boîtier ASUS A32 PLUS TG et ventirad DeepCool AK400 DIGITAL SE} [Fiches produits, consultées le 5 décembre 2026 ; liens dans le document 10]. \url{https://www.tunisianet.com.tn/406-composant-informatique}
 \item Tuniscope. (2026a, 23 octobre). \emph{Budget 2027 en Tunisie : le ministère de l'Éducation en tête}. \url{https://www.tuniscope.com/article/443072/business/economie/loi-de-finance-233312}
 \item Tuniscope. (2026b, 17 septembre). \emph{Inflation en Tunisie : Fitch Solutions prévoit une hausse à 5,4 \% en 2027}. \url{https://www.tuniscope.com/article/440206/business/economie/fitch-tunisie-022915}
 \item Tuniscope. (2026c, 23 septembre). \emph{Banque mondiale : à quoi faut-il s'attendre pour l'économie tunisienne ?} \url{https://www.tuniscope.com/article/440703/economie/business/banque-mondiale-a-quoi-faut-il-s-attendre-pour-l-economie-tunisienne-452111}

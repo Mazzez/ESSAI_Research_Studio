@@ -64,7 +64,11 @@ statut: "Étape 4 de la méthode du cours (vision et mission). Suite : les objec
 
 **Ce que la mission promet :** « garder » est une promesse difficile à tenir avec nos faiblesses Fa1 (la relève) et Fa4 (les mises à jour). Les objectifs devront dire **qui** prendra la suite après 2028, et **qui** mettra à jour les documents à chaque période.
 
-**La règle : le prompt sort, les documents restent.** Le prompt part vers l'IA de l'étudiant, donc souvent à l'étranger. Or la charte de l'UVT demande de ne mettre aucune donnée personnelle dans un outil externe, et aucun document protégé dans une IA sans l'accord de son auteur (03). Le prompt contient donc la question, le niveau, les notions, la méthode et les références (titre, chapitre) ; jamais le texte d'un cours, d'un TD corrigé, d'un PFE ou d'un livre, ni le nom d'une personne. Ces passages se lisent dans Research Studio, sur le serveur de l'école.
+**La règle : le prompt sort, les documents restent.** Le prompt part vers l'IA de l'étudiant, donc souvent à l'étranger. Or la charte de l'UVT demande de ne mettre aucune donnée personnelle dans un outil externe, et aucun document protégé dans une IA sans l'accord de son auteur (03). Le prompt donne donc le contexte de la question (le niveau, les notions et la méthode du cours) et dit où lire ; il ne contient jamais le texte d'un document ni le nom d'une personne. Il renvoie aux sources de trois façons :
+
+- **Un livre ou un article :** le prompt cite le titre et le chapitre, que l'IA peut retrouver. Si elle ne les trouve pas, il lui demande de chercher les mêmes notions, méthodes et solutions dans des sources semblables, et de dire lesquelles.
+- **Un cours ou un TD corrigé :** le prompt indique le chapitre à joindre, et l'utilisateur joint lui-même le fichier si l'enseignant l'a accepté. Sinon, il lit le passage dans Research Studio ou demande la réponse en local.
+- **Un PFE ou un PFA :** le fichier reste dans Research Studio. Le prompt peut résumer une méthode ou une idée de ce travail, sans son titre ni le nom de son auteur. Il demande à l'IA de la discuter, d'en donner les limites ou d'en proposer d'autres, sans la tenir pour une vérité.
 
 ## 4. Les deux vérifications du cours
 

@@ -126,7 +126,7 @@ Les échéances et les preuves sont celles du 08. Les tableaux ajoutent qui agit
 
 | OP | Quand | Qui | Où et comment | Coût |
 | --- | --- | --- | --- | --- |
-| **OP1.1.1** · Dossiers des deux modules pilotes | 11–29 janv. 2027 | Doc., avec les deux enseignants | Modules choisis en équipe avant le 11 janvier. À l’ESSAI, en rendez-vous : présenter l’outil en cinq minutes, faire signer la fiche d’accord (module, supports autorisés, date), lister les cours et TD corrigés autorisés. | 0 DT |
+| **OP1.1.1** · Dossiers des deux modules pilotes | 11–29 janv. 2027 | Doc., avec les deux enseignants | Modules choisis en équipe avant le 11 janvier. À l’ESSAI, en rendez-vous : présenter l’outil en cinq minutes, faire signer la fiche d’accord (module, supports autorisés, droit de les joindre à une IA, date), lister les cours et TD corrigés autorisés. | 0 DT |
 | **OP1.1.2** · Supports consultables et six renvois | 17–28 mai 2027 | Doc. et Tech. | Charger les supports sur le serveur de l’ESSAI. À la bibliothèque, trouver un livre et un PFE par module ; en ligne, un article en accès libre. Noter chaque référence et le passage utile. | 0 DT |
 | **OP1.2.3** · Dossier d’hébergement | 5–16 avr. 2027 | Tech. et coordination, avec le service informatique | Trois pages : le coût (partie 5), la sécurité (accès réservé, sauvegardes, onduleur) et les accords (enseignants, données personnelles, déclaration à l’INPDP). Présentation à la direction et compte rendu daté. Le même dossier sert à demander le financement à l’ASIA, avec une réponse souhaitée avant le 30 avril. | Serveur (partie 5), acheté en mai 2027 |
 | **OP1.2.1** · Quatre modules de plus | 1er–26 nov. 2027 | Doc. | Même méthode que pour le pilote : accords, supports autorisés et au moins douze renvois. | 0 DT |

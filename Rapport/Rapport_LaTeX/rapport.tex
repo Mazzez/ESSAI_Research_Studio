@@ -200,7 +200,7 @@ Ce rapport présente ESSAI Research Studio, le projet conçu par notre équipe d
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
 \begin{otherlanguage}{english}
-This report presents ESSAI Research Studio, a project designed by our team for the Organisational Management course (second year, ESSAI) in response to the ESSAI Learning topic. Research Studio is a document research assistant reserved for ESSAI students and teachers. A knowledge graph links course materials and corrected tutorials, library books, final-year projects and scientific articles; a retrieval-augmented generation (RAG) system and a large language model hosted on a local school server rely on this graph. The tool prepares the question that users ask the AI of their choice, then points to the exact passage that lets them check the answer, while documents never leave the school. Following the course method (PESTEL, Porter's five forces, internal analysis, SWOT, vision and mission, objectives, strategy, plans and budget), the report identifies a protected niche, adopts a focus and specialisation strategy, and plans a pilot in 2027 and a handover to student successors in June 2028, with a single expense of 6,517~TND.
+This report presents ESSAI Research Studio, a project designed by our team for the Organisational Management course (second year, ESSAI) in response to the ESSAI Learning topic. Research Studio is a document research assistant reserved for ESSAI students and teachers. A knowledge graph links course materials and corrected tutorials, library books, final-year projects and scientific articles; a retrieval-augmented generation (RAG) system and a large language model hosted on a local school server rely on this graph. The tool prepares the question that users ask the AI of their choice, then points to the exact passage that lets them check the answer, while documents never leave the school. Following the course method (PESTEL, Porter's five forces, internal analysis, SWOT, vision and mission, objectives, strategy, plans and budget), the report identifies a protected niche, adopts a focus and specialisation strategy, and plans a pilot in 2027 and a handover to student successors in June 2028, with a single expense of 9,000~TND.
 
 \vspace{6pt}
 \textbf{Keywords:} strategic management; strategic analysis; artificial intelligence; RAG; local LLM; knowledge graph; ESSAI.
@@ -284,7 +284,7 @@ Le premier chapitre présente le projet, ses parties prenantes et la démarche s
 
 \section{Le terrain et ses parties prenantes}
 
-L'École Supérieure de la Statistique et de l'Analyse de l'Information (ESSAI) est un établissement public de l'Université de Carthage. Research Studio s'adresse à ses élèves ingénieurs, environ 55 par niveau (1A, 2A et 3A), et à une vingtaine d'enseignants, soit environ 180 comptes. Une contrainte matérielle pèse sur toute solution technique : aucun PC de l'école n'a de carte graphique, et l'ESSAI ne peut pas modifier elle-même ses PC ni son matériel, pas même la mémoire : ces changements passent par l'université. Le tableau~\ref{tab:pp} présente les parties prenantes du projet.
+L'École Supérieure de la Statistique et de l'Analyse de l'Information (ESSAI) est un établissement public de l'Université de Carthage. Research Studio s'adresse à ses élèves ingénieurs, environ 55 par niveau (1A, 2A et 3A), et à une vingtaine d'enseignants, soit environ 180 comptes. Une contrainte matérielle pèse sur toute solution technique : aucun PC de l'école n'a de carte graphique, et l'ESSAI ne peut pas modifier elle-même ses PC ni son matériel : ces changements passent par l'université. Le tableau~\ref{tab:pp} présente les parties prenantes du projet.
 
 \begin{table}[!htp]
 \centering\small
@@ -338,7 +338,13 @@ Dans sa première version (novembre 2026), l'outil répondait lui-même à parti
 \caption{Fonctionnement de Research Studio après la réorientation de décembre 2026}\label{fig:fonct}
 \end{figure}
 
-Une règle encadre ce fonctionnement : \textbf{le prompt sort, les documents restent}. Le prompt contient la question, le niveau, les notions, la méthode et les références (titre, chapitre), jamais le texte d'un cours, d'un TD corrigé, d'un PFE ou d'un livre, ni le nom d'une personne. La règle applique la charte de l'UVT : aucune donnée personnelle dans un outil externe, aucun document protégé dans une IA sans l'accord de son auteur (UVT, 2025b).
+Une règle encadre ce fonctionnement : \textbf{le prompt sort, les documents restent}. Seul le prompt quitte le serveur de l'école, vers l'IA choisie par l'utilisateur, souvent à l'étranger. Il donne le contexte de la question (le niveau de l'élève, les notions et la méthode du cours) et dit où lire. Il ne contient jamais le texte d'un document ni le nom d'une personne. Le prompt renvoie aux sources de trois façons :
+\begin{itemize}
+\item \textbf{Un livre ou un article :} le prompt cite le titre et le chapitre, que l'IA peut retrouver. Si elle ne les trouve pas, le prompt lui demande de chercher les mêmes notions, méthodes et solutions dans des sources semblables, et de dire lesquelles.
+\item \textbf{Un cours ou un TD corrigé :} le prompt indique le chapitre à joindre, et l'utilisateur joint lui-même le fichier si l'enseignant l'a accepté. Sinon, il lit le passage dans Research Studio ou demande la réponse en local.
+\item \textbf{Un PFE ou un PFA :} le fichier reste dans Research Studio. Le prompt peut résumer une méthode ou une idée de ce travail, sans son titre ni le nom de son auteur. Il demande à l'IA de la discuter, d'en donner les limites ou d'en proposer d'autres, sans la tenir pour une vérité.
+\end{itemize}
+La règle applique la charte de l'UVT : aucune donnée personnelle dans un outil externe, aucun document protégé dans une IA sans l'accord de son auteur (UVT, 2025b).
 
 L'accès est réservé aux élèves (1A, 2A et 3A) et aux enseignants de l'ESSAI, pour un usage académique, par leur adresse institutionnelle (@essai.ucar.tn). Les données sont protégées par la loi sur les données personnelles et par le droit d'auteur : elles restent sur un serveur local de l'ESSAI, jamais dans un cloud, et Research Studio ne s'ouvrira jamais à d'autres écoles. Avant la première utilisation, deux accords séparés sont demandés : le stockage à l'école, obligatoire, et l'usage pour améliorer le modèle, facultatif.
 
@@ -508,8 +514,7 @@ La matrice SWOT réunit les forces (F) et les faiblesses (Fa) du diagnostic inte
 \textbf{O3} Une barrière à l'entrée en notre faveur : sans l'école, personne ne peut réunir les contenus de l'ESSAI et la base alumni. \emph{Fort}\newline
 \textbf{O4} Des modèles d'IA ouverts, nombreux et gratuits : le LLM local devient possible, et leurs fournisseurs n'ont pas de pouvoir sur nous. \emph{Fort}\newline
 \textbf{O5} L'IA payante coûte cher aux étudiants, et les offres gratuites des géants excluent la Tunisie : un outil gratuit de l'école a de la valeur. \emph{Fort}\newline
-\textbf{O6} Beaucoup d'articles en accès libre (44~\% en 2025) : moins de dépendance aux éditeurs. \emph{Moyen}\newline
-\textbf{O7} Le solaire dans les bâtiments publics : une énergie propre possible pour le serveur. \emph{Moyen}
+\textbf{O6} Beaucoup d'articles en accès libre (44~\% en 2025) : moins de dépendance aux éditeurs. \emph{Moyen}
 &
 \textbf{M1} Des concurrents gratuits, riches et rapides : ChatGPT, Gemini Notebook, qui répond déjà avec ses sources, et ELM. \emph{Fort}\newline
 \textbf{M2} Des substituts gratuits et installés : YouTube et les groupes de promo. \emph{Fort}\newline
@@ -593,7 +598,7 @@ Chaque public reçoit une proposition de valeur qui part de ses habitudes, ce qu
 
 \begin{itemize}
 \item \textbf{Pour les élèves :} « Gardez votre IA : Research Studio lui donne le contexte de l'ESSAI, et vous montre où vérifier. » Le prompt apporte à l'IA le niveau, les notions et la méthode vus en cours ; l'élève obtient le passage exact à lire plutôt que des références inventées, sans changer d'outil ni payer d'abonnement, et, à force de voir de bons prompts, il apprend à en écrire lui-même.
-\item \textbf{Pour les enseignants :} « Vos cours restent à l'école, et vos élèves apprennent à utiliser l'IA avec de vraies sources. » Avec la règle « le prompt sort, les documents restent », un cours versé dans Research Studio ne part jamais vers une IA externe ; l'outil aide aussi à préparer un cours ou un TD avec leur propre IA, ou en local s'ils le préfèrent, par exemple pour un sujet d'examen, et les élèves sont incités à vérifier leurs sources et à déclarer leur usage de l'IA, comme le demande la charte.
+\item \textbf{Pour les enseignants :} « Vos cours restent à l'école, et vos élèves apprennent à utiliser l'IA avec de vraies sources. » Avec la règle « le prompt sort, les documents restent », Research Studio n'envoie jamais un cours vers une IA externe, et un élève ne le joint à son IA que si l'enseignant l'a accepté ; l'outil aide aussi à préparer un cours ou un TD avec leur propre IA, ou en local s'ils le préfèrent, par exemple pour un sujet d'examen, et les élèves sont incités à vérifier leurs sources et à déclarer leur usage de l'IA, comme le demande la charte.
 \item \textbf{Pour la direction :} un outil sans abonnement, conforme à la charte de l'UVT, qui garde les documents à l'école.
 \end{itemize}
 
@@ -660,7 +665,7 @@ Les plans opérationnels précisent, pour chacun des dix-sept OP, qui agit, où,
 \toprule
 \hd{Objectif opérationnel} & \hd{Quand} & \hd{Qui} & \hd{Où et comment (coût : 0~DT)}\\
 \midrule
-OP1.1.1 · Dossiers des deux modules pilotes & 11–29 janv. 2027 & Documentation, avec les deux enseignants & Modules choisis en équipe avant le 11 janvier. À l'ESSAI, en rendez-vous : présenter l'outil en cinq minutes, faire signer la fiche d'accord (module, supports autorisés, date), lister les cours et TD corrigés autorisés.\\
+OP1.1.1 · Dossiers des deux modules pilotes & 11–29 janv. 2027 & Documentation, avec les deux enseignants & Modules choisis en équipe avant le 11 janvier. À l'ESSAI, en rendez-vous : présenter l'outil en cinq minutes, puis faire signer la fiche d'accord (module, supports autorisés, droit de les joindre à une IA, date).\\
 OP2.1.3 · Test avec et sans le prompt & 21 juin–2 juil. 2027 & Qualité ; un autre membre juge à l'aveugle & Poser chaque question à la même IA, en version gratuite, avec puis sans le prompt ; le juge compare les deux réponses au passage de référence sans savoir laquelle vient du prompt ; garder les vingt prompts, sans texte de document. Seuil : 15 sur 20.\\
 OP2.3.2 · Essai par les vingt élèves & 21 juin–2 juil. 2027 & Qualité et Technique & Après les examens, en salle à l'ESSAI, sur le serveur ; un moment où les vingt posent leurs questions en même temps mesure le temps de réponse (test de charge) ; questionnaire, puis synthèse d'une page.\\
 OP3.1.2 · Formation guidée de la relève & 6–17 déc. 2027 & Relève et Qualité & À l'ESSAI, par groupes de deux : mettre à jour un document autorisé, retrouver le passage, faire un test de dix questions ; créer les accès de chacun et remettre le guide de méthode.\\

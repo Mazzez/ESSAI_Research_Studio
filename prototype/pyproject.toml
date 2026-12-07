@@ -1,0 +1,22 @@
+[project]
+name = "studio"
+version = "0.1.0"
+description = "ESSAI Research Studio : graphe de connaissances, questions avec citations, parcours de révision"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "numpy",
+    "pymupdf",
+    "python-pptx",
+    "httpx",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

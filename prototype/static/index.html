@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ESSAI Research Studio</title>
+<link rel="stylesheet" href="/static/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/presentation.css">
+</head>
+<body>
+<div class="appli">
+<header>
+  <div class="titre">
+    <h1>ESSAI Research Studio</h1>
+    <span class="muted" id="resume">Chargement du graphe…</span>
+    <span class="p-seul p-sous-titre" hidden>Pose une question sur tes cours : la réponse cite la page exacte à relire.</span>
+    <span class="p-seul p-chiffres" hidden>5 matières · 265 notions · 131 documents</span>
+  </div>
+  <div class="etat" id="etat" title="État du serveur">
+    <span class="voyant" id="voyant"></span><span id="etat-texte">…</span>
+  </div>
+</header>
+<div class="barre">
+  <div class="groupe" id="filtre-matieres"><b>Matières</b></div>
+</div>
+<div class="barre">
+  <div class="groupe" id="filtre-annees"><b>Années</b></div>
+  <div class="groupe" id="filtre-types"><b>Afficher</b></div>
+  <label><input type="checkbox" id="ponts"> Ponts entre matières seulement</label>
+</div>
+<div class="barre">
+  <input type="search" id="recherche" list="libelles" placeholder="Chercher un concept, un sigle, un outil…" aria-label="Chercher">
+  <datalist id="libelles"></datalist>
+  <button class="bouton" id="voir-liste" type="button">Liste des concepts</button>
+  <button class="bouton" id="eteindre" type="button" hidden>Effacer la surbrillance</button>
+  <span class="legende muted">
+    <span><span class="pastille an1"></span> 1re année</span>
+    <span><span class="pastille an2"></span> 2e année</span>
+    <span><span class="pastille an3"></span> 3e année</span>
+    <span><span class="pastille neutre"></span> hors cours, outil</span>
+    <span>● concept · ■ document · ◆ outil · ▭ chapitre · trait épais : pont entre matières</span>
+  </span>
+</div>
+<main>
+  <div id="reseau" role="img" aria-label="Graphe des concepts"></div>
+  <aside>
+    <nav class="onglets" role="tablist">
+      <button type="button" role="tab" data-onglet="fiche" aria-selected="true">Fiche</button>
+      <button type="button" role="tab" data-onglet="question" aria-selected="false">Question</button>
+      <button type="button" role="tab" data-onglet="parcours" aria-selected="false">Parcours</button>
+      <button type="button" role="tab" data-onglet="article" aria-selected="false">Article</button>
+    </nav>
+
+    <section class="panneau" id="p-fiche" role="tabpanel">
+      <p class="muted">Clique sur un nœud du graphe, ou cherche un concept, pour voir sa fiche :
+      description, prérequis, ce qui l'utilise, outils, documents avec les pages.</p>
+    </section>
+
+    <section class="panneau" id="p-question" role="tabpanel" hidden>
+      <form id="f-question" class="formulaire">
+        <label for="q-texte"><b>Pose ta question sur les cours, articles et livres</b></label>
+        <textarea id="q-texte" rows="3" maxlength="2000" placeholder="Ex. : Pourquoi l'ACP diagonalise-t-elle la matrice de variance-covariance ?" required></textarea>
+        <div class="ligne">
+          <button class="bouton principal" type="submit">Demander</button>
+          <span class="muted" id="q-etapes" aria-live="polite"></span>
+          <label class="choix-modele muted">Modèle <select id="q-modele" aria-label="Modèle de réponse"></select></label>
+        </div>
+        <div class="p-seul p-exemples" hidden>
+          <span>Exemples :</span>
+          <button class="bouton" type="button" data-question="Que sont les profils-lignes et les profils-colonnes en AFC ?">Profils-lignes et profils-colonnes en AFC</button>
+          <button class="bouton" type="button" data-question="Comment fonctionne l'algorithme des centres mobiles (k-means) ?">Algorithme des centres mobiles (k-means)</button>
+          <button class="bouton" type="button" data-question="En quoi Q-learning est-il off-policy alors que SARSA est on-policy ?">Q-learning et SARSA</button>
+        </div>
+      </form>
+      <div id="q-reponse" class="reponse-zone"></div>
+    </section>
+
+    <section class="panneau" id="p-parcours" role="tabpanel" hidden>
+      <form id="f-parcours" class="formulaire">
+        <label for="pc-concept"><b>Que revoir avant…</b></label>
+        <div class="ligne">
+          <input type="search" id="pc-concept" list="libelles-concepts" placeholder="un concept (ex. AFC, Transformer)" required>
+          <datalist id="libelles-concepts"></datalist>
+          <button class="bouton principal" type="submit">Parcours</button>
+        </div>
+      </form>
+      <div id="pc-resultat"></div>
+    </section>
+
+    <section class="panneau" id="p-article" role="tabpanel" hidden>
+      <form id="f-article" class="formulaire">
+        <label for="ar-choix"><b>Préparer la lecture d'un article</b></label>
+        <select id="ar-choix"><option value="">Choisir un article…</option></select>
+      </form>
+      <div id="ar-resultat"></div>
+    </section>
+  </aside>
+</main>
+</div>
+<section id="liste" hidden></section>
+
+<script src="/static/vendor/vis-network.min.js"></script>
+<script src="/static/vendor/marked.umd.js"></script>
+<script src="/static/vendor/purify.min.js"></script>
+<script src="/static/vendor/katex/katex.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

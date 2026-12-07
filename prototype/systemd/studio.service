@@ -1,0 +1,22 @@
+# ESSAI Research Studio : API et page web, sur 127.0.0.1:8100 seulement.
+# Service utilisateur (le lingering de mazzez le démarre au boot, sans session ouverte).
+# Installation : cp ~/studio/systemd/studio.service ~/.config/systemd/user/
+#                systemctl --user daemon-reload && systemctl --user enable --now studio
+# Accès depuis le tailnet : tailscale serve (HTTPS 8443 -> 127.0.0.1:8100).
+[Unit]
+Description=ESSAI Research Studio (127.0.0.1:8100)
+Documentation=file:///home/mazzez/studio/README.md
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=exec
+WorkingDirectory=/home/mazzez/studio
+ExecStart=/home/mazzez/studio/.venv/bin/uvicorn studio.api:app --host 127.0.0.1 --port 8100 --log-level info --no-access-log
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

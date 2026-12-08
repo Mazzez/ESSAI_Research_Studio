@@ -1,90 +1,118 @@
-% Analyse PESTEL — ESSAI Research Studio (version noir et blanc)
-% À compiler avec LuaLaTeX (sur Overleaf : Menu > Paramètres > Compilateur > LuaLaTeX).
-\documentclass[11pt, a4paper]{article}
+% Compiler avec XeLaTeX (trois passes).
+% Document 03 : 03. Analyse PESTEL de ESSAI Research Studio.
+% Version noir et blanc, tirée du .md du même nom, avec la mise en page de la fiche technique.
+\documentclass[11pt,a4paper]{article}
 
-\usepackage[bidi=basic, french]{babel}
+\usepackage{fontspec}
+\usepackage[bidi=default, french]{babel}
 \babelprovide[import]{arabic}
-\babelfont[arabic]{rm}[Renderer=HarfBuzz]{DejaVu Sans}
-\frenchsetup{og=«, fg=»}
-
-\usepackage[a4paper, top=2cm, bottom=2.3cm, left=2.2cm, right=2.2cm, footskip=1cm]{geometry}
+\babelfont[arabic]{rm}{DejaVu Sans}
+\frenchsetup{og=«,fg=»,SmallCapsFigTabCaptions=false,StandardItemLabels=true}
+\babelhyphenation{ESSAI}
+\usepackage[a4paper,top=2.0cm,bottom=2.1cm,left=2.0cm,right=2.0cm,headheight=14pt,headsep=0.5cm,footskip=0.9cm]{geometry}
 \usepackage{microtype}
-\usepackage{array, longtable, booktabs}
+\usepackage{array,tabularx,booktabs,ragged2e,longtable,calc}
 \usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{amssymb}
+\usepackage{caption}
+\usepackage{float}
+\newsavebox{\boitefigure}
+\captionsetup{font=small,labelfont=bf,labelsep=colon,skip=5pt}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{raster}
+\usepackage{titlesec}
+\usepackage{fancyhdr,lastpage}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta}
-\usepackage[most]{tcolorbox}
-\usepackage{fancyhdr, lastpage}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc,fit,backgrounds}
 \usepackage{xurl}
-\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Analyse PESTEL — ESSAI Research Studio},
-            pdfauthor={Ben Hamad Bacem, Chouchene Ibtihel, Dhaouadi Ela, Mazzez Mohamed Amine}}
+\usepackage[hidelinks,unicode]{hyperref}
+\urlstyle{same}
+\hypersetup{
+  pdftitle={03. Analyse PESTEL · ESSAI Research Studio},
+  pdfauthor={Ben Hamad Bacem, Chouchene Ibtihel, Dhaouadi Ela, Mazzez Mohamed Amine},
+  pdfsubject={Projet de Management des organisations · ESSAI Learning},
+  pdfdisplaydoctitle=true
+}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
-\urlstyle{same}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{8pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\normalfont\large\bfseries}{}{0pt}{}[{\vspace{1pt}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\setlist{itemsep=2pt,parsep=0pt,topsep=3pt,partopsep=0pt}
+\setlist[itemize]{label=\textbullet}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\raggedbottom
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
 
 \pagestyle{fancy}
 \fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
-\fancyfoot[L]{\footnotesize ESSAI Learning · Analyse PESTEL · ESSAI Research Studio}
-\fancyfoot[R]{\footnotesize \thepage\,/\,\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize ESSAI Research Studio · 03. Analyse PESTEL}
+\fancyhead[R]{\footnotesize Document 03}
+\fancyfoot[L]{\footnotesize ESSAI Learning · Management des organisations (2A)}
+\fancyfoot[R]{\footnotesize \thepage\,/\,\pageref*{LastPage}}
 
-% Titre d'un facteur : lettre blanche sur fond noir
-\newcommand{\facteur}[2]{%
-  \tcbox[on line, colback=black, colupper=white, boxrule=0pt, arc=1.5pt,
-    left=3pt, right=3pt, top=1pt, bottom=1pt]{\textbf{#1}}\enspace\textbf{#2}}
-
-% Tableau d'un facteur, avec son titre. Le titre est dans l'en-tête du tableau :
-% il ne peut donc pas rester seul en bas d'une page. Le tableau peut continuer
-% sur la page suivante (l'en-tête des colonnes est alors répété).
-\setlength{\LTpre}{5mm}
-\setlength{\LTpost}{1mm}
-\newenvironment{tableau}[2]{%
-  \small\renewcommand{\arraystretch}{1.25}%
-  \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.44\linewidth}
-                     >{\raggedright\arraybackslash}p{0.38\linewidth}
-                     >{\centering\arraybackslash}p{0.12\linewidth}@{}}
-  \multicolumn{3}{@{}l}{\large\facteur{#1}{#2}} \\[2.5mm]
-  \toprule
-  \textbf{Fait} & \textbf{Effet sur Research Studio} & \textbf{O / M} \\
-  \midrule
-  \endfirsthead
-  \toprule
-  \textbf{Fait} & \textbf{Effet sur Research Studio} & \textbf{O / M} \\
-  \midrule
-  \endhead
-  \bottomrule
-  \endlastfoot
-}{\end{longtable}}
-
-\tcbset{carte/.style={colback=white, colframe=black, boxrule=0.6pt, arc=2pt,
-  colbacktitle=black, coltitle=white, fonttitle=\bfseries, left=4pt, right=4pt}}
+\newtcolorbox{enonce}[1]{
+  colback=white,colframe=black,colbacktitle=black,coltitle=white,
+  title={#1},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  boxsep=0pt,left=9pt,right=10pt,top=6pt,bottom=6pt,
+  toptitle=3pt,bottomtitle=3pt,before skip=8pt,after skip=6pt}
+\newtcolorbox{cadre}{
+  colback=black!4,colframe=black,boxrule=0pt,leftrule=2.5pt,arc=0pt,outer arc=0pt,
+  boxsep=0pt,left=9pt,right=9pt,top=5pt,bottom=5pt,before skip=6pt,after skip=6pt}
+\tcbset{swot/.style={colback=white,colframe=black,colbacktitle=black,coltitle=white,
+  fonttitle=\bfseries,fontupper=\small,boxrule=0.6pt,arc=2pt,boxsep=0pt,
+  left=6pt,right=6pt,top=4pt,bottom=5pt,toptitle=2.5pt,bottomtitle=2.5pt}}
 
 \begin{document}
 
-
-{\small\scshape ESSAI Learning · Document 03}\par\vspace{1mm}
-{\LARGE\bfseries Analyse PESTEL — ESSAI Research Studio\par}\vspace{1.5mm}
-{\large Management des organisations (2A) — Parcours 1 : ESSAI Learning\par}\vspace{2.5mm}
+\thispagestyle{plain}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[L]{\footnotesize ESSAI Learning · Management des organisations (2A)}%
+  \fancyfoot[R]{\footnotesize \thepage\,/\,\pageref*{LastPage}}}
+{\small\scshape ESSAI Learning · Management des organisations (2A) · Parcours 1\par}
+\vspace{1mm}
+{\LARGE\bfseries 03. Analyse PESTEL de ESSAI Research Studio\par}
+\vspace{2mm}
 {\small
 \textbf{Équipe :} Ben Hamad Bacem · Chouchene Ibtihel · Dhaouadi Ela · Mazzez Mohamed Amine\\
 \textbf{Enseignante :} Mme Lilia Trabelsi Masmoudi\\
-\textbf{Date :} 18 novembre 2026\par}
-\vspace{1mm}\noindent\rule{\linewidth}{0.8pt}\par
+\textbf{Date :} 18 novembre 2026 \quad·\quad \textbf{Document :} 03\par}
+\vspace{1mm}
+\noindent\rule{\linewidth}{0.8pt}\par
 {\small\itshape Étape 1 de la méthode du cours (PESTEL). Suite : 5 forces de Porter, diagnostic interne, puis SWOT.\par}
 
-\section{Le cadre}
-\begin{itemize}[leftmargin=*, itemsep=3pt, topsep=4pt]
-  \item \textbf{Le but (cours, chapitre 3) :} étudier le \textbf{macro-environnement} de Research Studio, c'est-à-dire les grandes forces extérieures qu'on ne contrôle pas. On en tire des \textbf{opportunités (O)} et des \textbf{menaces (M)} pour le SWOT.
-  \item \textbf{Le terrain :} la Tunisie, et le marché mondial de l'IA.
-  \item \textbf{Ce qui n'est pas ici :} ce qui est propre à l'ESSAI (enseignants, bibliothèque, base alumni, clubs) et les concurrents directs. Ils iront dans les \textbf{5 forces de Porter} (micro-environnement) ou dans le \textbf{diagnostic interne}.
-  \item \textbf{Comment lire les tableaux :} un fait daté et sourcé $\rightarrow$ son effet sur Research Studio $\rightarrow$ O ou M, avec son poids (\textbf{fort}, \textbf{moyen} ou \textbf{faible}).
+\Needspace*{9\baselineskip}
+\hypertarget{le-cadre}{%
+\section{1. Le cadre}\label{le-cadre}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Le but (cours, chapitre 3) :} étudier le \textbf{macro-environnement} de Research Studio, c'est-à-dire les grandes forces extérieures qu'on ne contrôle pas. On en tire des \textbf{opportunités (O)} et des \textbf{menaces (M)} pour le SWOT.
+\item
+  \textbf{Le terrain :} la Tunisie, et le marché mondial de l'IA.
+\item
+  \textbf{Ce qui n'est pas ici :} ce qui est propre à l'ESSAI (enseignants, bibliothèque, base alumni, clubs) et les concurrents directs. Ils iront dans les \textbf{5 forces de Porter} (micro-environnement) ou dans le \textbf{diagnostic interne}.
+\item
+  \textbf{Comment lire les tableaux :} un fait daté et sourcé \ensuremath{\rightarrow} son effet sur Research Studio \ensuremath{\rightarrow} O ou M, avec son poids (\textbf{fort}, \textbf{moyen} ou \textbf{faible}).
 \end{itemize}
 
-\section{Les six facteurs}
-
-\begin{center}
+\sbox{\boitefigure}{\begin{adjustbox}{max width=\linewidth}
 \begin{tikzpicture}[
   boite/.style={draw=black, line width=0.8pt, rounded corners=4pt, minimum width=4.3cm,
                 minimum height=1.05cm, fill=white},
@@ -103,135 +131,320 @@
     \draw[fleche] (\id) -- (C);
   }
 \end{tikzpicture}
+\end{adjustbox}}
+\Needspace*{\dimexpr\ht\boitefigure+\dp\boitefigure+7\baselineskip\relax}
+\Needspace*{9\baselineskip}
+\hypertarget{les-six-facteurs}{%
+\section{2. Les six facteurs}\label{les-six-facteurs}}
 
-\smallskip
-{\small\itshape Figure 1 — Les six facteurs extérieurs qui agissent sur Research Studio}
-\end{center}
-\begin{tableau}{P}{Politique}
-L'État a présenté sa \textbf{stratégie nationale de l'IA 2026-2030} (août 2026). Elle vise la \textbf{souveraineté numérique} (garder ses données et ses outils dans le pays) et met la protection des données au même niveau que l'innovation \hyperref[src:1]{[1]}. & Une IA locale, qui garde les données à l'école, suit la ligne de l'État : c'est un argument pour convaincre la direction. & \textbf{O} fort \\
-\midrule[0.3pt]
-Le ministère de l'Enseignement supérieur prépare l'\textbf{intégration de l'IA à l'université} : atelier national de l'UVT en avril 2025, orientations stratégiques et plan d'action \hyperref[src:2]{[2]}. & Le sujet est prioritaire pour la tutelle : l'école a intérêt à montrer un projet concret. & \textbf{O} moyen \\
-\midrule[0.3pt]
-Le ministère a lancé \textbf{ELM / « \foreignlanguage{arabic}{علم} »} (E-learning Mentor) en mai 2025 : une bibliothèque virtuelle \textbf{appuyée sur l'IA}, pour les étudiants, les enseignants et le personnel. Il veut l'agrandir et invite les universités à y verser cours et références \hyperref[src:3]{[3]}. & Double effet. L'État soutient ce type d'outil (O). Mais un outil national gratuit recoupe une partie de notre idée (M) : à étudier dans Porter. & \textbf{O\,+\,M} \\
-\midrule[0.3pt]
-\textbf{Un budget public serré :} déficit prévu à 6~\% du PIB en 2026 \hyperref[src:4]{[4]}. Le projet de budget 2027 prévoit +4,4~\% pour l'Enseignement supérieur \hyperref[src:5]{[5]}, moins que l'inflation prévue en 2027 (5,4~\%) \hyperref[src:6]{[6]} : avec la hausse des prix, ce budget baisse un peu. & Peu d'argent public pour un serveur avec carte graphique : il faudra d'autres financements (dons, partenaires). & \textbf{M} fort \\
-\end{tableau}
+\begin{figure}[H]
+\centering
+\usebox{\boitefigure}
+\caption{Les six facteurs extérieurs qui agissent sur Research Studio}
+\end{figure}
 
-\begin{tableau}{E}{Économique}
-\textbf{Une croissance faible :} 2,3~\% prévus en 2026 \hyperref[src:7]{[7]}. & Peu de moyens pour l'école et pour d'éventuels sponsors. & \textbf{M} moyen \\
-\midrule[0.3pt]
-\textbf{L'inflation} atteint 5,6~\% en octobre 2026 \hyperref[src:8]{[8]}. ChatGPT Plus coûte 20~\$ par mois et ChatGPT Go 8~\$ (prix américains, le prix local peut varier) \hyperref[src:9]{[9]}, soit environ 59~DT et 24~DT au cours du 5 novembre 2026 (1~\$ $\approx$ 2,97~DT) \hyperref[src:10]{[10]}. & L'IA payante coûte cher à un étudiant : un outil \textbf{gratuit}, fourni par l'école, a une vraie valeur. & \textbf{O} fort \\
-\midrule[0.3pt]
-\textbf{Le matériel d'IA coûte plus cher :} la demande liée à l'IA crée une pénurie mondiale de mémoire (RAM). Les prix montent depuis fin 2025, les cartes graphiques suivent, et Samsung annonce une situation pire en 2027 \hyperref[src:11]{[11]}. & Le serveur du LLM local (le modèle d'IA qui rédige les réponses) coûtera plus cher que prévu. & \textbf{M} fort \\
-\end{tableau}
+\Needspace*{14\baselineskip}
+\hypertarget{p-politique}{%
+\subsection{P · Politique}\label{p-politique}}
 
-\begin{tableau}{S}{Socioculturel}
-\textbf{On lit de moins en moins :} les adultes passent 61~h par mois sur Facebook contre environ 5~h à lire (Emrhod, mai 2025) \hyperref[src:12]{[12]}. Le ministère de l'Éducation a fait de 2026 l'\textbf{« Année de la lecture »} à l'école \hyperref[src:13]{[13]}. & Notre problème de départ est réel et reconnu. Research Studio peut \textbf{ramener à la lecture}, s'il montre toujours le passage exact à lire. À confirmer chez les élèves de l'ESSAI (questionnaire). & \textbf{O} moyen \\
-\midrule[0.3pt]
-\textbf{L'IA fait déjà partie des habitudes :} 93~\% des utilisateurs de 18 à 24 ans disent y mettre des informations scolaires ou universitaires (Medianet, février 2026) \hyperref[src:14]{[14]}. & Les élèves savent déjà utiliser un assistant (O). Mais ils sont habitués à ChatGPT (M), et leurs données partent à l'étranger, ce que l'outil local évite. & \textbf{O\,+\,M} \\
-\end{tableau}
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1400}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Fait}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Effet sur Research Studio}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{O / M}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+L'État a présenté sa \textbf{stratégie nationale de l'IA 2026-2030} (août 2026). Elle vise la \textbf{souveraineté numérique} (garder ses données et ses outils dans le pays) et met la protection des données au même niveau que l'innovation {[}1{]}. & Une IA locale, qui garde les données à l'école, suit la ligne de l'État : c'est un argument pour convaincre la direction. & \textbf{O fort} \\
+Le ministère de l'Enseignement supérieur prépare l'\textbf{intégration de l'IA à l'université} : atelier national de l'UVT en avril 2025, orientations stratégiques et plan d'action {[}2{]}. & Le sujet est prioritaire pour la tutelle : l'école a intérêt à montrer un projet concret. & \textbf{O moyen} \\
+Le ministère a lancé \textbf{ELM / « \foreignlanguage{arabic}{علم} »} (E-learning Mentor) en mai 2025 : une bibliothèque virtuelle \textbf{appuyée sur l'IA}, pour les étudiants, les enseignants et le personnel. Il veut l'agrandir et invite les universités à y verser cours et références {[}3{]}. & Double effet. L'État soutient ce type d'outil (O). Mais un outil national gratuit recoupe une partie de notre idée (M) : à étudier dans Porter. & \textbf{O + M} \\
+\textbf{Un budget public serré :} déficit prévu à 6~\% du PIB en 2026 {[}4{]}. Le projet de budget 2027 prévoit +4,4~\% pour l'Enseignement supérieur {[}5{]}, moins que l'inflation prévue en 2027 (5,4~\%) {[}6{]} : avec la hausse des prix, ce budget baisse un peu. & Peu d'argent public pour un serveur avec carte graphique : il faudra d'autres financements (dons, partenaires). & \textbf{M fort} \\
+\end{longtable}
+\endgroup
 
-\begin{tableau}{T}{Technologique}
-\textbf{Des modèles d'IA ouverts} (« open-weight » : on les télécharge et on les fait tourner chez soi) : Qwen, Mistral, Gemma, DeepSeek… Certains sont sous licence libre (Apache 2.0) \hyperref[src:15]{[15]}, et un modèle de 4 à 14 milliards de paramètres tourne sur une carte graphique courante \hyperref[src:16]{[16]}. & Le LLM local devient possible, sans abonnement et sans envoyer de données à l'étranger. & \textbf{O} fort \\
-\midrule[0.3pt]
-\textbf{Les géants de l'IA avancent très vite :} ChatGPT Go est proposé dans tous les pays depuis janvier 2026 \hyperref[src:9]{[9]}. & Le niveau attendu par les élèves monte sans arrêt : un outil d'école peut vite paraître dépassé. & \textbf{M} fort \\
-\midrule[0.3pt]
-\textbf{Un écosystème national :} la Tunisie est 29\textsuperscript{e} mondiale pour les publications sur l'IA \hyperref[src:1]{[1]}. & Des compétences dans le pays. & \textbf{O} moyen \\
-\midrule[0.3pt]
-\textbf{Une limite de la technologie :} un LLM peut inventer une réponse ou une référence (« hallucination »). Même avec le RAG (l'IA cherche d'abord dans des documents, puis répond), des outils juridiques professionnels se trompent encore dans 17 à 33~\% des cas \hyperref[src:17]{[17]}. La charte de l'UVT punit les références inventées \hyperref[src:18]{[18]}. & Les élèves ont besoin d'un outil qui cite de vraies sources : Research Studio y répond (O). Mais le risque reste : il faudra tester l'outil et montrer toujours la source exacte (M). & \textbf{O\,+\,M} \\
-\end{tableau}
+\Needspace*{14\baselineskip}
+\hypertarget{e-uxe9conomique}{%
+\subsection{E · Économique}\label{e-uxe9conomique}}
 
-\begin{tableau}{E}{Écologique}
-\textbf{L'IA consomme beaucoup d'énergie :} d'ici 2030, l'électricité utilisée par les centres de données devrait plus que doubler et dépasser celle de tout le Japon aujourd'hui (AIE) \hyperref[src:19]{[19]}. La charte de l'UVT (art. 5) demande de \textbf{choisir des outils d'IA qui consomment peu d'énergie} \hyperref[src:18]{[18]}. & Une contrainte, mais aussi un argument : un petit modèle qui cherche dans nos documents peut consommer moins qu'un très grand modèle. \textbf{À mesurer} (kWh du serveur). & \textbf{M} moyen \\
-\midrule[0.3pt]
-\textbf{Le solaire arrive dans les bâtiments publics :} l'État les équipe en panneaux solaires (65 millions de dinars pour 2026) \hyperref[src:20]{[20]}. Des établissements de l'Enseignement supérieur sont déjà équipés depuis fin 2024 \hyperref[src:21]{[21]}. & L'ESSAI, établissement public, pourrait en profiter : une électricité plus propre et moins chère pour le serveur. & \textbf{O} moyen \\
-\end{tableau}
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1400}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Fait}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Effet sur Research Studio}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{O / M}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Une croissance faible :} 2,3~\% prévus en 2026 {[}7{]}. & Peu de moyens pour l'école et pour d'éventuels sponsors. & \textbf{M moyen} \\
+\textbf{L'inflation} atteint 5,6~\% en octobre 2026 {[}8{]}. ChatGPT Plus coûte 20~\$ par mois et ChatGPT Go 8~\$ (prix américains, le prix local peut varier) {[}9{]}, soit environ 59~DT et 24~DT au cours du 5 novembre 2026 (1~\$ \ensuremath{\approx} 2,97~DT) {[}10{]}. & L'IA payante coûte cher à un étudiant : un outil \textbf{gratuit}, fourni par l'école, a une vraie valeur. & \textbf{O fort} \\
+\textbf{Le matériel d'IA coûte plus cher :} la demande liée à l'IA crée une pénurie mondiale de mémoire (RAM). Les prix montent depuis fin 2025, les cartes graphiques suivent, et Samsung annonce une situation pire en 2027 {[}11{]}. & Le serveur du LLM local (le modèle d'IA qui rédige les réponses) coûtera plus cher que prévu. & \textbf{M fort} \\
+\end{longtable}
+\endgroup
 
-\begin{tableau}{L}{Légal}
-\textbf{Les données personnelles :} la loi organique n°~2004-63 du 27 juillet 2004 s'applique toujours \hyperref[src:22]{[22]}. Elle impose une \textbf{déclaration préalable} à l'INPDP (art. 7) \hyperref[src:23]{[23]} et insiste sur l'\textbf{accord écrit} des personnes \hyperref[src:24]{[24]}. Un projet de loi plus strict, examiné à l'ARP en février 2026, prévoit des amendes jusqu'à 200\,000~DT \hyperref[src:25]{[25]}\hyperref[src:26]{[26]}. & Déjà prévu : l'accord des alumni avant d'afficher leurs contacts. Pour les utilisateurs, deux accords séparés avant la première utilisation : le \textbf{stockage à l'école} (obligatoire) et l'\textbf{usage pour améliorer le modèle} (au choix, l'outil reste accessible). Reste la déclaration à l'INPDP. & \textbf{M} moyen \\
-\midrule[0.3pt]
-\textbf{Le droit d'auteur :} la Convention de Berne (Tunisie membre depuis 1887) \hyperref[src:27]{[27]} laisse chaque pays autoriser l'usage d'œuvres pour illustrer un enseignement, avec mesure et en citant la source \hyperref[src:28]{[28]} ; la loi tunisienne le fait \hyperref[src:29]{[29]}. Mais, à notre lecture, rien ne prévoit de copier des œuvres entières dans une IA. & L'outil peut montrer des \textbf{extraits avec leur source}. Pour copier dans sa base des livres entiers, des articles payants ou les cours des enseignants, il faut l'accord des auteurs ou des éditeurs. & \textbf{M} fort \\
-\midrule[0.3pt]
-\textbf{La charte de bon usage de l'IA à l'université tunisienne} (UVT, version consolidée de décembre 2025) : déclarer son usage de l'IA, vérifier et citer de vraies sources, ne pas mettre de données personnelles dans des outils externes. L'université fournit des outils internes, et aucun document protégé ne va dans une IA sans l'accord de son auteur \hyperref[src:18]{[18]}. & Research Studio est justement \textbf{un outil interne qui cite ses sources} : il répond à la charte. Les élèves devront quand même déclarer son usage. & \textbf{O} fort \\
-\midrule[0.3pt]
-\textbf{Pas de loi propre à l'IA} en Tunisie \hyperref[src:30]{[30]}. & Liberté pour expérimenter, mais les règles peuvent changer. & \textbf{M} faible \\
-\end{tableau}
+\Needspace*{14\baselineskip}
+\hypertarget{s-socioculturel}{%
+\subsection{S · Socioculturel}\label{s-socioculturel}}
 
-\section{Synthèse pour le SWOT}
-\begin{tcbraster}[raster columns=2, raster equal height, raster column skip=4mm]
-\begin{tcolorbox}[carte, title={Opportunités}]
-  \begin{enumerate}[leftmargin=*, itemsep=2pt, topsep=0pt]
-    \item L'État et le ministère poussent une \textbf{IA souveraine} à l'université (stratégie 2026-2030, plan de l'UVT, ELM). (\emph{fort})
-    \item La \textbf{charte de l'UVT} demande des outils internes et des sources vérifiées : c'est ce que fait Research Studio. (\emph{fort})
-    \item Des \textbf{modèles ouverts} gratuits rendent le LLM local possible. (\emph{fort})
-    \item L'IA payante coûte cher aux étudiants : un \textbf{outil gratuit} de l'école a de la valeur. (\emph{fort})
-    \item Le \textbf{recul de la lecture} est reconnu comme un problème national. (\emph{moyen})
-    \item Le \textbf{solaire} dans les bâtiments publics : une énergie propre possible pour le serveur. (\emph{moyen})
-  \end{enumerate}
-\end{tcolorbox}
-\begin{tcolorbox}[carte, title={Menaces}]
-  \begin{enumerate}[leftmargin=*, itemsep=2pt, topsep=0pt]
-    \item Des \textbf{budgets publics serrés} : le financement du serveur est incertain. (\emph{fort})
-    \item Du \textbf{matériel d'IA plus cher} (pénurie de mémoire). (\emph{fort})
-    \item \textbf{Droit d'auteur et données personnelles :} des accords à obtenir, une loi plus stricte à venir. (\emph{fort})
-    \item Des \textbf{outils gratuits qui progressent vite} (ChatGPT, ELM du ministère) : à analyser dans Porter. (\emph{fort})
-    \item L'IA \textbf{consomme beaucoup d'énergie}, et la charte de l'UVT demande des outils qui en consomment peu. (\emph{moyen})
-  \end{enumerate}
-\end{tcolorbox}
-\end{tcbraster}
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1400}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Fait}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Effet sur Research Studio}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{O / M}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{On lit de moins en moins :} les adultes passent 61~h par mois sur Facebook contre environ 5~h à lire (Emrhod, mai 2025) {[}12{]}. Le ministère de l'Éducation a fait de 2026 l'\textbf{« Année de la lecture »} à l'école {[}13{]}. & Notre problème de départ est réel et reconnu. Research Studio peut \textbf{ramener à la lecture}, s'il montre toujours le passage exact à lire. À confirmer chez les élèves de l'ESSAI (questionnaire). & \textbf{O moyen} \\
+\textbf{L'IA fait déjà partie des habitudes :} 93~\% des utilisateurs de 18 à 24 ans disent y mettre des informations scolaires ou universitaires (Medianet, février 2026) {[}14{]}. & Les élèves savent déjà utiliser un assistant (O). Mais ils sont habitués à ChatGPT (M), et leurs données partent à l'étranger, ce que l'outil local évite. & \textbf{O + M} \\
+\end{longtable}
+\endgroup
 
-\section{À vérifier sur le terrain}
-\begin{itemize}[leftmargin=*, itemsep=3pt, topsep=4pt]
-  \item \textbf{Questionnaire :} combien d'élèves paient un abonnement d'IA ? Lisent-ils les livres et articles conseillés ?
-  \item \textbf{Direction et DES :} l'ESSAI applique-t-elle la charte de l'UVT, ou a-t-elle ses propres règles sur l'IA ? Fait-elle partie du programme solaire des bâtiments publics ?
-  \item \textbf{Service informatique :} accès depuis l'extérieur.
-  \item \textbf{Base alumni :} les anciens ont-ils accepté d'être contactés ?
-\end{itemize}
+\Needspace*{14\baselineskip}
+\hypertarget{t-technologique}{%
+\subsection{T · Technologique}\label{t-technologique}}
 
-\section*{À retenir}
-\begin{tcolorbox}[colback=white, colframe=black, boxrule=0pt, leftrule=2.5pt, arc=0pt, left=6pt]
-\begin{itemize}[leftmargin=*, itemsep=3pt, topsep=4pt]
-  \item Le PESTEL regarde \textbf{dehors} : six grandes forces qu'on ne contrôle pas, qui donnent les O et les M du SWOT.
-  \item Le contexte \textbf{pousse} Research Studio : IA souveraine voulue par l'État, charte de l'UVT, modèles ouverts, IA payante trop chère pour les étudiants.
-  \item Il le \textbf{freine} : budgets serrés, matériel plus cher, droit d'auteur et données personnelles, outils gratuits concurrents, énergie consommée par l'IA.
-  \item \textbf{Prochaine étape :} les 5 forces de Porter (ELM, ChatGPT et les autres assistants, fournisseurs de contenus, élèves et enseignants).
-\end{itemize}
-\end{tcolorbox}
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1400}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Fait}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Effet sur Research Studio}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{O / M}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Des modèles d'IA ouverts} (« open-weight » : on les télécharge et on les fait tourner chez soi) : Qwen, Mistral, Gemma, DeepSeek\ldots{} Certains sont sous licence libre (Apache 2.0) {[}15{]}, et un modèle de 4 à 14 milliards de paramètres tourne sur une carte graphique courante {[}16{]}. & Le LLM local devient possible, sans abonnement et sans envoyer de données à l'étranger. & \textbf{O fort} \\
+\textbf{Les géants de l'IA avancent très vite :} ChatGPT Go est proposé dans tous les pays depuis janvier 2026 {[}9{]}. & Le niveau attendu par les élèves monte sans arrêt : un outil d'école peut vite paraître dépassé. & \textbf{M fort} \\
+\textbf{Un écosystème national :} la Tunisie est 29\textsuperscript{e} mondiale pour les publications sur l'IA {[}1{]}. & Des compétences dans le pays. & \textbf{O moyen} \\
+\textbf{Une limite de la technologie :} un LLM peut inventer une réponse ou une référence (« hallucination »). Même avec le RAG (l'IA cherche d'abord dans des documents, puis répond), des outils juridiques professionnels se trompent encore dans 17 à 33~\% des cas {[}17{]}. La charte de l'UVT punit les références inventées {[}18{]}. & Les élèves ont besoin d'un outil qui cite de vraies sources : Research Studio y répond (O). Mais le risque reste : il faudra tester l'outil et montrer toujours la source exacte (M). & \textbf{O + M} \\
+\end{longtable}
+\endgroup
 
-\section*{Sources}
-{\small
-\begin{enumerate}[label={[\arabic*]}, leftmargin=*, itemsep=2pt]
-  \item\label{src:1} La Presse, « IA : la Tunisie entre dans le top 30 mondial des publications scientifiques », 15/08/2026. \url{https://www.lapresse.tn/2026/08/15/ia-la-tunisie-entre-dans-le-top-30-mondial-des-publications-scientifiques/}
-  \item\label{src:2} Université Virtuelle de Tunis, \emph{Orientations stratégiques \& plan d'action — Intégration de l'IA dans l'enseignement supérieur et la recherche scientifique en Tunisie}, 2025. \url{https://pedagogie.uvt.rnu.tn/documents/2025/ORIENTATION_STRATEGIQUE_PLAN_ACTION_UVT2025.pdf}
-  \item\label{src:3} African Manager (en arabe), lancement de la plateforme « \foreignlanguage{arabic}{علم} » au Centre de calcul El-Khawarizmi, 03/05/2025. \url{https://ar.africanmanager.com/?p=458319}
-  \item\label{src:4} Service économique régional de Tunis, \emph{Brèves économiques Tunisie \& Libye}, semaine du 21/09/2026 (prévisions de la Banque mondiale). \url{https://www.tresor.economie.gouv.fr/Articles/96a6658e-78fa-41e6-9cbc-edd3c028e79a/files/4593b4a2-edff-4895-9b47-89f36907b792}
-  \item\label{src:5} Tuniscope, « Budget 2027 en Tunisie : le ministère de l'Éducation en tête », 23/10/2026. \url{https://www.tuniscope.com/article/443072/business/economie/loi-de-finance-233312}
-  \item\label{src:6} Tuniscope, « Inflation en Tunisie : Fitch Solutions prévoit une hausse à 5,4~\% en 2027 », 17/09/2026. \url{https://www.tuniscope.com/article/440206/business/economie/fitch-tunisie-022915}
-  \item\label{src:7} Tuniscope, « Banque mondiale : à quoi faut-il s'attendre pour l'économie tunisienne ? », 23/09/2026. \url{https://www.tuniscope.com/article/440703/economie/business/banque-mondiale-a-quoi-faut-il-s-attendre-pour-l-economie-tunisienne-452111}
-  \item\label{src:8} La Presse, « Inflation en Tunisie : le taux repart à la hausse et atteint 5,6~\% en octobre », 05/11/2026. \url{https://www.lapresse.tn/2026/11/05/inflation-en-tunisie-le-taux-repart-a-la-hausse-et-atteint-56-en-octobre/}
-  \item\label{src:9} OpenAI, « ChatGPT Go est maintenant offert à l'échelle mondiale », 16/01/2026. \url{https://openai.com/fr-CA/index/introducing-chatgpt-go/}
-  \item\label{src:10} La Presse, Taux de change (cours moyens de la BCT du 05/11/2026). \url{https://www.lapresse.tn/taux-de-change/}
-  \item\label{src:11} RTBF, « Crise de la RAM : 2026 était déjà difficile, mais Samsung annonce une situation encore pire en 2027 », 2026. \url{https://www.rtbf.be/article/crise-de-la-ram-2026-etait-deja-difficile-mais-samsung-annonce-une-situation-encore-pire-en-2027-11766293}
-  \item\label{src:12} L'Économiste Maghrébin, « Les Tunisiens passent 61 heures par mois sur Facebook contre 5 heures de lecture », 23/05/2025. \url{https://www.leconomistemaghrebin.com/2025/05/23/tunisiens-passent-61-heures-par-mois-facebook-contre-5-heures-lecture/}
-  \item\label{src:13} L'Économiste Maghrébin, « La Tunisie fait de 2026 l'Année de la lecture », 29/12/2025. \url{https://www.leconomistemaghrebin.com/?p=655667}
-  \item\label{src:14} Medianet, enquête de février 2026 sur l'usage de l'IA en Tunisie. \url{https://www.medianet.tn/en/news1/detail/when-ai-becomes-a-digital-confidant-71-of-tunisians-have-already-shared-personal-information-with-it/all/1}
-  \item\label{src:15} DEV Community, « Best Open Source LLM in 2026: Open Weights Worth Running », 2026. \url{https://dev.to/nishilbhave/best-open-source-llm-in-2026-open-weights-worth-running-1p12}
-  \item\label{src:16} Layer3 Labs, « Best Local LLMs to Run in 2026 », 12/08/2026. \url{https://www.layer3labs.io/guides/best-local-llms}
-  \item\label{src:17} Magesh V., Surani F., Dahl M., Suzgun M., Manning C. D., Ho D. E., « Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools », Journal of Empirical Legal Studies, 2025. \url{https://doi.org/10.1111/jels.12413}
-  \item\label{src:18} Université Virtuelle de Tunis, \emph{Charte de bon usage de l'intelligence artificielle à l'université tunisienne}, version consolidée, décembre 2025. \url{https://pedagogie.uvt.rnu.tn/documents/2026/CHARTE_BONUSAGE_IA.pdf}
-  \item\label{src:19} Agence internationale de l'énergie (AIE), \emph{Energy and AI}, 2025. \url{https://www.iea.org/news/ai-is-set-to-drive-surging-electricity-demand-from-data-centres-while-offering-the-potential-to-transform-how-the-energy-sector-works}
-  \item\label{src:20} Managers, « 65 Mtnd pour réduire la facture énergétique des bâtiments publics », 10/11/2025. \url{https://managers.tn/2025/11/10/65-mtnd-pour-reduire-la-facture-energetique-des-batiments-publics/}
-  \item\label{src:21} ENIM, Journée ouverte du programme « Transition énergétique dans les établissements publics » (TEEP), 09/10/2025. \url{https://enim.rnu.tn/userfiles/files/Journee%20ouverte%20TEEP-ENIM%2009102025.pdf}
-  \item\label{src:22} allAfrica, « Diffusion de données de mineurs et de documents judiciaires sur les réseaux sociaux — le Forum Chawki Gaddes tire la sonnette d'alarme », 03/10/2026. \url{https://fr.allafrica.com/stories/202610040003.html}
-  \item\label{src:23} Loi organique n°~2004-63 du 27 juillet 2004, portant sur la protection des données à caractère personnel (texte en français, art. 7). \url{https://legislation-securite.tn/wp-content/uploads/sites/5/2023/11/Loi-n°-2004-63-du-27-Juillet-2004-Fr.pdf}
-  \item\label{src:24} DPO Consulting, « Loi tunisienne sur la protection des données (Loi 2004-63) : un guide pratique de conformité pour 2026 », 2026. \url{https://www.dpo-consulting.com/fr-fr/blog/loi-tunisienne-sur-la-protection-des-donnees}
-  \item\label{src:25} allAfrica, « Jusqu'à 200\,000 dinars d'amendes — Un nouveau projet de loi pour la protection des données personnelles », 05/08/2025. \url{https://fr.allafrica.com/stories/202508050456.html}
-  \item\label{src:26} Business News, « Données personnelles : le Parlement se penche sur la modernisation de la législation tunisienne », 27/02/2026. \url{https://businessnews.com.tn/2026/02/27/donnees-personnelles-le-parlement-se-penche-sur-la-modernisation-de-la-legislation-tunisienne/1390118/}
-  \item\label{src:27} OMPI (WIPO Lex), Convention de Berne — parties contractantes : Tunisie (signature le 9 septembre 1886, entrée en vigueur le 5 décembre 1887). \url{https://www.wipo.int/wipolex/fr/treaties/parties/remarks/TN/15}
-  \item\label{src:28} OMPI (WIPO Lex), Convention de Berne pour la protection des œuvres littéraires et artistiques, texte en français (art. 9 et 10). \url{https://wipolex-res.wipo.int/edocs/lexdocs/treaties/fr/berne/trt_berne_001fr.pdf}
-  \item\label{src:29} WIPO Lex, Loi n°~2009-33 du 23 juin 2009 modifiant et complétant la loi n°~94-36 du 24 février 1994. \url{https://wipolex-res.wipo.int/edocs/lexdocs/laws/fr/tn/tn027fr.pdf}
-  \item\label{src:30} L'Économiste Maghrébin, « L'IA au service de la Tunisie : les conditions d'une adoption réussie », 13/03/2026. \url{https://www.leconomistemaghrebin.com/2026/03/13/lia-au-service-de-la-tunisie-les-conditions-dune-adoption-reussie/}
+\Needspace*{14\baselineskip}
+\hypertarget{e-uxe9cologique}{%
+\subsection{E · Écologique}\label{e-uxe9cologique}}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1400}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Fait}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Effet sur Research Studio}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{O / M}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{L'IA consomme beaucoup d'énergie :} d'ici 2030, l'électricité utilisée par les centres de données devrait plus que doubler et dépasser celle de tout le Japon aujourd'hui (AIE) {[}19{]}. La charte de l'UVT (art. 5) demande de \textbf{choisir des outils d'IA qui consomment peu d'énergie} {[}18{]}. & Une contrainte, mais aussi un argument : un petit modèle qui cherche dans nos documents peut consommer moins qu'un très grand modèle. \textbf{À mesurer} (kWh du serveur). & \textbf{M moyen} \\
+\textbf{Le solaire arrive dans les bâtiments publics :} l'État les équipe en panneaux solaires (65 millions de dinars pour 2026) {[}20{]}. Des établissements de l'Enseignement supérieur sont déjà équipés depuis fin 2024 {[}21{]}. & L'ESSAI, établissement public, pourrait en profiter : une électricité plus propre et moins chère pour le serveur. & \textbf{O moyen} \\
+\end{longtable}
+\endgroup
+
+\Needspace*{14\baselineskip}
+\hypertarget{l-luxe9gal}{%
+\subsection{L · Légal}\label{l-luxe9gal}}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1400}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Fait}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Effet sur Research Studio}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{O / M}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Les données personnelles :} la loi organique n°~2004-63 du 27 juillet 2004~s'applique toujours {[}22{]}. Elle impose une \textbf{déclaration préalable} à l'INPDP (art. 7) {[}23{]} et insiste sur l'\textbf{accord écrit} des personnes {[}24{]}. Un projet de loi plus strict, examiné à l'ARP en février 2026, prévoit des amendes jusqu'à 200~000~DT {[}25{]}{[}26{]}. & Déjà prévu : l'accord des alumni avant d'afficher leurs contacts. Pour les utilisateurs, deux accords séparés avant la première utilisation : le \textbf{stockage à l'école} (obligatoire) et l'\textbf{usage pour améliorer le modèle} (au choix, l'outil reste accessible). Reste la déclaration à l'INPDP. & \textbf{M moyen} \\
+\textbf{Le droit d'auteur :} la Convention de Berne (Tunisie membre depuis 1887) {[}27{]} laisse chaque pays autoriser l'usage d'œuvres pour illustrer un enseignement, avec mesure et en citant la source {[}28{]} ; la loi tunisienne le fait {[}29{]}. Mais, à notre lecture, rien ne prévoit de copier des œuvres entières dans une IA. & L'outil peut montrer des \textbf{extraits avec leur source}. Pour copier dans sa base des livres entiers, des articles payants ou les cours des enseignants, il faut l'accord des auteurs ou des éditeurs. & \textbf{M fort} \\
+\textbf{La charte de bon usage de l'IA à l'université tunisienne} (UVT, version consolidée de décembre 2025) : déclarer son usage de l'IA, vérifier et citer de vraies sources, ne pas mettre de données personnelles dans des outils externes. L'université fournit des outils internes, et aucun document protégé ne va dans une IA sans l'accord de son auteur {[}18{]}. & Research Studio est justement \textbf{un outil interne qui cite ses sources} : il répond à la charte. Les élèves devront quand même déclarer son usage. & \textbf{O fort} \\
+\textbf{Pas de loi propre à l'IA} en Tunisie {[}30{]}. & Liberté pour expérimenter, mais les règles peuvent changer. & \textbf{M faible} \\
+\end{longtable}
+\endgroup
+
+\Needspace*{9\baselineskip}
+\hypertarget{synthuxe8se-pour-le-swot}{%
+\section{3. Synthèse pour le SWOT}\label{synthuxe8se-pour-le-swot}}
+
+\textbf{Opportunités}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  L'État et le ministère poussent une \textbf{IA souveraine} à l'université (stratégie 2026-2030, plan de l'UVT, ELM). (\emph{fort})
+\item
+  La \textbf{charte de l'UVT} demande des outils internes et des sources vérifiées : c'est ce que fait Research Studio. (\emph{fort})
+\item
+  Des \textbf{modèles ouverts} gratuits rendent le LLM local possible. (\emph{fort})
+\item
+  L'IA payante coûte cher aux étudiants : un \textbf{outil gratuit} de l'école a de la valeur. (\emph{fort})
+\item
+  Le \textbf{recul de la lecture} est reconnu comme un problème national. (\emph{moyen})
+\item
+  Le \textbf{solaire} dans les bâtiments publics : une énergie propre possible pour le serveur. (\emph{moyen})
 \end{enumerate}
+
+\textbf{Menaces}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Des \textbf{budgets publics serrés} : le financement du serveur est incertain. (\emph{fort})
+\item
+  Du \textbf{matériel d'IA plus cher} (pénurie de mémoire). (\emph{fort})
+\item
+  \textbf{Droit d'auteur et données personnelles :} des accords à obtenir, une loi plus stricte à venir. (\emph{fort})
+\item
+  Des \textbf{outils gratuits qui progressent vite} (ChatGPT, ELM du ministère) : à analyser dans Porter. (\emph{fort})
+\item
+  L'IA \textbf{consomme beaucoup d'énergie}, et la charte de l'UVT demande des outils qui en consomment peu. (\emph{moyen})
+\end{enumerate}
+
+\Needspace*{9\baselineskip}
+\hypertarget{uxe0-vuxe9rifier-sur-le-terrain}{%
+\section{4. À vérifier sur le terrain}\label{uxe0-vuxe9rifier-sur-le-terrain}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Questionnaire :} combien d'élèves paient un abonnement d'IA ? Lisent-ils les livres et articles conseillés ?
+\item
+  \textbf{Direction et DES :} l'ESSAI applique-t-elle la charte de l'UVT, ou a-t-elle ses propres règles sur l'IA ? Fait-elle partie du programme solaire des bâtiments publics ?
+\item
+  \textbf{Service informatique :} accès depuis l'extérieur.
+\item
+  \textbf{Base alumni :} les anciens ont-ils accepté d'être contactés ?
+\end{itemize}
+
+{\sloppy
+\Needspace*{9\baselineskip}
+\hypertarget{sources}{%
+\section{Sources}\label{sources}}
+
+\begin{enumerate}
+\def\labelenumi{[\arabic{enumi}]}
+\tightlist
+\item
+  La Presse, « IA : la Tunisie entre dans le top 30 mondial des publications scientifiques », 15/08/2026. \url{https://www.lapresse.tn/2026/08/15/ia-la-tunisie-entre-dans-le-top-30-mondial-des-publications-scientifiques/}
+\item
+  Université Virtuelle de Tunis, \emph{Orientations stratégiques \& plan d'action --- Intégration de l'IA dans l'enseignement supérieur et la recherche scientifique en Tunisie}, 2025. \url{https://pedagogie.uvt.rnu.tn/documents/2025/ORIENTATION_STRATEGIQUE_PLAN_ACTION_UVT2025.pdf}
+\item
+  African Manager (en arabe), lancement de la plateforme « \foreignlanguage{arabic}{علم} » au Centre de calcul El-Khawarizmi, 03/05/2025. \url{https://ar.africanmanager.com/?p=458319}
+\item
+  Service économique régional de Tunis, \emph{Brèves économiques Tunisie \& Libye}, semaine du 21/09/2026 (prévisions de la Banque mondiale). \url{https://www.tresor.economie.gouv.fr/Articles/96a6658e-78fa-41e6-9cbc-edd3c028e79a/files/4593b4a2-edff-4895-9b47-89f36907b792}
+\item
+  Tuniscope, « Budget 2027 en Tunisie : le ministère de l'Éducation en tête », 23/10/2026. \url{https://www.tuniscope.com/article/443072/business/economie/loi-de-finance-233312}
+\item
+  Tuniscope, « Inflation en Tunisie : Fitch Solutions prévoit une hausse à 5,4~\% en 2027 », 17/09/2026. \url{https://www.tuniscope.com/article/440206/business/economie/fitch-tunisie-022915}
+\item
+  Tuniscope, « Banque mondiale : à quoi faut-il s'attendre pour l'économie tunisienne ? », 23/09/2026. \url{https://www.tuniscope.com/article/440703/economie/business/banque-mondiale-a-quoi-faut-il-s-attendre-pour-l-economie-tunisienne-452111}
+\item
+  La Presse, « Inflation en Tunisie : le taux repart à la hausse et atteint 5,6~\% en octobre », 05/11/2026. \url{https://www.lapresse.tn/2026/11/05/inflation-en-tunisie-le-taux-repart-a-la-hausse-et-atteint-56-en-octobre/}
+\item
+  OpenAI, « ChatGPT Go est maintenant offert à l'échelle mondiale », 16/01/2026. \url{https://openai.com/fr-CA/index/introducing-chatgpt-go/}
+\item
+  La Presse, Taux de change (cours moyens de la BCT du 05/11/2026). \url{https://www.lapresse.tn/taux-de-change/}
+\item
+  RTBF, « Crise de la RAM : 2026 était déjà difficile, mais Samsung annonce une situation encore pire en 2027 », 2026. \url{https://www.rtbf.be/article/crise-de-la-ram-2026-etait-deja-difficile-mais-samsung-annonce-une-situation-encore-pire-en-2027-11766293}
+\item
+  L'Économiste Maghrébin, « Les Tunisiens passent 61 heures par mois sur Facebook contre 5 heures de lecture », 23/05/2025. \url{https://www.leconomistemaghrebin.com/2025/05/23/tunisiens-passent-61-heures-par-mois-facebook-contre-5-heures-lecture/}
+\item
+  L'Économiste Maghrébin, « La Tunisie fait de 2026 l'Année de la lecture », 29/12/2025. \url{https://www.leconomistemaghrebin.com/?p=655667}
+\item
+  Medianet, enquête de février 2026 sur l'usage de l'IA en Tunisie. \url{https://www.medianet.tn/en/news1/detail/when-ai-becomes-a-digital-confidant-71-of-tunisians-have-already-shared-personal-information-with-it/all/1}
+\item
+  DEV Community, « Best Open Source LLM in 2026: Open Weights Worth Running », 2026. \url{https://dev.to/nishilbhave/best-open-source-llm-in-2026-open-weights-worth-running-1p12}
+\item
+  Layer3 Labs, « Best Local LLMs to Run in 2026 », 12/08/2026. \url{https://www.layer3labs.io/guides/best-local-llms}
+\item
+  Magesh V., Surani F., Dahl M., Suzgun M., Manning C. D., Ho D. E., « Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools », Journal of Empirical Legal Studies, 2025. \url{https://doi.org/10.1111/jels.12413}
+\item
+  Université Virtuelle de Tunis, \emph{Charte de bon usage de l'intelligence artificielle à l'université tunisienne}, version consolidée, décembre 2025. \url{https://pedagogie.uvt.rnu.tn/documents/2026/CHARTE_BONUSAGE_IA.pdf}
+\item
+  Agence internationale de l'énergie (AIE), \emph{Energy and AI}, 2025. \url{https://www.iea.org/news/ai-is-set-to-drive-surging-electricity-demand-from-data-centres-while-offering-the-potential-to-transform-how-the-energy-sector-works}
+\item
+  Managers, « 65 Mtnd pour réduire la facture énergétique des bâtiments publics », 10/11/2025. \url{https://managers.tn/2025/11/10/65-mtnd-pour-reduire-la-facture-energetique-des-batiments-publics/}
+\item
+  ENIM, Journée ouverte du programme « Transition énergétique dans les établissements publics » (TEEP), 09/10/2025. \url{https://enim.rnu.tn/userfiles/files/Journee\%20ouverte\%20TEEP-ENIM\%2009102025.pdf}
+\item
+  allAfrica, « Diffusion de données de mineurs et de documents judiciaires sur les réseaux sociaux --- le Forum Chawki Gaddes tire la sonnette d'alarme », 03/10/2026. \url{https://fr.allafrica.com/stories/202610040003.html}
+\item
+  Loi organique n°~2004-63 du 27 juillet 2004, portant sur la protection des données à caractère personnel (texte en français, art. 7). \url{https://legislation-securite.tn/wp-content/uploads/sites/5/2023/11/Loi-n°-2004-63-du-27-Juillet-2004-Fr.pdf}
+\item
+  DPO Consulting, « Loi tunisienne sur la protection des données (Loi 2004-63) : un guide pratique de conformité pour 2026 », 2026. \url{https://www.dpo-consulting.com/fr-fr/blog/loi-tunisienne-sur-la-protection-des-donnees}
+\item
+  allAfrica, « Jusqu'à 200~000 dinars d'amendes --- Un nouveau projet de loi pour la protection des données personnelles », 05/08/2025. \url{https://fr.allafrica.com/stories/202508050456.html}
+\item
+  Business News, « Données personnelles : le Parlement se penche sur la modernisation de la législation tunisienne », 27/02/2026. \url{https://businessnews.com.tn/2026/02/27/donnees-personnelles-le-parlement-se-penche-sur-la-modernisation-de-la-legislation-tunisienne/1390118/}
+\item
+  OMPI (WIPO Lex), Convention de Berne --- parties contractantes : Tunisie (signature le 9 septembre 1886, entrée en vigueur le 5 décembre 1887). \url{https://www.wipo.int/wipolex/fr/treaties/parties/remarks/TN/15}
+\item
+  OMPI (WIPO Lex), Convention de Berne pour la protection des œuvres littéraires et artistiques, texte en français (art. 9 et 10). \url{https://wipolex-res.wipo.int/edocs/lexdocs/treaties/fr/berne/trt_berne_001fr.pdf}
+\item
+  WIPO Lex, Loi n°~2009-33 du 23 juin 2009 modifiant et complétant la loi n°~94-36 du 24 février 1994. \url{https://wipolex-res.wipo.int/edocs/lexdocs/laws/fr/tn/tn027fr.pdf}
+\item
+  L'Économiste Maghrébin, « L'IA au service de la Tunisie : les conditions d'une adoption réussie », 13/03/2026. \url{https://www.leconomistemaghrebin.com/2026/03/13/lia-au-service-de-la-tunisie-les-conditions-dune-adoption-reussie/}
+\end{enumerate}
+
 }
+\begin{enonce}{À retenir}
+\begin{itemize}
+\tightlist
+\item
+  Le PESTEL regarde \textbf{dehors} : six grandes forces qu'on ne contrôle pas, qui donnent les O et les M du SWOT.
+\item
+  Le contexte \textbf{pousse} Research Studio : IA souveraine voulue par l'État, charte de l'UVT, modèles ouverts, IA payante trop chère pour les étudiants.
+\item
+  Il le \textbf{freine} : budgets serrés, matériel plus cher, droit d'auteur et données personnelles, outils gratuits concurrents, énergie consommée par l'IA.
+\item
+  \textbf{Prochaine étape :} les 5 forces de Porter (ELM, ChatGPT et les autres assistants, fournisseurs de contenus, élèves et enseignants).
+\end{itemize}
+\end{enonce}
 
 \end{document}

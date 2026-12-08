@@ -1,0 +1,16 @@
+\documentclass[11pt,border=6pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Fira Sans}[Scale=0.94]
+\usepackage[french]{babel}
+\frenchsetup{og=«,fg=»}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{bleuclair}{HTML}{EEF3F9}
+\colorlet{figtrait}{navy}
+\colorlet{figtitre}{navy}
+\colorlet{figfond}{bleuclair}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc,fit,backgrounds,babel}
+\begin{document}
+\input{\figname.tikz}
+\end{document}

@@ -24,7 +24,7 @@ signatures = {
     ("Rôle", "Fonction (05)"): "t-roles",
     ("OP", "Quand"): "t-op",
     ("Période", "OS1 · Réunir et relier"): "t-cal",
-    ("", "A · PC complet avec carte 16 Go (recommandée)"): "t-options",
+    ("", "A · PC complet avec carte 16 Go (proposée par l’équipe)"): "t-options",
     ("Poste", "Détail"): "t-budget",
     ("Poste", "Hypothèse"): "t-budget",
     ("Poste", "Période"): "t-total",

@@ -34,7 +34,7 @@ statut: "Étape 4 de la méthode du cours (vision et mission). Suite : les objec
 **Ce que la vision nous demande**
 
 - **Préparer la relève dès le départ (Fa1).** Le rêve va plus loin que notre promotion, qui part en 2028.
-- **Nous situer face aux autres outils (M1 : concurrents gratuits).** Les assistants comme ChatGPT, Claude ou Gemini deviennent des compléments : l'étudiant les garde, et Research Studio leur apporte le contexte de l'ESSAI. ELM, l'outil du ministère, reste un concurrent, sans coopération (09).
+- **Nous situer face aux autres outils (M1 : concurrents gratuits).** Research Studio est le complément des assistants comme ChatGPT, Claude ou Gemini : l'étudiant les garde, et Research Studio leur apporte le contexte de l'ESSAI. ELM, l'outil du ministère, reste un concurrent, sans coopération (09).
 
 **Ce que la réunion de A et C apporte**
 

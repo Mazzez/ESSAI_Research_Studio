@@ -1,0 +1,31 @@
+\begin{tikzpicture}[font=\footnotesize,
+  comp/.style={draw=figtrait, rounded corners=2pt, align=center, inner sep=3pt, text width=4.3cm, minimum height=0.88cm, fill=white},
+  ext/.style={draw=figtrait, thick, rounded corners=3pt, align=center, inner sep=4pt, text width=2.6cm, minimum height=1.7cm, fill=white, execute at begin node={\hyphenpenalty=10000\relax}},
+  arr/.style={-{Stealth[length=2mm]}, semithick, draw=figtrait},
+  lien/.style={{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}, semithick, draw=figtrait},
+  lab/.style={font=\scriptsize, align=center, text width=#1, inner sep=1pt, execute at begin node={\hyphenpenalty=10000\relax}},
+  lab/.default=1.8cm]
+  % les composants du serveur
+  \node[comp] (doc) at (0,0) {\textbf{Documents de l'ESSAI}\\{\scriptsize cours, TD, livres, PFE, articles}};
+  \node[comp, below=2mm of doc] (gra) {\textbf{Graphe de connaissances}\\{\scriptsize notions, liens, pages}};
+  \node[comp, below=2mm of gra] (rec) {\textbf{Recherche des passages}\\{\scriptsize par mots-clés et par le sens}};
+  \node[comp, below=2mm of rec] (llm) {\textbf{LLM local}\\{\scriptsize gpt-oss 20B ou Gemma}};
+  % l'application, sur toute la hauteur de la pile
+  \coordinate (a1) at ([xshift=6mm]doc.north east);
+  \coordinate (a2) at ([xshift=27mm]llm.south east);
+  \node[draw=figtrait, rounded corners=2pt, fill=white, inner sep=0pt, fit=(a1)(a2)] (app) {};
+  \node[align=center, text width=1.95cm] at (app.center) {\textbf{Application web}\\[3pt]{\scriptsize page et API\\en Python}};
+  \foreach \c in {doc, gra, rec, llm} \draw[lien] (\c.east) -- (\c.east -| app.west);
+  \node[anchor=south west, font=\footnotesize\bfseries, text=figtitre, inner sep=0pt] (titre) at ([yshift=2.2mm]doc.north west) {Serveur local de l'ESSAI};
+  \node[anchor=north, font=\scriptsize\itshape, text=figtitre, inner sep=0pt] (note) at ([yshift=-2.2mm]$(llm.south west)!0.5!(app.south east)$) {Les documents restent ici};
+  \begin{scope}[on background layer]
+    \node[draw=figtrait, thick, rounded corners=4pt, fill=figfond, fit=(titre)(doc)(llm)(app)(note), inner sep=6pt] (srv) {};
+  \end{scope}
+  % l'utilisateur et son IA
+  \node[ext, anchor=west] (uti) at ([xshift=20mm]app.east) {\textbf{Élève ou\\ enseignant}\\{\scriptsize dans son navigateur}};
+  \node[ext, anchor=west] (ia) at ([xshift=23mm]uti.east) {\textbf{IA de son choix}\\{\scriptsize ChatGPT, Claude\\ ou Gemini}};
+  \draw[arr] ([yshift=5mm]uti.west) -- ([yshift=5mm]uti.west -| app.east) node[lab, midway, above=1pt] {question};
+  \draw[arr] ([yshift=-5mm]uti.west -| app.east) -- ([yshift=-5mm]uti.west) node[lab, midway, below=1pt] {prompt et passages, ou réponse en local};
+  \draw[arr] ([yshift=5mm]uti.east) -- ([yshift=5mm]ia.west) node[lab=2cm, midway, above=1pt] {\textbf{le prompt seulement}};
+  \draw[arr] ([yshift=-5mm]ia.west) -- ([yshift=-5mm]uti.east) node[lab=2.1cm, midway, below=1pt] {réponse de l'IA\\ à vérifier dans\\ le passage cité};
+\end{tikzpicture}

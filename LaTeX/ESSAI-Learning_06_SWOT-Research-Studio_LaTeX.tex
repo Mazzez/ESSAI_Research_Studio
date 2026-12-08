@@ -1,0 +1,274 @@
+% Compiler avec XeLaTeX (trois passes).
+% Document 06 : 06. Matrice SWOT de ESSAI Research Studio.
+% Version noir et blanc, tirée du .md du même nom, avec la mise en page de la fiche technique.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage[bidi=default, french]{babel}
+\babelprovide[import]{arabic}
+\babelfont[arabic]{rm}{DejaVu Sans}
+\frenchsetup{og=«,fg=»,SmallCapsFigTabCaptions=false,StandardItemLabels=true}
+\babelhyphenation{ESSAI}
+\usepackage[a4paper,top=2.0cm,bottom=2.1cm,left=2.0cm,right=2.0cm,headheight=14pt,headsep=0.5cm,footskip=0.9cm]{geometry}
+\usepackage{microtype}
+\usepackage{array,tabularx,booktabs,ragged2e,longtable,calc}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{amssymb}
+\usepackage{caption}
+\usepackage{float}
+\newsavebox{\boitefigure}
+\captionsetup{font=small,labelfont=bf,labelsep=colon,skip=5pt}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{raster}
+\usepackage{titlesec}
+\usepackage{fancyhdr,lastpage}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc,fit,backgrounds}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+\urlstyle{same}
+\hypersetup{
+  pdftitle={06. Matrice SWOT · ESSAI Research Studio},
+  pdfauthor={Ben Hamad Bacem, Chouchene Ibtihel, Dhaouadi Ela, Mazzez Mohamed Amine},
+  pdfsubject={Projet de Management des organisations · ESSAI Learning},
+  pdfdisplaydoctitle=true
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{8pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\normalfont\large\bfseries}{}{0pt}{}[{\vspace{1pt}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\setlist{itemsep=2pt,parsep=0pt,topsep=3pt,partopsep=0pt}
+\setlist[itemize]{label=\textbullet}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\raggedbottom
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize ESSAI Research Studio · 06. Matrice SWOT}
+\fancyhead[R]{\footnotesize Document 06}
+\fancyfoot[L]{\footnotesize ESSAI Learning · Management des organisations (2A)}
+\fancyfoot[R]{\footnotesize \thepage\,/\,\pageref*{LastPage}}
+
+\newtcolorbox{enonce}[1]{
+  colback=white,colframe=black,colbacktitle=black,coltitle=white,
+  title={#1},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  boxsep=0pt,left=9pt,right=10pt,top=6pt,bottom=6pt,
+  toptitle=3pt,bottomtitle=3pt,before skip=8pt,after skip=6pt}
+\newtcolorbox{cadre}{
+  colback=black!4,colframe=black,boxrule=0pt,leftrule=2.5pt,arc=0pt,outer arc=0pt,
+  boxsep=0pt,left=9pt,right=9pt,top=5pt,bottom=5pt,before skip=6pt,after skip=6pt}
+\tcbset{swot/.style={colback=white,colframe=black,colbacktitle=black,coltitle=white,
+  fonttitle=\bfseries,fontupper=\small,boxrule=0.6pt,arc=2pt,boxsep=0pt,
+  left=6pt,right=6pt,top=4pt,bottom=5pt,toptitle=2.5pt,bottomtitle=2.5pt}}
+
+\begin{document}
+
+\thispagestyle{plain}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[L]{\footnotesize ESSAI Learning · Management des organisations (2A)}%
+  \fancyfoot[R]{\footnotesize \thepage\,/\,\pageref*{LastPage}}}
+{\small\scshape ESSAI Learning · Management des organisations (2A) · Parcours 1\par}
+\vspace{1mm}
+{\LARGE\bfseries 06. Matrice SWOT de ESSAI Research Studio\par}
+\vspace{2mm}
+{\small
+\textbf{Équipe :} Ben Hamad Bacem · Chouchene Ibtihel · Dhaouadi Ela · Mazzez Mohamed Amine\\
+\textbf{Enseignante :} Mme Lilia Trabelsi Masmoudi\\
+\textbf{Date :} 22 novembre 2026 \quad·\quad \textbf{Document :} 06\par}
+\vspace{1mm}
+\noindent\rule{\linewidth}{0.8pt}\par
+{\small\itshape Étape 3 de la méthode du cours (SWOT). Suite : la vision et la mission.\par}
+
+\Needspace*{9\baselineskip}
+\hypertarget{le-cadre}{%
+\section{1. Le cadre}\label{le-cadre}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Le but (cours, chapitre 3) :} résumer les deux diagnostics dans une seule matrice. Les \textbf{forces} et les \textbf{faiblesses} viennent de l'intérieur (diagnostic interne, 05). Les \textbf{opportunités} et les \textbf{menaces} viennent de l'extérieur (PESTEL, 03, et 5 forces de Porter, 04).
+\item
+  \textbf{D'où viennent les points :} de la synthèse de chacun des trois documents, sans rien ajouter. Quand le PESTEL et Porter disent la même chose, les deux points sont réunis en un seul, avec le poids le plus fort (voir la partie 4). Quatre points du PESTEL ne sont pas repris, par choix de l'équipe : le droit d'auteur et les données personnelles (menace 3, poids fort), l'énergie consommée par l'IA (menace 5, poids moyen), le recul de la lecture (opportunité 5, poids moyen) et le solaire dans les bâtiments publics (opportunité 6, poids moyen).
+\item
+  \textbf{Comment lire :} chaque point garde son poids (\textbf{fort} ou \textbf{moyen}). Les opportunités et les menaces indiquent aussi leur document d'origine (03, 04, ou les deux).
+\item
+  \textbf{Le format :} la matrice tient sur une fiche d'une page (version PDF), avec le projet en bref.
+\end{itemize}
+
+\Needspace*{9\baselineskip}
+\hypertarget{le-projet-en-bref}{%
+\section{2. Le projet en bref}\label{le-projet-en-bref}}
+
+\Needspace*{6\baselineskip}
+\hypertarget{le-constat}{%
+\subsection{Le constat}\label{le-constat}}
+
+\emph{hypothèse à vérifier}
+
+Les étudiants lisent de moins en moins les livres et les articles liés à leurs études, surtout pendant un projet. Ils se tournent vers des assistants d'IA. Ces assistants peuvent citer leurs sources, mais elles ne sont pas toujours fiables ni cohérentes avec ce qui est enseigné à l'ESSAI, et ils peuvent même inventer une réponse ou une référence (« hallucination »).
+
+\Needspace*{6\baselineskip}
+\hypertarget{la-solution}{%
+\subsection{La solution}\label{la-solution}}
+
+Un assistant de recherche qui répond à partir des sources de l'ESSAI et indique précisément où lire : module, chapitre, page ou article. Il propose aussi le profil LinkedIn et l'email d'un diplômé expert du domaine qui a accepté d'être contacté. Pour tous les étudiants, en priorité les 3A et leur PFE.
+
+\Needspace*{6\baselineskip}
+\hypertarget{comment-uxe7a-marche}{%
+\subsection{Comment ça marche}\label{comment-uxe7a-marche}}
+
+Un graphe de connaissances relie trois couches et est interrogé par un système RAG associé à un LLM hébergé localement au sein de l'école :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Cours et TD, avec leurs corrigés
+\item
+  Livres de la bibliothèque, PFE et PFA
+\item
+  Articles scientifiques et nouveautés du domaine
+\end{enumerate}
+
+\Needspace*{9\baselineskip}
+\hypertarget{la-matrice-swot}{%
+\section{3. La matrice SWOT}\label{la-matrice-swot}}
+
+\begin{tcbraster}[raster columns=2, raster equal height=rows, raster column skip=3mm, raster row skip=3mm, raster before skip=4pt, raster after skip=6pt]
+\begin{tcolorbox}[swot, title={Forces}]
+{\footnotesize\itshape Ce qui rend l'idée solide · diagnostic interne (05)\par}
+\begin{enumerate}[label=\textbf{F\arabic*}, leftmargin=2.3em, labelsep=0.45em, itemsep=1.5pt, topsep=2pt]
+\item
+  Un \textbf{graphe qui relie les contenus de l'ESSAI} (cours, livres, PFE, articles), avec la \textbf{source exacte} à chaque réponse. (\emph{fort})
+\item
+  Un \textbf{LLM local} : les données restent à l'école, et les données personnelles sont prévues dès le départ. (\emph{fort})
+\item
+  Une \textbf{mémoire durable} : les documents ne se perdent plus d'une promotion à l'autre. (\emph{fort})
+\item
+  \textbf{Deux services que personne n'offre à l'ESSAI} : le pont vers les alumni et l'aide aux enseignants. (\emph{moyen})
+\item
+  Une \textbf{équipe d'élèves en statistique}, proche des utilisateurs (elle les joint sans frais) et capable de mesurer la qualité des réponses. (\emph{moyen})
+\item
+  Un \textbf{coût de fonctionnement faible}, sans abonnement. (\emph{moyen})
+\end{enumerate}
+\end{tcolorbox}
+\begin{tcolorbox}[swot, title={Faiblesses}]
+{\footnotesize\itshape Ce qui la fragilise · diagnostic interne (05)\par}
+\begin{enumerate}[label=\textbf{Fa\arabic*}, leftmargin=2.3em, labelsep=0.45em, itemsep=1.5pt, topsep=2pt]
+\item
+  Une \textbf{équipe de passage} : sans relève, l'outil s'arrêtera après notre départ, en 2028. (\emph{fort})
+\item
+  \textbf{Aucun budget}, et un serveur avec carte graphique à trouver. (\emph{fort})
+\item
+  Un \textbf{outil complexe}, encore à construire et à tester, par une équipe qui a \textbf{peu de temps}. (\emph{fort})
+\item
+  Une \textbf{mise à jour exigeante}, après un gros travail pour réunir et préparer les documents. (\emph{fort})
+\item
+  Un \textbf{périmètre large}, avec des compétences encore à acquérir. (\emph{moyen})
+\end{enumerate}
+\end{tcolorbox}
+\begin{tcolorbox}[swot, title={Opportunités}]
+{\footnotesize\itshape Ce qui peut la porter · PESTEL (03) et Porter (04)\par}
+\begin{enumerate}[label=\textbf{O\arabic*}, leftmargin=2.3em, labelsep=0.45em, itemsep=1.5pt, topsep=2pt]
+\item
+  Une \textbf{IA souveraine voulue par l'État} à l'université : stratégie 2026-2030, plan de l'UVT, et ELM, l'outil du ministère. (\emph{fort} · 03)
+\item
+  La \textbf{charte de l'UVT} demande des outils internes et des sources vérifiées : c'est ce que fait Research Studio. (\emph{fort} · 03)
+\item
+  Une \textbf{barrière à l'entrée en notre faveur} : sans l'école, personne ne peut réunir les contenus de l'ESSAI et la base alumni. (\emph{fort} · 04)
+\item
+  Des \textbf{modèles d'IA ouverts}, nombreux et gratuits : le LLM local devient possible, et leurs fournisseurs n'ont pas de pouvoir sur nous. (\emph{fort} · 03, 04)
+\item
+  L'\textbf{IA payante coûte cher} aux étudiants, et les offres gratuites des géants excluent la Tunisie : un outil gratuit de l'école a de la valeur. (\emph{fort} · 03, 04)
+\item
+  Beaucoup d'\textbf{articles en accès libre} (44~\% en 2025) : moins de dépendance aux éditeurs. (\emph{moyen} · 04)
+\end{enumerate}
+\end{tcolorbox}
+\begin{tcolorbox}[swot, title={Menaces}]
+{\footnotesize\itshape Ce qui peut la freiner · PESTEL (03) et Porter (04)\par}
+\begin{enumerate}[label=\textbf{M\arabic*}, leftmargin=2.3em, labelsep=0.45em, itemsep=1.5pt, topsep=2pt]
+\item
+  Des \textbf{concurrents gratuits, riches et rapides} : ChatGPT, Gemini Notebook, qui répond déjà avec ses sources, et ELM. (\emph{fort} · 03, 04)
+\item
+  Des \textbf{substituts gratuits et installés} : YouTube et les groupes de promo. (\emph{fort} · 04)
+\item
+  Des \textbf{clients puissants} : la direction décide seule, et les élèves peuvent partir sans frais. (\emph{fort} · 04)
+\item
+  Des \textbf{budgets publics serrés} : le financement du serveur est incertain. (\emph{fort} · 03)
+\item
+  Du \textbf{matériel d'IA plus cher} (pénurie de mémoire), chez un fournisseur presque en monopole (Nvidia). (\emph{fort} · 03, 04)
+\item
+  De \textbf{nouveaux entrants possibles} : une plateforme de l'université, ou un autre projet. (\emph{moyen} · 04)
+\end{enumerate}
+\end{tcolorbox}
+\end{tcbraster}
+
+
+\Needspace*{9\baselineskip}
+\hypertarget{les-points-ruxe9unis}{%
+\section{4. Les points réunis}\label{les-points-ruxe9unis}}
+
+\emph{Les numéros renvoient aux synthèses pour le SWOT des documents 03 et 04.}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Modèles d'IA ouverts :} PESTEL, opportunité 3, et Porter, opportunité 2.
+\item
+  \textbf{IA payante trop chère :} PESTEL, opportunité 4, et Porter, opportunité 3.
+\item
+  \textbf{Concurrents gratuits :} PESTEL, menace 4, et Porter, menace 1.
+\item
+  \textbf{Matériel plus cher :} PESTEL, menace 2, et Porter, menace 3.
+\end{itemize}
+
+\begin{enonce}{À retenir}
+\begin{itemize}
+\tightlist
+\item
+  Le SWOT réunit le \textbf{dedans} (05) et le \textbf{dehors} (03 et 04) sur une seule page : 6 forces, 5 faiblesses, 6 opportunités et 6 menaces.
+\item
+  Les \textbf{forces de l'idée} rencontrent des \textbf{opportunités fortes} : IA souveraine, charte de l'UVT, et des contenus que personne d'autre ne peut réunir.
+\item
+  Les \textbf{faiblesses de moyens} (argent, matériel, relève) rencontrent les \textbf{menaces les plus fortes} : budgets serrés, matériel plus cher, concurrents gratuits.
+\item
+  \textbf{Prochaine étape :} la vision et la mission (étape 4 de la méthode).
+\end{itemize}
+\end{enonce}
+
+{\sloppy
+\Needspace*{9\baselineskip}
+\hypertarget{sources}{%
+\section{Sources}\label{sources}}
+
+\begin{itemize}
+\tightlist
+\item
+  ESSAI Learning --- 03. Analyse PESTEL de ESSAI Research Studio, 18/11/2026 (synthèse pour le SWOT).
+\item
+  ESSAI Learning --- 04. Analyse des 5 forces de Porter de ESSAI Research Studio, 19/11/2026 (synthèse pour le SWOT).
+\item
+  ESSAI Learning --- 05. Diagnostic interne de ESSAI Research Studio, 22/11/2026 (synthèse pour le SWOT).
+\item
+  Cours de Management des organisations : chapitre 3 (le SWOT, la méthode type).
+\end{itemize}
+}
+
+\end{document}

@@ -1,0 +1,26 @@
+\begin{tikzpicture}[
+  force/.style={draw=black, line width=0.8pt, rounded corners=4pt, fill=white, minimum height=1.6cm},
+  pilN/.style={fill=black, text=white, rounded corners=5pt, font=\small\bfseries, inner xsep=5pt, inner ysep=2.5pt},
+  pilB/.style={draw=black, line width=0.6pt, fill=white, rounded corners=5pt, font=\small\bfseries,
+               inner xsep=5pt, inner ysep=2.5pt},
+  fleche/.style={-{Stealth[length=3.2mm, width=2.6mm]}, line width=1.1pt, shorten <=2pt, shorten >=3pt}]
+  % Au centre : la concurrence
+  \node[fill=black, rounded corners=5pt, minimum width=4.8cm, minimum height=2.5cm] (C) at (0,0) {};
+  \node[text=white, font=\Large\bfseries] at ([yshift=6.5mm]C.center) {Concurrence};
+  \node[text=white, font=\footnotesize] at ([yshift=0.3mm]C.center) {entre les outils d'aide à l'étude};
+  \node[pilN, draw=white, line width=0.6pt] at ([yshift=-6.5mm]C.center) {intensité forte};
+  % Les quatre forces autour (noir = intensité forte, blanc encadré = moyenne)
+  \node[force, minimum width=5.4cm] (N) at (0,3.15) {};
+  \node[font=\bfseries] at ([yshift=3.6mm]N.center) {Nouveaux entrants};
+  \node[pilB] at ([yshift=-3.6mm]N.center) {intensité moyenne};
+  \node[force, minimum width=5.4cm] (S) at (0,-3.15) {};
+  \node[font=\bfseries] at ([yshift=3.6mm]S.center) {Produits de substitution};
+  \node[pilN] at ([yshift=-3.6mm]S.center) {intensité forte};
+  \node[force, minimum width=4.0cm] (F) at (-5.8,0) {};
+  \node[font=\bfseries] at ([yshift=3.6mm]F.center) {Fournisseurs};
+  \node[pilB] at ([yshift=-3.6mm]F.center) {intensité moyenne};
+  \node[force, minimum width=4.0cm] (K) at (5.8,0) {};
+  \node[font=\bfseries] at ([yshift=3.6mm]K.center) {Clients};
+  \node[pilN] at ([yshift=-3.6mm]K.center) {intensité forte};
+  \foreach \id in {N, S, F, K} { \draw[fleche] (\id) -- (C); }
+\end{tikzpicture}

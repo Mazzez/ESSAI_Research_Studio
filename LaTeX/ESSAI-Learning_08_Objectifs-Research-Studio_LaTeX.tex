@@ -1,417 +1,399 @@
-% !TeX program = pdflatex
-% !TeX encoding = UTF-8
-% ESSAI Learning, document 08. Source autonome en UTF-8.
-% Compiler deux fois avec pdfLaTeX ou LuaLaTeX pour mettre à jour la pagination.
-% Le corps du document commence après \begin{document}.
+% Compiler avec XeLaTeX (trois passes).
+% Document 08 : 08. Objectifs stratégiques, tactiques et opérationnels.
+% Version noir et blanc, tirée du .md du même nom, avec la mise en page de la fiche technique.
 \documentclass[11pt,a4paper]{article}
 
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{lmodern}
-\else
-  \usepackage{fontspec}
-  \setmainfont{Latin Modern Roman}
-\fi
-\usepackage[french]{babel}
-\frenchsetup{og=«,fg=»}
+\usepackage{fontspec}
+\usepackage[bidi=default, french]{babel}
+\babelprovide[import]{arabic}
+\babelfont[arabic]{rm}{DejaVu Sans}
+\frenchsetup{og=«,fg=»,SmallCapsFigTabCaptions=false,StandardItemLabels=true}
 \babelhyphenation{ESSAI}
-\usepackage[a4paper,top=2cm,bottom=2.3cm,left=2.2cm,right=2.2cm,footskip=1cm]{geometry}
+\usepackage[a4paper,top=2.0cm,bottom=2.1cm,left=2.0cm,right=2.0cm,headheight=14pt,headsep=0.5cm,footskip=0.9cm]{geometry}
 \usepackage{microtype}
-\usepackage{array,tabularx,booktabs,ragged2e}
+\usepackage{array,tabularx,booktabs,ragged2e,longtable,calc}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{amssymb}
+\usepackage{caption}
+\usepackage{float}
+\newsavebox{\boitefigure}
+\captionsetup{font=small,labelfont=bf,labelsep=colon,skip=5pt}
+\usepackage{xcolor}
 \usepackage{tcolorbox}
+\tcbuselibrary{raster}
 \usepackage{titlesec}
 \usepackage{fancyhdr,lastpage}
-\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc,fit,backgrounds}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+\urlstyle{same}
 \hypersetup{
-  pdftitle={Objectifs stratégiques, tactiques et opérationnels — ESSAI Research Studio},
-  pdfauthor={Ben Hamad Bacem, Chouchene Ibtihel, Dhaouadi Ela et Mazzez Mohamed Amine},
-  pdfsubject={Management des organisations — ESSAI Learning, document 08},
-  pdflang={fr},pdfdisplaydoctitle=true,
-  bookmarksopen=true
+  pdftitle={08. Objectifs · ESSAI Research Studio},
+  pdfauthor={Ben Hamad Bacem, Chouchene Ibtihel, Dhaouadi Ela, Mazzez Mohamed Amine},
+  pdfsubject={Projet de Management des organisations · ESSAI Learning},
+  pdfdisplaydoctitle=true
 }
 
-% Marges, titres et pied de page de la série ESSAI Learning.
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
-\setlength{\tabcolsep}{4.5pt}
-\setlength{\emergencystretch}{1em}
-\renewcommand{\arraystretch}{1.23}
-\setcounter{secnumdepth}{-1}
-\titlespacing*{\section}{0pt}{11pt}{5pt}
-\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{8pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\normalfont\large\bfseries}{}{0pt}{}[{\vspace{1pt}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\setlist{itemsep=2pt,parsep=0pt,topsep=3pt,partopsep=0pt}
+\setlist[itemize]{label=\textbullet}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
 \raggedbottom
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
 
 \pagestyle{fancy}
 \fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
-\fancyfoot[L]{\footnotesize ESSAI Learning · Objectifs · ESSAI Research Studio}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize ESSAI Research Studio · 08. Objectifs}
+\fancyhead[R]{\footnotesize Document 08}
+\fancyfoot[L]{\footnotesize ESSAI Learning · Management des organisations (2A)}
 \fancyfoot[R]{\footnotesize \thepage\,/\,\pageref*{LastPage}}
 
-% Encadrés en noir et blanc, comme dans les documents 03 et 07.
 \newtcolorbox{enonce}[1]{
-  title={#1},fonttitle=\bfseries,colback=white,colframe=black,
-  colbacktitle=black,coltitle=white,boxrule=0.6pt,arc=2pt,
-  boxsep=0pt,left=8pt,right=8pt,top=5pt,bottom=5pt,
-  toptitle=2.5pt,bottomtitle=2.5pt,before skip=5pt,after skip=5pt
-}
-\newcommand{\axe}[2]{%
-  \clearpage
-  \section{\texorpdfstring{%
-    \tcbox[on line,colback=black,colupper=white,boxrule=0pt,arc=1.5pt,
-      left=3pt,right=3pt,top=1pt,bottom=1pt]{\normalsize\bfseries #1}%
-    \enspace #2}{#1 · #2}}%
-  \label{axe:#1}%
-}
-
-% Colonnes et en-tête communs aux six tableaux opérationnels.
-\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
-\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
-\newcommand{\enteteactions}{%
-  \toprule
-  \textbf{Objectif opérationnel} & \textbf{Échéance} & \textbf{Preuve à conserver}\\
-  \midrule
-}
-\newcommand{\reperes}[1]{%
-  \par\vfill
-  \noindent\rule{\linewidth}{0.35pt}\par
-  {\footnotesize\itshape #1\par}%
-}
+  colback=white,colframe=black,colbacktitle=black,coltitle=white,
+  title={#1},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  boxsep=0pt,left=9pt,right=10pt,top=6pt,bottom=6pt,
+  toptitle=3pt,bottomtitle=3pt,before skip=8pt,after skip=6pt}
+\newtcolorbox{cadre}{
+  colback=black!4,colframe=black,boxrule=0pt,leftrule=2.5pt,arc=0pt,outer arc=0pt,
+  boxsep=0pt,left=9pt,right=9pt,top=5pt,bottom=5pt,before skip=6pt,after skip=6pt}
+\tcbset{swot/.style={colback=white,colframe=black,colbacktitle=black,coltitle=white,
+  fonttitle=\bfseries,fontupper=\small,boxrule=0.6pt,arc=2pt,boxsep=0pt,
+  left=6pt,right=6pt,top=4pt,bottom=5pt,toptitle=2.5pt,bottomtitle=2.5pt}}
 
 \begin{document}
 
-{\small\scshape ESSAI Learning · Document 08\par}
+\thispagestyle{plain}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[L]{\footnotesize ESSAI Learning · Management des organisations (2A)}%
+  \fancyfoot[R]{\footnotesize \thepage\,/\,\pageref*{LastPage}}}
+{\small\scshape ESSAI Learning · Management des organisations (2A) · Parcours 1\par}
 \vspace{1mm}
-{\LARGE\bfseries Objectifs stratégiques, tactiques et opérationnels\par}
+{\LARGE\bfseries 08. Objectifs stratégiques, tactiques et opérationnels\par}
 \vspace{1mm}
-{\large \textbf{ESSAI Research Studio}\par}
-{\normalsize Management des organisations (2A) · Parcours 1 · Étape 5 de la planification\par}
-\vspace{1.5mm}
+{\large ESSAI Research Studio\par}
+\vspace{2mm}
 {\small
-\textbf{Équipe} · Ben Hamad Bacem, Chouchene Ibtihel, Dhaouadi Ela et Mazzez Mohamed Amine\\
-\textbf{Enseignante} · Mme Lilia Trabelsi Masmoudi\\
-\textbf{Date} · 28 novembre 2026, mis à jour le 3 décembre 2026\par}
+\textbf{Équipe :} Ben Hamad Bacem · Chouchene Ibtihel · Dhaouadi Ela · Mazzez Mohamed Amine\\
+\textbf{Enseignante :} Mme Lilia Trabelsi Masmoudi\\
+\textbf{Date :} 28 novembre 2026, mis à jour le 3 décembre 2026 \quad·\quad \textbf{Document :} 08\par}
+\vspace{1mm}
 \noindent\rule{\linewidth}{0.8pt}\par
+{\small\itshape Étape 5 de la planification.\par}
 
-\section{De la mission aux objectifs}
+\Needspace*{9\baselineskip}
+\hypertarget{de-la-mission-aux-objectifs}{%
+\section{De la mission aux objectifs}\label{de-la-mission-aux-objectifs}}
 
-Un élève qui prépare son projet de fin d’études (PFE) doit pouvoir partir d’une notion vue en
-cours, retrouver un travail qui l’applique et vérifier la méthode dans le passage cité. Avec
-ESSAI Research Studio, l’équipe veut que ce parcours reste accessible aux promotions
-suivantes.
+Un élève qui prépare son projet de fin d'études (PFE) doit pouvoir partir d'une notion vue en cours, retrouver un travail qui l'applique et vérifier la méthode dans le passage cité. Avec ESSAI Research Studio, l'équipe veut que ce parcours reste accessible aux promotions suivantes.
 
-\begin{enonce}{Vision}
-« Voir chaque génération de l’ESSAI construire sur le savoir des précédentes, et utiliser l’IA
-avec confiance, pour faire de l’école un exemple à suivre. »
-\end{enonce}
+\begin{cadre}
+\textbf{Vision} · « Voir chaque génération de l'ESSAI construire sur le savoir des précédentes, et utiliser l'IA avec confiance, pour faire de l'école un exemple à suivre. »
 
-\begin{enonce}{Mission}
-« Nous réunissons, relions et gardons le savoir de l’ESSAI, pour que chaque étudiant et
-chaque enseignant pose la bonne question à l’IA de son choix, puis trouve la bonne source, et
-la bonne personne. »
-\end{enonce}
+\textbf{Mission} · « Nous réunissons, relions et gardons le savoir de l'ESSAI, pour que chaque étudiant et chaque enseignant pose la bonne question à l'IA de son choix, puis trouve la bonne source, et la bonne personne. »
+\end{cadre}
 
-\subsection{Résultats attendus en juin 2028}
+\Needspace*{14\baselineskip}
+\hypertarget{ruxe9sultats-attendus-en-juin-2028}{%
+\subsection{Résultats attendus en juin 2028}\label{ruxe9sultats-attendus-en-juin-2028}}
 
-\begingroup
-\hyphenpenalty=2400
-\begin{tabularx}{\linewidth}{@{}L{.235\linewidth}L{.265\linewidth}Y@{}}
-  \toprule
-  \textbf{Objectif stratégique} & \textbf{Cible} & \textbf{Comment la vérifier} \\
-  \midrule
-  \hyperref[axe:OS1]{\textbf{OS1}} · Réunir et relier
-    & 10 modules utiles aux PFE
-    & Compter les modules autorisés dont les cours et travaux dirigés (TD) corrigés renvoient
-      à un livre, un PFE et un article. \\
-  \midrule[0.3pt]
-  \hyperref[axe:OS2]{\textbf{OS2}} · Trouver la bonne source
-    & Au moins 9 réponses sur 10 étayées par la bonne source
-    & Tester chaque nouvelle version sur de vraies questions d’élèves et lire le passage cité. \\
-  \midrule[0.3pt]
-  \hyperref[axe:OS3]{\textbf{OS3}} · Garder et transmettre
-    & Une relève formée, qui a préparé seule les 4 derniers modules
-    & Vérifier les dossiers de la relève et retrouver un passage par module dans Research
-      Studio. \\
-  \bottomrule
-\end{tabularx}\par
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2800}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4600}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Objectif stratégique}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Cible}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Comment la vérifier}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{OS1} · Réunir et relier & 10 modules utiles aux PFE & Compter les modules autorisés dont les cours et travaux dirigés (TD) corrigés renvoient à un livre, un PFE et un article. \\
+\textbf{OS2} · Trouver la bonne source & Au moins 9 réponses sur 10 étayées par la bonne source & Tester chaque nouvelle version sur de vraies questions d'élèves et lire le passage cité. \\
+\textbf{OS3} · Garder et transmettre & Une relève formée, qui a préparé seule les 4 derniers modules & Vérifier les dossiers de la relève et retrouver un passage par module dans Research Studio. \\
+\end{longtable}
 \endgroup
 
-L’équipe a retenu trois objectifs stratégiques (OS), sept objectifs tactiques (OT) et dix-sept
-objectifs opérationnels (OP), chacun avec une échéance et une preuve à conserver. Ils suivent la
-mission : réunir et relier (OS1), la bonne question (OP2.1.3), la bonne source (OS2), l’avis des élèves (OT2.3) et garder
-(OS3). La bonne personne n’a pas d’objectif propre : la mise en relation avec les alumni est un
-autre sujet du cahier des charges (ESSAI Connect). Research Studio propose seulement le profil
-LinkedIn et l’email d’un diplômé expert du domaine qui a accepté d’être contacté.
+L'équipe a retenu trois objectifs stratégiques (OS), sept objectifs tactiques (OT) et dix-sept objectifs opérationnels (OP), chacun avec une échéance et une preuve à conserver. Ils suivent la mission : réunir et relier (OS1), la bonne question (OP2.1.3), la bonne source (OS2), l'avis des élèves (OT2.3) et garder (OS3). La bonne personne n'a pas d'objectif propre : la mise en relation avec les alumni est un autre sujet du cahier des charges (ESSAI Connect). Research Studio propose seulement le profil LinkedIn et l'email d'un diplômé expert du domaine qui a accepté d'être contacté.
 
-Le chapitre 3 définit un objectif SMART comme spécifique, mesurable, ambitieux mais
-accessible et réalisable, rattaché à la mission et défini dans le temps.
+Le chapitre 3 définit un objectif SMART comme spécifique, mesurable, ambitieux mais accessible et réalisable, rattaché à la mission et défini dans le temps.
 
-\reperes{Sources — Cours de Management des organisations, chapitre 3, diapos 8 à 10. Document 07,
-Vision et mission, \S~1. Cahier des charges, parcours 1, p.~1. Décisions de l’équipe du
-3 décembre 2026.}
+\emph{Sources : Cours de Management des organisations, chapitre 3, diapos 8 à 10. Document 07, Vision et mission, § 1. Cahier des charges, parcours 1, p.~1. Décisions de l'équipe du 3 décembre 2026.}
 
-% OS1 — Réunir et relier les savoirs
-\axe{OS1}{Réunir et relier les savoirs}
+\Needspace*{9\baselineskip}
+\hypertarget{os1-ruxe9unir-et-relier-les-savoirs}{%
+\section{OS1 · Réunir et relier les savoirs}\label{os1-ruxe9unir-et-relier-les-savoirs}}
 
-\begin{enonce}{Cible de juin 2028}
-Couvrir dix modules utiles aux PFE avec l’accord des enseignants concernés. Dans chaque
-module, relier les cours et les TD corrigés à au moins un livre, un PFE et un article
-scientifique.
-\end{enonce}
+\begin{cadre}
+\textbf{Cible de juin 2028} · Couvrir dix modules utiles aux PFE avec l'accord des enseignants concernés. Dans chaque module, relier les cours et les TD corrigés à au moins un livre, un PFE et un article scientifique.
+\end{cadre}
 
-Le pilote permettra de vérifier que ces liens conduisent à des passages utiles. Commencer par
-deux modules tient compte du temps nécessaire pour obtenir les accords et préparer les
-documents.
+Le pilote permettra de vérifier que ces liens conduisent à des passages utiles. Commencer par deux modules tient compte du temps nécessaire pour obtenir les accords et préparer les documents.
 
-\subsection{OT1.1 · Deux modules complets pour le pilote}
+\Needspace*{6\baselineskip}
+\hypertarget{ot1.1-deux-modules-complets-pour-le-pilote}{%
+\subsection{OT1.1 · Deux modules complets pour le pilote}\label{ot1.1-deux-modules-complets-pour-le-pilote}}
 
-D’ici \textbf{juin 2027}, rendre deux modules consultables. Pour chacun, obtenir l’accord de
-l’enseignant et vérifier les renvois vers les trois types de ressources.
+D'ici \textbf{juin 2027}, rendre deux modules consultables. Pour chacun, obtenir l'accord de l'enseignant et vérifier les renvois vers les trois types de ressources.
 
-{\small \emph{Suivi proposé} · Documentation, avec les enseignants des deux modules.\par}
+\emph{Suivi proposé} · Documentation, avec les enseignants des deux modules.
 
-\begingroup
-\hyphenpenalty=2400
-\begin{tabularx}{\linewidth}{@{}L{.405\linewidth}L{.185\linewidth}Y@{}}
-  \enteteactions
-  \textbf{OP1.1.1} · Constituer les dossiers des deux modules et recenser les cours et TD
-  corrigés autorisés.
-    & 11 au 29 janvier 2027
-    & Deux fiches, chacune avec l’accord daté de l’enseignant et la liste des supports
-      autorisés. \\
-  \midrule[0.3pt]
-  \textbf{OP1.1.2} · Rendre les supports consultables et vérifier les liens vers un livre, un
-  PFE et un article dans chaque module.
-    & 17 au 28 mai 2027
-    & Six renvois vérifiés, trois par module, chacun avec sa référence et le passage utile. \\
-  \bottomrule
-\end{tabularx}\par
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4700}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1900}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3400}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Objectif opérationnel}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Échéance}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Preuve à conserver}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{OP1.1.1} · Constituer les dossiers des deux modules et recenser les cours et TD corrigés autorisés. & 11 au 29 janvier 2027 & Deux fiches, chacune avec l'accord daté de l'enseignant et la liste des supports autorisés. \\
+\textbf{OP1.1.2} · Rendre les supports consultables et vérifier les liens vers un livre, un PFE et un article dans chaque module. & 17 au 28 mai 2027 & Six renvois vérifiés, trois par module, chacun avec sa référence et le passage utile. \\
+\end{longtable}
 \endgroup
 
-\subsection{OT1.2 · Étendre la couverture à six modules}
+\Needspace*{6\baselineskip}
+\hypertarget{ot1.2-uxe9tendre-la-couverture-uxe0-six-modules}{%
+\subsection{OT1.2 · Étendre la couverture à six modules}\label{ot1.2-uxe9tendre-la-couverture-uxe0-six-modules}}
 
-D’ici \textbf{janvier 2028}, rendre six modules consultables sur un hébergement local à
-l’ESSAI. Les deux pilotes sont inclus dans ce total. Le serveur est un moyen, pas un objectif :
-son coût et son financement seront détaillés à l’étape 7 (plans et budget).
+D'ici \textbf{janvier 2028}, rendre six modules consultables sur un hébergement local à l'ESSAI. Les deux pilotes sont inclus dans ce total. Le serveur est un moyen, pas un objectif : son coût et son financement seront détaillés à l'étape 7 (plans et budget).
 
-{\small \emph{Suivi proposé} · Documentation et technique, avec le service informatique de l’ESSAI.\par}
+\emph{Suivi proposé} · Documentation et technique, avec le service informatique de l'ESSAI.
 
-\begingroup
-\hyphenpenalty=2400
-\begin{tabularx}{\linewidth}{@{}L{.405\linewidth}L{.185\linewidth}Y@{}}
-  \enteteactions
-  \textbf{OP1.2.1} · Préparer quatre modules supplémentaires selon les critères du pilote.
-    & 1\textsuperscript{er} au 26 novembre 2027
-    & Quatre dossiers avec accords, cours et TD corrigés autorisés, et au moins douze renvois
-      documentés, trois par module. \\
-  \midrule[0.3pt]
-  \textbf{OP1.2.2} · Effectuer une recherche par module sur l’hébergement local avec le
-  service informatique.
-    & 17 au 28 janvier 2028
-    & Six recherches réussies sur six. Pour chacune, consigner le module, la recherche et le
-      passage retrouvé. \\
-  \midrule[0.3pt]
-  \textbf{OP1.2.3} · Présenter à la direction et au service informatique un dossier
-  d’hébergement : coût, sécurité et accords.
-    & 5 au 16 avril 2027
-    & Le dossier daté et le compte rendu de sa présentation. \\
-  \bottomrule
-\end{tabularx}\par
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4700}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1900}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3400}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Objectif opérationnel}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Échéance}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Preuve à conserver}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{OP1.2.1} · Préparer quatre modules supplémentaires selon les critères du pilote. & 1er au 26 novembre 2027 & Quatre dossiers avec accords, cours et TD corrigés autorisés, et au moins douze renvois documentés, trois par module. \\
+\textbf{OP1.2.2} · Effectuer une recherche par module sur l'hébergement local avec le service informatique. & 17 au 28 janvier 2028 & Six recherches réussies sur six. Pour chacune, consigner le module, la recherche et le passage retrouvé. \\
+\textbf{OP1.2.3} · Présenter à la direction et au service informatique un dossier d'hébergement : coût des options A et B, sécurité et accords. & 5 au 16 avril 2027 & Le dossier daté et le compte rendu de sa présentation ; la demande de financement à l'ASIA ou à l'Université de Carthage, selon le choix de la direction. \\
+\end{longtable}
 \endgroup
 
-Les \textbf{quatre derniers modules}, de février à avril 2028, sont préparés par la relève :
-c’est son travail en autonomie (OT3.2). La couverture atteint ainsi dix modules avant juin
-2028.
+Les \textbf{quatre derniers modules}, de février à avril 2028, sont préparés par la relève : c'est son travail en autonomie (OT3.2). La couverture atteint ainsi dix modules avant juin 2028.
 
-\reperes{Repères — Document 06, Matrice SWOT, forces et faiblesses. Décisions du 3 décembre
-2026.}
+\emph{Repères : Document 06, Matrice SWOT, forces et faiblesses. Décisions du 3 décembre 2026.}
 
-% OS2 — Trouver la bonne source
-\axe{OS2}{Trouver la bonne source}
+\Needspace*{9\baselineskip}
+\hypertarget{os2-trouver-la-bonne-source}{%
+\section{OS2 · Trouver la bonne source}\label{os2-trouver-la-bonne-source}}
 
-\begin{enonce}{Cible de juin 2028}
-Fournir la bonne source dans au moins neuf réponses sur dix. Évaluer chaque nouvelle version
-de Research Studio sur des questions réellement posées par des élèves.
-\end{enonce}
+\begin{cadre}
+\textbf{Cible de juin 2028} · Fournir la bonne source dans au moins neuf réponses sur dix. Évaluer chaque nouvelle version de Research Studio sur des questions réellement posées par des élèves.
+\end{cadre}
 
-Une source est juste si le passage indiqué dans le module, le chapitre, la page ou l’article
-\textbf{étaye la réponse}. Le taux de sources justes se calcule en divisant le nombre de
-réponses ainsi étayées par le nombre total de questions testées. Une question sans réponse ou
-sans source juste reste dans le total et compte comme un échec.
+Une source est juste si le passage indiqué dans le module, le chapitre, la page ou l'article \textbf{étaye la réponse}. Le taux de sources justes se calcule en divisant le nombre de réponses ainsi étayées par le nombre total de questions testées. Une question sans réponse ou sans source juste reste dans le total et compte comme un échec.
 
-\subsection{OT2.1 · Établir la première mesure du pilote}
+\Needspace*{6\baselineskip}
+\hypertarget{ot2.1-uxe9tablir-la-premiuxe8re-mesure-du-pilote}{%
+\subsection{OT2.1 · Établir la première mesure du pilote}\label{ot2.1-uxe9tablir-la-premiuxe8re-mesure-du-pilote}}
 
-Fin \textbf{juin 2027}, après les examens du semestre 2, mesurer le taux initial sur vingt questions, dix par module pilote.
-Avant l’essai, l’enseignant de chaque module vérifiera le passage de référence associé à
-chaque question. Sur ces mêmes questions, mesurer aussi l’apport du \emph{prompt} (la consigne donnée à l’IA) : une IA doit
-donner une meilleure réponse avec le \emph{prompt} de Research Studio que sans lui dans au moins
-\textbf{quinze cas sur vingt}. À partir de quinze, l’écart ne s’explique plus par le hasard
-(test du signe, seuil de 5~\%).
+Fin \textbf{juin 2027}, après les examens du semestre 2, mesurer le taux initial sur vingt questions, dix par module pilote. Avant l'essai, l'enseignant de chaque module vérifiera le passage de référence associé à chaque question. Sur ces mêmes questions, mesurer aussi l'apport du prompt (la consigne donnée à l'IA) : une IA doit donner une meilleure réponse avec le prompt de Research Studio que sans lui dans au moins \textbf{quinze cas sur vingt}. À partir de quinze, l'écart ne s'explique plus par le hasard (test du signe, seuil de 5~\%).
 
-{\small \emph{Suivi proposé} · Évaluation de la qualité, avec les enseignants des deux modules.\par}
+\emph{Suivi proposé} · Évaluation de la qualité, avec les enseignants des deux modules.
 
-\begingroup
-\hyphenpenalty=2400
-\begin{tabularx}{\linewidth}{@{}L{.405\linewidth}L{.185\linewidth}Y@{}}
-  \enteteactions
-  \textbf{OP2.1.1} · Recueillir vingt questions d’élèves et associer à chacune un passage
-  vérifié par l’enseignant du module.
-    & 12 au 30 avril 2027
-    & Vingt paires question–passage vérifiées, réparties en deux lots de dix. \\
-  \midrule[0.3pt]
-  \textbf{OP2.1.2} · Tester les vingt questions et comparer chaque passage cité à la
-  référence attendue.
-    & 21 juin au 2 juillet 2027
-    & Vingt résultats consignés, un score sur dix pour chaque module et un score global sur
-      vingt. \\
-  \midrule[0.3pt]
-  \textbf{OP2.1.3} · Poser chaque question à la même IA, dans sa version gratuite, avec et sans
-  le \emph{prompt} de Research Studio. Juger les deux réponses à l’aveugle (sans savoir laquelle
-  vient du \emph{prompt}), au regard du passage de référence.
-    & 21 juin au 2 juillet 2027
-    & Vingt paires de réponses et les vingt \emph{prompts} utilisés, sans aucun texte de
-      document, dont au moins quinze réponses jugées meilleures avec le \emph{prompt}. Une
-      égalité compte comme un échec. \\
-  \bottomrule
-\end{tabularx}\par
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4700}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1900}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3400}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Objectif opérationnel}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Échéance}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Preuve à conserver}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{OP2.1.1} · Recueillir vingt questions d'élèves et associer à chacune un passage vérifié par l'enseignant du module. & 12 au 30 avril 2027 & Vingt paires question--passage vérifiées, réparties en deux lots de dix. \\
+\textbf{OP2.1.2} · Tester les vingt questions et comparer chaque passage cité à la référence attendue. & 21 juin au 2 juillet 2027 & Vingt résultats consignés, un score sur dix pour chaque module et un score global sur vingt. \\
+\textbf{OP2.1.3} · Poser chaque question à la même IA, dans sa version gratuite, avec et sans le prompt de Research Studio. Juger les deux réponses à l'aveugle (sans savoir laquelle vient du prompt), au regard du passage de référence. & 21 juin au 2 juillet 2027 & Vingt paires de réponses et les vingt prompts utilisés, sans aucun texte de document, dont au moins quinze réponses jugées meilleures avec le prompt. Une égalité compte comme un échec. \\
+\end{longtable}
 \endgroup
 
-\subsection{OT2.2 · Suivre la qualité à chaque version}
+\Needspace*{6\baselineskip}
+\hypertarget{ot2.2-suivre-la-qualituxe9-uxe0-chaque-version}{%
+\subsection{OT2.2 · Suivre la qualité à chaque version}\label{ot2.2-suivre-la-qualituxe9-uxe0-chaque-version}}
 
-Après le pilote, évaluer chaque nouvelle version. Pour celle de \textbf{février 2028},
-obtenir au moins \textbf{34 sources justes sur 40 (85~\%)} sur les six modules. En
-\textbf{mai 2028}, obtenir au moins \textbf{54 sources justes sur 60 (90~\%)} sur les dix
-modules.
+Après le pilote, évaluer chaque nouvelle version. Pour celle de \textbf{février 2028}, obtenir au moins \textbf{34 sources justes sur 40 (85~\%)} sur les six modules. En \textbf{mai 2028}, obtenir au moins \textbf{54 sources justes sur 60 (90~\%)} sur les dix modules.
 
-{\small \emph{Suivi proposé} · Personne chargée de l’évaluation, avec la personne chargée des
-versions. À partir de février 2028, la relève conduit les tests, et l’équipe sortante les
-vérifie à distance.\par}
+\emph{Suivi proposé} · Personne chargée de l'évaluation, avec la personne chargée des versions. À partir de février 2028, la relève conduit les tests, et l'équipe sortante les vérifie à distance.
 
-\begingroup
-\hyphenpenalty=2400
-\begin{tabularx}{\linewidth}{@{}L{.405\linewidth}L{.185\linewidth}Y@{}}
-  \enteteactions
-  \textbf{OP2.2.1} · Tester chaque nouvelle version sur des questions réelles, dès la
-  première version suivant le pilote.
-    & Dans les \mbox{5~jours~ouvrés} suivant sa mise à disposition, jusqu’en juin 2028
-    & Une fiche datée par version, avec son identifiant, le jeu de questions et le score
-      obtenu. \\
-  \midrule[0.3pt]
-  \textbf{OP2.2.2} · Fixer avant l’essai quarante questions et leurs passages de référence,
-  avec au moins six questions par module. Tester la version de février.
-    & 7 au 18 février 2028
-    & Quarante résultats, absences de réponse comprises, dont au moins trente-quatre sources
-      justes. \\
-  \midrule[0.3pt]
-  \textbf{OP2.2.3} · Fixer avant l’essai soixante questions et leurs passages de référence,
-  six par module. Tester la dernière version avant la passation.
-    & 15 au 26 mai 2028
-    & Soixante résultats, absences de réponse comprises, dont au moins cinquante-quatre
-      sources justes. \\
-  \bottomrule
-\end{tabularx}\par
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4700}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1900}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3400}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Objectif opérationnel}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Échéance}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Preuve à conserver}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{OP2.2.1} · Tester chaque nouvelle version sur des questions réelles, dès la première version suivant le pilote. & Dans les 5 jours ouvrés suivant sa mise à disposition, jusqu'en juin 2028 & Une fiche datée par version, avec son identifiant, le jeu de questions et le score obtenu. \\
+\textbf{OP2.2.2} · Fixer avant l'essai quarante questions et leurs passages de référence, avec au moins six questions par module. Tester la version de février. & 7 au 18 février 2028 & Quarante résultats, absences de réponse comprises, dont au moins trente-quatre sources justes. \\
+\textbf{OP2.2.3} · Fixer avant l'essai soixante questions et leurs passages de référence, six par module. Tester la dernière version avant la passation. & 15 au 26 mai 2028 & Soixante résultats, absences de réponse comprises, dont au moins cinquante-quatre sources justes. \\
+\end{longtable}
 \endgroup
 
-\subsection{OT2.3 · Faire essayer le pilote par des élèves}
+\Needspace*{6\baselineskip}
+\hypertarget{ot2.3-faire-essayer-le-pilote-par-des-uxe9luxe8ves}{%
+\subsection{OT2.3 · Faire essayer le pilote par des élèves}\label{ot2.3-faire-essayer-le-pilote-par-des-uxe9luxe8ves}}
 
-Fin \textbf{juin 2027}, après les examens du semestre 2, faire essayer le pilote par \textbf{vingt élèves} et recueillir leur
-avis, notamment sur les passages cités. Un outil juste ne sert à rien si les élèves ne
-l’utilisent pas : la matrice SWOT classe ce risque parmi les menaces fortes (M2 : des substituts
-gratuits et installés ; M3 : des clients puissants).
+Fin \textbf{juin 2027}, après les examens du semestre 2, faire essayer le pilote par \textbf{vingt élèves} et recueillir leur avis, notamment sur les passages cités. Un outil juste ne sert à rien si les élèves ne l'utilisent pas : la matrice SWOT classe ce risque parmi les menaces fortes (M2 : des substituts gratuits et installés ; M3 : des clients puissants).
 
-{\small \emph{Suivi proposé} · Évaluation de la qualité, avec des élèves volontaires.\par}
+\emph{Suivi proposé} · Évaluation de la qualité, avec des élèves volontaires.
 
-\begingroup
-\hyphenpenalty=2400
-\begin{tabularx}{\linewidth}{@{}L{.405\linewidth}L{.185\linewidth}Y@{}}
-  \enteteactions
-  \textbf{OP2.3.1} · Recruter vingt élèves volontaires qui suivent ou ont suivi les modules
-  pilotes, et préparer un court questionnaire d’avis.
-    & 17 au 28 mai 2027
-    & La liste des vingt volontaires, avec leur accord, et le questionnaire. \\
-  \midrule[0.3pt]
-  \textbf{OP2.3.2} · Faire essayer le pilote aux vingt élèves, puis recueillir leur avis.
-    & 21 juin au 2 juillet 2027
-    & Vingt questionnaires remplis et une synthèse d’une page : points forts, manques et part
-      d’élèves prêts à le réutiliser. \\
-  \bottomrule
-\end{tabularx}\par
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4700}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1900}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3400}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Objectif opérationnel}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Échéance}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Preuve à conserver}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{OP2.3.1} · Recruter vingt élèves volontaires qui suivent ou ont suivi les modules pilotes, et préparer un court questionnaire d'avis. & 17 au 28 mai 2027 & La liste des vingt volontaires, avec leur accord, et le questionnaire. \\
+\textbf{OP2.3.2} · Faire essayer le pilote aux vingt élèves, puis recueillir leur avis. & 21 juin au 2 juillet 2027 & Vingt questionnaires remplis et une synthèse d'une page : points forts, manques et part d'élèves prêts à le réutiliser. \\
+\end{longtable}
 \endgroup
 
-\reperes{Repères — Document 06, Matrice SWOT, menaces. Décisions du 3 décembre 2026.
-Document 07, nouvelle orientation (décembre 2026).}
+\emph{Repères : Document 06, Matrice SWOT, menaces. Décisions du 3 décembre 2026. Document 07, nouvelle orientation (décembre 2026).}
 
-% OS3 — Garder et transmettre le savoir
-\axe{OS3}{Garder et transmettre le savoir}
+\Needspace*{9\baselineskip}
+\hypertarget{os3-garder-et-transmettre-le-savoir}{%
+\section{OS3 · Garder et transmettre le savoir}\label{os3-garder-et-transmettre-le-savoir}}
 
-\begin{enonce}{Cible de juin 2028}
-Avant son départ, l’équipe confiera Research Studio à une relève d’élèves formés, qui aura
-déjà préparé seule les quatre derniers modules.
-\end{enonce}
+\begin{cadre}
+\textbf{Cible de juin 2028} · Avant son départ, l'équipe confiera Research Studio à une relève d'élèves formés, qui aura déjà préparé seule les quatre derniers modules.
+\end{cadre}
 
-Le diagnostic interne, repris dans la matrice SWOT, souligne le risque que les documents
-cessent d’être actualisés après le départ de l’équipe. Les volontaires seront d’abord formés par
-l’équipe sortante. En 2028, pendant le PFE de l’équipe, ils feront seuls le test de février, les
-quatre derniers modules et le test de mai ; l’équipe vérifiera à distance.
+Le diagnostic interne, repris dans la matrice SWOT, souligne le risque que les documents cessent d'être actualisés après le départ de l'équipe. Les volontaires seront d'abord formés par l'équipe sortante. En 2028, pendant le PFE de l'équipe, ils feront seuls le test de février, les quatre derniers modules et le test de mai ; l'équipe vérifiera à distance.
 
-\subsection{OT3.1 · Former les élèves qui prendront la suite}
+\Needspace*{6\baselineskip}
+\hypertarget{ot3.1-former-les-uxe9luxe8ves-qui-prendront-la-suite}{%
+\subsection{OT3.1 · Former les élèves qui prendront la suite}\label{ot3.1-former-les-uxe9luxe8ves-qui-prendront-la-suite}}
 
-D’ici \textbf{décembre 2027}, former au moins deux volontaires de première ou de deuxième
-année. Chaque élève effectuera, avec accompagnement, une mise à jour complète et un court test
-de qualité.
+D'ici \textbf{décembre 2027}, former au moins deux volontaires de première ou de deuxième année. Chaque élève effectuera, avec accompagnement, une mise à jour complète et un court test de qualité.
 
-{\small \emph{Suivi proposé} · Personne chargée de la formation, avec les élèves volontaires.\par}
+\emph{Suivi proposé} · Personne chargée de la formation, avec les élèves volontaires.
 
-\begingroup
-\hyphenpenalty=2400
-\begin{tabularx}{\linewidth}{@{}L{.405\linewidth}L{.185\linewidth}Y@{}}
-  \enteteactions
-  \textbf{OP3.1.1} · Confirmer la participation d’au moins deux volontaires. Choisir avec
-  chacun le module et la date de formation.
-    & 11 au 29 octobre 2027
-    & Au moins deux participations confirmées, chacune associée à un module et à une date. \\
-  \midrule[0.3pt]
-  \textbf{OP3.1.2} · Accompagner chaque volontaire pendant l’ajout ou l’actualisation d’un
-  document autorisé, la recherche du passage concerné, puis un test de dix questions.
-    & 6 au 17 décembre 2027
-    & Une fiche par élève avec le module, le document modifié, le passage retrouvé et le score
-      du test, soit au moins deux mises à jour guidées. \\
-  \bottomrule
-\end{tabularx}\par
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4700}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1900}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3400}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Objectif opérationnel}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Échéance}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Preuve à conserver}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{OP3.1.1} · Confirmer la participation d'au moins deux volontaires. Choisir avec chacun le module et la date de formation. & 11 au 29 octobre 2027 & Au moins deux participations confirmées, chacune associée à un module et à une date. \\
+\textbf{OP3.1.2} · Accompagner chaque volontaire pendant l'ajout ou l'actualisation d'un document autorisé, la recherche du passage concerné, puis un test de dix questions. & 6 au 17 décembre 2027 & Une fiche par élève avec le module, le document modifié, le passage retrouvé et le score du test, soit au moins deux mises à jour guidées. \\
+\end{longtable}
 \endgroup
 
-\subsection{OT3.2 · Vérifier l’autonomie de la relève}
+\Needspace*{6\baselineskip}
+\hypertarget{ot3.2-vuxe9rifier-lautonomie-de-la-reluxe8ve}{%
+\subsection{OT3.2 · Vérifier l'autonomie de la relève}\label{ot3.2-vuxe9rifier-lautonomie-de-la-reluxe8ve}}
 
-D’ici \textbf{avril 2028}, la relève préparera seule les quatre derniers modules, de l’accord
-des enseignants aux renvois vérifiés. C’est sa mise à jour en autonomie, et elle porte la
-couverture à dix modules (OS1).
+D'ici \textbf{avril 2028}, la relève préparera seule les quatre derniers modules, de l'accord des enseignants aux renvois vérifiés. C'est sa mise à jour en autonomie, et elle porte la couverture à dix modules (OS1).
 
-{\small \emph{Suivi proposé} · La relève réalise le travail. L’équipe sortante vérifie chaque
-dossier à distance.\par}
+\emph{Suivi proposé} · La relève réalise le travail. L'équipe sortante vérifie chaque dossier à distance.
 
-\begingroup
-\hyphenpenalty=2400
-\begin{tabularx}{\linewidth}{@{}L{.405\linewidth}L{.185\linewidth}Y@{}}
-  \enteteactions
-  \textbf{OP3.2.1} · Vérifier les accès de la relève. Obtenir l’accord des enseignants des
-  quatre modules et recenser leurs supports autorisés.
-    & 21 février au 10 mars 2028
-    & Les accès vérifiés et quatre fiches, chacune avec l’accord daté de l’enseignant et la
-      liste des supports autorisés. \\
-  \midrule[0.3pt]
-  \textbf{OP3.2.2} · Préparer seuls les quatre modules selon les critères du pilote, puis
-  retrouver un passage par module depuis Research Studio.
-    & 13 mars au 21 avril 2028
-    & Quatre dossiers datés, avec au moins douze renvois et quatre passages retrouvés,
-      contrôlés à distance par l’équipe sortante. \\
-  \bottomrule
-\end{tabularx}\par
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4700}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1900}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3400}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Objectif opérationnel}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Échéance}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Preuve à conserver}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{OP3.2.1} · Vérifier les accès de la relève. Obtenir l'accord des enseignants des quatre modules et recenser leurs supports autorisés. & 21 février au 10 mars 2028 & Les accès vérifiés et quatre fiches, chacune avec l'accord daté de l'enseignant et la liste des supports autorisés. \\
+\textbf{OP3.2.2} · Préparer seuls les quatre modules selon les critères du pilote, puis retrouver un passage par module depuis Research Studio. & 13 mars au 21 avril 2028 & Quatre dossiers datés, avec au moins douze renvois et quatre passages retrouvés, contrôlés à distance par l'équipe sortante. \\
+\end{longtable}
 \endgroup
 
-À la \textbf{passation de juin 2028}, les dossiers d’avril et le test de mai montreront que la
-relève sait déjà ajouter des modules et contrôler la qualité.
+À la \textbf{passation de juin 2028}, les dossiers d'avril et le test de mai montreront que la relève sait déjà ajouter des modules et contrôler la qualité.
 
-\reperes{Repères — Document 06, Matrice SWOT, faiblesses. Décisions du 3 décembre 2026.}
+\emph{Repères : Document 06, Matrice SWOT, faiblesses. Décisions du 3 décembre 2026.}
 
 \end{document}

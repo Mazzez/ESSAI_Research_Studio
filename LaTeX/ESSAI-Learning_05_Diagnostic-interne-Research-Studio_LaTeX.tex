@@ -1,160 +1,153 @@
-% Diagnostic interne — ESSAI Research Studio (version noir et blanc)
-% À compiler avec LuaLaTeX (sur Overleaf : Menu > Paramètres > Compilateur > LuaLaTeX).
-\documentclass[11pt, a4paper]{article}
+% Compiler avec XeLaTeX (trois passes).
+% Document 05 : 05. Diagnostic interne de ESSAI Research Studio.
+% Version noir et blanc, tirée du .md du même nom, avec la mise en page de la fiche technique.
+\documentclass[11pt,a4paper]{article}
 
-\usepackage[french]{babel}
-\frenchsetup{og=«, fg=»}
+\usepackage{fontspec}
+\usepackage[bidi=default, french]{babel}
+\babelprovide[import]{arabic}
+\babelfont[arabic]{rm}{DejaVu Sans}
+\frenchsetup{og=«,fg=»,SmallCapsFigTabCaptions=false,StandardItemLabels=true}
 \babelhyphenation{ESSAI}
-
-\usepackage[a4paper, top=2cm, bottom=2.3cm, left=2.2cm, right=2.2cm, footskip=1cm]{geometry}
+\usepackage[a4paper,top=2.0cm,bottom=2.1cm,left=2.0cm,right=2.0cm,headheight=14pt,headsep=0.5cm,footskip=0.9cm]{geometry}
 \usepackage{microtype}
-\usepackage{array, longtable, booktabs}
+\usepackage{array,tabularx,booktabs,ragged2e,longtable,calc}
 \usepackage{enumitem}
 \usepackage{needspace}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{amssymb}
+\usepackage{caption}
+\usepackage{float}
+\newsavebox{\boitefigure}
+\captionsetup{font=small,labelfont=bf,labelsep=colon,skip=5pt}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{raster}
+\usepackage{titlesec}
+\usepackage{fancyhdr,lastpage}
 \usepackage{tikz}
-\usepackage[most]{tcolorbox}
-\usepackage{fancyhdr, lastpage}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc,fit,backgrounds}
 \usepackage{xurl}
-\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Diagnostic interne — ESSAI Research Studio},
-            pdfauthor={Ben Hamad Bacem, Chouchene Ibtihel, Dhaouadi Ela, Mazzez Mohamed Amine}}
+\usepackage[hidelinks,unicode]{hyperref}
+\urlstyle{same}
+\hypersetup{
+  pdftitle={05. Diagnostic interne · ESSAI Research Studio},
+  pdfauthor={Ben Hamad Bacem, Chouchene Ibtihel, Dhaouadi Ela, Mazzez Mohamed Amine},
+  pdfsubject={Projet de Management des organisations · ESSAI Learning},
+  pdfdisplaydoctitle=true
+}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
-\urlstyle{same}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{8pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\normalfont\large\bfseries}{}{0pt}{}[{\vspace{1pt}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\setlist{itemsep=2pt,parsep=0pt,topsep=3pt,partopsep=0pt}
+\setlist[itemize]{label=\textbullet}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\raggedbottom
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
 
 \pagestyle{fancy}
 \fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
-\fancyfoot[L]{\footnotesize ESSAI Learning · Diagnostic interne · ESSAI Research Studio}
-\fancyfoot[R]{\footnotesize \thepage\,/\,\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize ESSAI Research Studio · 05. Diagnostic interne}
+\fancyhead[R]{\footnotesize Document 05}
+\fancyfoot[L]{\footnotesize ESSAI Learning · Management des organisations (2A)}
+\fancyfoot[R]{\footnotesize \thepage\,/\,\pageref*{LastPage}}
 
-% Pastilles : noire (fragile), contour (moyenne), grise (solide)
-\tikzset{
+\newtcolorbox{enonce}[1]{
+  colback=white,colframe=black,colbacktitle=black,coltitle=white,
+  title={#1},fonttitle=\bfseries,boxrule=0.6pt,arc=2pt,
+  boxsep=0pt,left=9pt,right=10pt,top=6pt,bottom=6pt,
+  toptitle=3pt,bottomtitle=3pt,before skip=8pt,after skip=6pt}
+\newtcolorbox{cadre}{
+  colback=black!4,colframe=black,boxrule=0pt,leftrule=2.5pt,arc=0pt,outer arc=0pt,
+  boxsep=0pt,left=9pt,right=9pt,top=5pt,bottom=5pt,before skip=6pt,after skip=6pt}
+\tcbset{swot/.style={colback=white,colframe=black,colbacktitle=black,coltitle=white,
+  fonttitle=\bfseries,fontupper=\small,boxrule=0.6pt,arc=2pt,boxsep=0pt,
+  left=6pt,right=6pt,top=4pt,bottom=5pt,toptitle=2.5pt,bottomtitle=2.5pt}}
+
+\begin{document}
+
+\thispagestyle{plain}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[L]{\footnotesize ESSAI Learning · Management des organisations (2A)}%
+  \fancyfoot[R]{\footnotesize \thepage\,/\,\pageref*{LastPage}}}
+{\small\scshape ESSAI Learning · Management des organisations (2A) · Parcours 1\par}
+\vspace{1mm}
+{\LARGE\bfseries 05. Diagnostic interne de ESSAI Research Studio\par}
+\vspace{2mm}
+{\small
+\textbf{Équipe :} Ben Hamad Bacem · Chouchene Ibtihel · Dhaouadi Ela · Mazzez Mohamed Amine\\
+\textbf{Enseignante :} Mme Lilia Trabelsi Masmoudi\\
+\textbf{Date :} 22 novembre 2026 \quad·\quad \textbf{Document :} 05\par}
+\vspace{1mm}
+\noindent\rule{\linewidth}{0.8pt}\par
+{\small\itshape Étape 2 de la méthode du cours (diagnostic interne). Suite : la matrice SWOT.\par}
+
+\Needspace*{9\baselineskip}
+\hypertarget{le-cadre}{%
+\section{1. Le cadre}\label{le-cadre}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Le but (cours, chapitre 3) :} regarder \textbf{à l'intérieur} de Research Studio, fonction par fonction. On en tire des \textbf{forces} (ce qui nous donne un avantage sur les concurrents) et des \textbf{faiblesses} (ce qui risque de nous désavantager) pour le SWOT. C'est la question du cours : que \textbf{peut} faire Research Studio ?
+\item
+  \textbf{Ce qui est interne :} ce qui appartient au projet ou dépend de ses choix, c'est-à-dire l'\textbf{idée} (comment l'outil est pensé) et l'\textbf{équipe} (son organisation, ses compétences, ses moyens : argent, matériel, temps).
+\item
+  \textbf{Ce qui est externe :} ce qui dépend des autres : la loi, les concurrents, les décisions de la direction, des enseignants et des alumni. C'est déjà dans le PESTEL (03) et dans Porter (04) : on ne le répète pas ici. Rappel du cours : une menace n'est pas une faiblesse.
+\item
+  \textbf{Face à qui :} Porter a montré où Research Studio peut gagner : les \textbf{contenus de l'ESSAI}, la \textbf{source exacte} et les \textbf{alumni}. Chaque point est donc jugé face aux concurrents et aux substituts de Porter : ChatGPT, Gemini Notebook, YouTube et les groupes de promo.
+\item
+  \textbf{D'où viennent les points :} les choix de l'équipe (réunion de novembre 2026) et la première fiche SWOT, complétés fonction par fonction. Research Studio n'existe pas encore : les points marqués \emph{(à confirmer)} sont à vérifier par l'équipe.
+\item
+  \textbf{Comment lire les tableaux :} un constat \ensuremath{\rightarrow} pourquoi c'est un avantage ou un désavantage \ensuremath{\rightarrow} \textbf{+} (force) ou \textbf{\ensuremath{-}} (faiblesse), avec son poids (\textbf{fort}, \textbf{moyen} ou \textbf{faible}).
+\end{itemize}
+
+\textbf{Les fonctions du cours (chapitre 4), adaptées à Research Studio}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.3400}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.6600}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Fonction du cours}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Chez Research Studio}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Administrative (la direction) & Piloter le projet : décider, choisir ce qu'on fait en premier, préparer la suite \\
+Financière et comptable (la gestion) & L'argent du projet, et ce que l'outil coûtera \\
+Ressources humaines (le personnel) & L'équipe : ses compétences et son temps \\
+Technique (la production) & L'outil : ce qu'il fait, et ce qu'il faut pour le construire \\
+Commerciale et marketing & Faire connaître l'outil, le faire adopter, garder ses utilisateurs \\
+Logistique (les stocks) & Les documents, notre « stock » : les réunir, les préparer, les mettre à jour \\
+R\&D (recherche et développement) & Améliorer l'outil et prouver la qualité de ses réponses \\
+\end{longtable}
+\endgroup
+
+\sbox{\boitefigure}{\begin{adjustbox}{max width=\linewidth}
+{\tikzset{
   pilN/.style={fill=black, text=white, rounded corners=4pt, font=\scriptsize\bfseries, inner xsep=4pt, inner ysep=1.6pt},
   pilB/.style={draw=black, line width=0.6pt, fill=white, rounded corners=4pt, font=\scriptsize\bfseries,
                inner xsep=4pt, inner ysep=1.6pt},
   pilG/.style={fill=black!15, rounded corners=4pt, font=\scriptsize\bfseries, inner xsep=4pt, inner ysep=1.6pt}}
-\newcommand{\pilN}[1]{\tikz[baseline=(p.base)]\node[pilN] (p) {#1};}
-\newcommand{\pilB}[1]{\tikz[baseline=(p.base)]\node[pilB] (p) {#1};}
-\newcommand{\pilG}[1]{\tikz[baseline=(p.base)]\node[pilG] (p) {#1};}
-
-% Titre d'une fonction : numéro blanc sur fond noir
-\newcommand{\fonction}[2]{%
-  \tcbox[on line, colback=black, colupper=white, boxrule=0pt, arc=1.5pt,
-    left=3pt, right=3pt, top=1pt, bottom=1pt]{\textbf{#1}}\enspace\textbf{#2}}
-
-% Tableau d'une fonction, avec son titre et la phrase du cours dans l'en-tête :
-% le titre ne peut donc pas rester seul en bas d'une page. Le tableau peut continuer
-% sur la page suivante (l'en-tête des colonnes est alors répété).
-\setlength{\LTpre}{5mm}
-\setlength{\LTpost}{1mm}
-\newenvironment{tableau}[3]{%
-  \small\renewcommand{\arraystretch}{1.25}%
-  \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.44\linewidth}
-                     >{\raggedright\arraybackslash}p{0.38\linewidth}
-                     >{\centering\arraybackslash}p{0.12\linewidth}@{}}
-  \multicolumn{3}{@{}l}{\large\fonction{#1}{#2}} \\[1.2mm]
-  \multicolumn{3}{@{}>{\raggedright\arraybackslash}p{0.97\linewidth}@{}}{\footnotesize\itshape #3} \\[1mm]
-  \toprule
-  \textbf{Constat} & \textbf{Avantage ou désavantage} & \textbf{+ / −} \\
-  \midrule
-  \endfirsthead
-  \toprule
-  \textbf{Constat} & \textbf{Avantage ou désavantage} & \textbf{+ / −} \\
-  \midrule
-  \endhead
-  \bottomrule
-  \endlastfoot
-}{\end{longtable}}
-
-% Tableau court : même présentation, mais en un seul bloc (il passe entier à la page suivante)
-\newenvironment{tableaucourt}[3]{%
-  \par\addvspace{5mm}\noindent\small\renewcommand{\arraystretch}{1.25}%
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.44\linewidth}
-                  >{\raggedright\arraybackslash}p{0.38\linewidth}
-                  >{\centering\arraybackslash}p{0.12\linewidth}@{}}
-  \multicolumn{3}{@{}l}{\large\fonction{#1}{#2}} \\[1.2mm]
-  \multicolumn{3}{@{}>{\raggedright\arraybackslash}p{0.97\linewidth}@{}}{\footnotesize\itshape #3} \\[1mm]
-  \toprule
-  \textbf{Constat} & \textbf{Avantage ou désavantage} & \textbf{+ / −} \\
-  \midrule
-}{\bottomrule\end{tabular}\par\addvspace{1mm}}
-
-% Tableau des fonctions du cours (partie 1), avec son titre dans l'en-tête
-\newenvironment{correspondance}[1]{%
-  \small\renewcommand{\arraystretch}{1.2}%
-  \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}
-                     >{\raggedright\arraybackslash}p{0.6\linewidth}@{}}
-  \multicolumn{2}{@{}l}{\normalsize\textbf{#1}} \\[1.5mm]
-  \toprule
-  \textbf{Fonction du cours} & \textbf{Chez Research Studio} \\
-  \midrule
-  \endfirsthead
-  \toprule
-  \textbf{Fonction du cours} & \textbf{Chez Research Studio} \\
-  \midrule
-  \endhead
-  \bottomrule
-  \endlastfoot
-}{\end{longtable}}
-
-% Tableau du bilan (partie 3) : un seul bloc, qui reste avec son titre
-\newenvironment{bilan}{%
-  \par\addvspace{2mm}\noindent\small\renewcommand{\arraystretch}{1.3}%
-  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}
-                  >{\centering\arraybackslash}p{0.12\linewidth}
-                  >{\raggedright\arraybackslash}p{0.55\linewidth}@{}}
-  \toprule
-  \textbf{Fonction} & \textbf{Bilan} & \textbf{En une phrase} \\
-  \midrule
-}{\bottomrule\end{tabular}\par\addvspace{2mm}}
-
-\tcbset{carte/.style={colback=white, colframe=black, boxrule=0.6pt, arc=2pt,
-  colbacktitle=black, coltitle=white, fonttitle=\bfseries, fontupper=\small, left=4pt, right=4pt},
-  encadre/.style={colback=white, colframe=black, boxrule=0pt, leftrule=2.5pt, arc=0pt, left=6pt}}
-
-\begin{document}
-
-
-{\small\scshape ESSAI Learning · Document 05}\par\vspace{1mm}
-{\LARGE\bfseries Diagnostic interne — ESSAI Research Studio\par}\vspace{1.5mm}
-{\large Management des organisations (2A) — Parcours 1 : \mbox{ESSAI} Learning\par}\vspace{2.5mm}
-{\small
-\textbf{Équipe :} Ben Hamad Bacem · Chouchene Ibtihel · Dhaouadi Ela · Mazzez Mohamed Amine\\
-\textbf{Enseignante :} Mme Lilia Trabelsi Masmoudi\\
-\textbf{Date :} 22 novembre 2026\par}
-\vspace{1mm}\noindent\rule{\linewidth}{0.8pt}\par
-{\small\itshape Étape 2 de la méthode du cours (diagnostic interne). Suite : la matrice SWOT.\par}
-
-\section{Le cadre}
-{\begin{itemize}[leftmargin=*, itemsep=3pt, topsep=4pt]
-  \item \textbf{Le but (cours, chapitre 3) :} regarder \textbf{à l'intérieur} de Research Studio, fonction par fonction. On en tire des \textbf{forces} (ce qui nous donne un avantage sur les concurrents) et des \textbf{faiblesses} (ce qui risque de nous désavantager) pour le SWOT. C'est la question du cours : que \textbf{peut} faire Research Studio ?
-  \item \textbf{Ce qui est interne :} ce qui appartient au projet ou dépend de ses choix, c'est-à-dire l'\textbf{idée} (comment l'outil est pensé) et l'\textbf{équipe} (son organisation, ses compétences, ses moyens : argent, matériel, temps).
-  \item \textbf{Ce qui est externe :} ce qui dépend des autres : la loi, les concurrents, les décisions de la direction, des enseignants et des alumni. C'est déjà dans le PESTEL (03) et dans Porter (04) : on ne le répète pas ici. Rappel du cours : une menace n'est pas une faiblesse.
-  \item \textbf{Face à qui :} Porter a montré où Research Studio peut gagner : les \textbf{contenus de l'\mbox{ESSAI}}, la \textbf{source exacte} et les \textbf{alumni}. Chaque point est donc jugé face aux concurrents et aux substituts de Porter : ChatGPT, Gemini Notebook, YouTube et les groupes de promo.
-  \item \textbf{D'où viennent les points :} les choix de l'équipe (réunion de novembre 2026) et la première fiche SWOT, complétés fonction par fonction. Research Studio n'existe pas encore : les points marqués \emph{(à confirmer)} sont à vérifier par l'équipe.
-  \item \textbf{Comment lire les tableaux :} un constat $\rightarrow$ pourquoi c'est un avantage ou un désavantage $\rightarrow$ \textbf{+} (force) ou \textbf{−} (faiblesse), avec son poids (\textbf{fort}, \textbf{moyen} ou \textbf{faible}).
-\end{itemize}}
-\begin{correspondance}{Les fonctions du cours (chapitre 4), adaptées à Research Studio}
-Administrative (la direction) & Piloter le projet : décider, choisir ce qu'on fait en premier, préparer la suite \\
-\midrule[0.3pt]
-Financière et comptable (la gestion) & L'argent du projet, et ce que l'outil coûtera \\
-\midrule[0.3pt]
-Ressources humaines (le personnel) & L'équipe : ses compétences et son temps \\
-\midrule[0.3pt]
-Technique (la production) & L'outil : ce qu'il fait, et ce qu'il faut pour le construire \\
-\midrule[0.3pt]
-Commerciale et marketing & Faire connaître l'outil, le faire adopter, garder ses utilisateurs \\
-\midrule[0.3pt]
-Logistique (les stocks) & Les documents, notre « stock » : les réunir, les préparer, les mettre à jour \\
-\midrule[0.3pt]
-R\&D (recherche et développement) & Améliorer l'outil et prouver la qualité de ses réponses \\
-\end{correspondance}
-
-\section{Les sept fonctions}
-
-\begin{center}
 \begin{tikzpicture}[
   boite/.style={draw=black, line width=0.8pt, rounded corners=4pt, fill=white,
                 minimum width=4.5cm, minimum height=1.3cm},
@@ -189,143 +182,345 @@ R\&D (recherche et développement) & Améliorer l'outil et prouver la qualité d
   \node[boite] (B6) at (-4.81,1.78) {};
   \node[font=\footnotesize\bfseries] at ([yshift=3mm]B6.center) {R\&D};
   \node[pilB] at ([yshift=-3.2mm]B6.center) {Moyenne};
-\end{tikzpicture}
+\end{tikzpicture}}
+\end{adjustbox}}
+\Needspace*{\dimexpr\ht\boitefigure+\dp\boitefigure+7\baselineskip\relax}
+\Needspace*{9\baselineskip}
+\hypertarget{les-sept-fonctions}{%
+\section{2. Les sept fonctions}\label{les-sept-fonctions}}
 
-\smallskip
-{\small\itshape Figure 1 — Les sept fonctions de Research Studio et le bilan de chacune (voir la partie 3)}
-\end{center}
+\begin{figure}[H]
+\centering
+\usebox{\boitefigure}
+\caption{Les sept fonctions de Research Studio et le bilan de chacune (voir la partie 3)}
+\end{figure}
 
-\begin{tableaucourt}{2.1}{La fonction administrative : piloter le projet}{Le cours : la direction. Ici : qui décide, ce qu'on fait en premier, qui prendra la suite.}
-\textbf{Un projet né dans un cours.} Research Studio vient du projet de Management des organisations : une enseignante le suit, avec un rapport et un oral à rendre. L'équipe suit la méthode du cours, étape par étape (03, 04, puis ce document). & Un cadre reconnu pour obtenir des rendez-vous (enseignants, direction, service informatique), et des dates à respecter qui font avancer. Les analyses sourcées préparent le dossier solide que demande la direction (Porter, 2.5). & \textbf{+}\,moyen \\
-\midrule[0.3pt]
-\textbf{Un périmètre large} (beaucoup de choses à faire). Trois couches (cours et TD ; livres, PFE et PFA ; articles), plus les alumni et l'aide aux enseignants. & Une offre riche, mais trop pour quatre élèves d'un seul coup : sans priorités, on risque de ne rien finir, pendant que les concurrents s'améliorent chaque mois (Porter, 2.1). & \textbf{−}\,moyen \\
-\midrule[0.3pt]
-\textbf{Une équipe de passage.} L'équipe est en 2\textsuperscript{e} année : elle termine ses études en 2028. Rien n'est encore prévu pour la relève (les personnes qui prendront la suite) : ni responsable côté école, ni élèves pour reprendre l'outil. & Le risque de tous les projets d'élèves : quand ses créateurs partent, l'outil s'arrête. Or nous voulons une solution qui serve aussi les promotions suivantes. & \textbf{−}\,fort \\
-\end{tableaucourt}
+\Needspace*{15\baselineskip}
+\hypertarget{la-fonction-administrative-piloter-le-projet}{%
+\subsection{2.1 La fonction administrative : piloter le projet}\label{la-fonction-administrative-piloter-le-projet}}
 
-\begin{tableaucourt}{2.2}{La fonction financière et comptable : les moyens}{Le cours : la gestion. Ici : l'argent du projet, et ce que l'outil coûtera.}
-\textbf{Un coût de fonctionnement faible.} Avec des modèles ouverts et des logiciels libres (PESTEL ; Porter, 2.3), une fois le serveur acheté, il reste surtout l'électricité et le temps de maintenance : ni abonnement, ni paiement par élève. & Un argument pour la direction : un outil pour toute l'école, sans facture chaque mois, alors qu'une IA avancée coûte 24 à 59~DT par mois à un élève (PESTEL). & \textbf{+}\,moyen \\
-\midrule[0.3pt]
-\textbf{Aucun budget.} Research Studio est un projet d'élèves : il n'a ni argent ni revenus, et l'outil restera gratuit. Son coût n'est pas encore chiffré. & Tout achat (serveur, carte graphique) dépend d'un financement extérieur, avec un budget public serré (PESTEL). Et la direction, qui décide seule, voudra des chiffres (Porter, 2.5). & \textbf{−}\,fort \\
-\end{tableaucourt}
+\emph{Le cours : la direction. Ici : qui décide, ce qu'on fait en premier, qui prendra la suite.}
 
-\begin{tableaucourt}{2.3}{La fonction ressources humaines : l'équipe}{Le cours : la gestion du personnel. Ici : les compétences et le temps des quatre membres.}
-\textbf{Des élèves ingénieurs en statistique.} Quatre élèves de 2\textsuperscript{e} année de l'\mbox{ESSAI}, formés à la statistique, à l'analyse de données et à la programmation. & Les bonnes bases pour organiser les documents et, surtout, mesurer la qualité des réponses (voir 2.7). & \textbf{+}\,moyen \\
-\midrule[0.3pt]
-\textbf{Peu de temps.} Les quatre membres suivent tous les cours de 2\textsuperscript{e} année, avec les examens et d'autres projets. & Construire, tester puis faire vivre un outil demande des heures chaque semaine : c'est le temps qui manquera, pas les idées. & \textbf{−}\,fort \\
-\midrule[0.3pt]
-\textbf{Des compétences à acquérir.} Installer un LLM (le modèle d'IA qui rédige les réponses), construire un graphe de connaissances (un réseau qui relie les notions entre elles), faire tourner un service pour toute une école (sécurité, sauvegardes, pannes) : l'équipe ne l'a pas encore fait à cette échelle \emph{(à confirmer)}. & Il faudra apprendre en construisant, ce qui ralentit le projet. En face, les géants (Porter, 2.1) ont des équipes entières pour cela. & \textbf{−}\,moyen \\
-\end{tableaucourt}
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4200}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1200}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Constat}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Avantage ou désavantage}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{+ / \ensuremath{-}}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Un projet né dans un cours.} Research Studio vient du projet de Management des organisations : une enseignante le suit, avec un rapport et un oral à rendre. L'équipe suit la méthode du cours, étape par étape (03, 04, puis ce document). & Un cadre reconnu pour obtenir des rendez-vous (enseignants, direction, service informatique), et des dates à respecter qui font avancer. Les analyses sourcées préparent le dossier solide que demande la direction (Porter, 2.5). & \textbf{+ moyen} \\
+\textbf{Un périmètre large} (beaucoup de choses à faire). Trois couches (cours et TD ; livres, PFE et PFA ; articles), plus les alumni et l'aide aux enseignants. & Une offre riche, mais trop pour quatre élèves d'un seul coup : sans priorités, on risque de ne rien finir, pendant que les concurrents s'améliorent chaque mois (Porter, 2.1). & \textbf{\ensuremath{-} moyen} \\
+\textbf{Une équipe de passage.} L'équipe est en 2\textsuperscript{e} année : elle termine ses études en 2028. Rien n'est encore prévu pour la relève (les personnes qui prendront la suite) : ni responsable côté école, ni élèves pour reprendre l'outil. & Le risque de tous les projets d'élèves : quand ses créateurs partent, l'outil s'arrête. Or nous voulons une solution qui serve aussi les promotions suivantes. & \textbf{\ensuremath{-} fort} \\
+\end{longtable}
+\endgroup
 
-\begin{tableau}{2.4}{La fonction technique : l'outil}{Le cours : la production. Ici : ce que l'outil fait (les choix de l'équipe, réunion de novembre 2026), et ce qu'il faut pour le construire.}
-\textbf{Trois couches reliées par un graphe.} D'une notion du cours au chapitre de livre qui l'approfondit, aux PFE qui l'ont appliquée et aux articles récents. & Aucun concurrent ne fait ces liens pour l'\mbox{ESSAI} : Gemini Notebook ne connaît que les documents que l'élève lui donne (Porter, 2.1). C'est le cœur de notre différence. & \textbf{+}\,fort \\
-\midrule[0.3pt]
-\textbf{La source exacte à chaque réponse.} Le RAG (l'IA cherche d'abord dans nos documents, puis répond) montre le passage à lire : module, chapitre, page ou article. & Un vrai avantage face à ChatGPT et à YouTube, et ce que demande la charte de l'UVT (PESTEL). Mais Gemini Notebook cite aussi ses sources : seule, la citation ne suffit pas. C'est la citation \textbf{des contenus de l'\mbox{ESSAI}} qui fait la différence. & \textbf{+}\,fort \\
-\midrule[0.3pt]
-\textbf{Un LLM local.} Le modèle tourne à l'école, sans service extérieur. & Les données restent à l'école, comme le veulent l'État et la charte de l'UVT (PESTEL). Avec Gemini Notebook, au contraire, les documents partent chez Google (Porter, 2.1) : un argument pour la direction et les enseignants. & \textbf{+}\,fort \\
-\midrule[0.3pt]
-\textbf{Deux services en plus.} Un pont vers les alumni (le profil LinkedIn et l'email d'un diplômé expert du domaine qui a accepté d'être contacté) et une aide aux enseignants (mettre à jour un cours, lancer une recherche, explorer un autre domaine). & Personne d'autre ne les offre à l'\mbox{ESSAI}. Le second aide à convaincre les enseignants, qui sont aussi nos fournisseurs (Porter, 2.4). & \textbf{+}\,moyen \\
-\midrule[0.3pt]
-\textbf{Les données personnelles prévues dès le départ.} L'accord des alumni avant d'afficher leurs contacts ; deux accords séparés pour les utilisateurs : le stockage à l'école (obligatoire) et l'amélioration du modèle (au choix). & Le projet suit la loi dès sa conception (PESTEL) : de quoi rassurer la direction. & \textbf{+}\,moyen \\
-\midrule[0.3pt]
-\textbf{Un outil complexe.} Un graphe, un RAG et un LLM à faire marcher ensemble, et rien n'est encore construit \emph{(à confirmer)}. & Beaucoup de travail avant la première réponse utile, alors que ChatGPT répond déjà en un clic. & \textbf{−}\,fort \\
-\midrule[0.3pt]
-\textbf{Un serveur à trouver.} Le LLM local demande un serveur avec une carte graphique, et le projet n'en a pas. & Sans serveur, pas d'outil pour toute l'école, et le matériel coûte de plus en plus cher (PESTEL). Pour une démo, en revanche, un PC avec une carte graphique courante peut suffire (PESTEL). & \textbf{−}\,fort \\
-\end{tableau}
+\Needspace*{15\baselineskip}
+\hypertarget{la-fonction-financiuxe8re-et-comptable-les-moyens}{%
+\subsection{2.2 La fonction financière et comptable : les moyens}\label{la-fonction-financiuxe8re-et-comptable-les-moyens}}
 
-\begin{tableaucourt}{2.5}{La fonction commerciale et marketing : faire adopter l'outil}{Le cours : achats, ventes, service après-vente, suivi de la concurrence et fidélisation. Research Studio est gratuit : « vendre », c'est le faire adopter, et « fidéliser », c'est faire revenir les élèves. Le suivi de la concurrence est déjà fait dans Porter.}
-\textbf{Une équipe qui fait partie de ses clients.} Les quatre membres sont des élèves de l'\mbox{ESSAI} : ils vivent eux-mêmes le besoin. & Nous savons ce que cherchent les élèves, et nous pouvons tester l'outil avec eux chaque jour. Aucun géant ne le fait pour l'\mbox{ESSAI}. & \textbf{+}\,moyen \\
-\midrule[0.3pt]
-\textbf{Des canaux directs et gratuits.} Les groupes de promo et les délégués de chaque groupe. & Faire connaître l'outil ne coûte rien : un lien dans les groupes suffit. Mais ce sont aussi les canaux des substituts (Porter, 2.2) : l'outil devra y être plus rapide qu'une recherche dans le groupe. & \textbf{+}\,moyen \\
-\midrule[0.3pt]
-\textbf{Un outil encore inconnu.} Pas de plan de lancement, ni de moyen de recueillir les avis et de répondre aux problèmes des utilisateurs (le « service après-vente »). & Face à des habitudes installées (ChatGPT, YouTube, groupes de promo), un bon outil peut rester ignoré. Le moment du lancement compte : avant les examens, par exemple. & \textbf{−}\,moyen \\
-\end{tableaucourt}
+\emph{Le cours : la gestion. Ici : l'argent du projet, et ce que l'outil coûtera.}
 
-\begin{tableaucourt}{2.6}{La fonction logistique : les documents}{Le cours : la gestion des stocks. Pour Research Studio, le « stock », ce sont les documents. Les accords pour les utiliser sont dans Porter (les fournisseurs, 2.4).}
-\textbf{Une mémoire durable de l'école.} Cours, TD corrigés, PFE et PFA restent accessibles d'une promotion à l'autre, au lieu de se perdre. & Ce que les groupes de promo ne font pas : les documents y sont éparpillés, et presque rien n'est gardé d'une promotion à l'autre (Porter, 2.2). & \textbf{+}\,fort \\
-\midrule[0.3pt]
-\textbf{Un stock à réunir.} Les documents sont éparpillés, dans des formats variés : PDF, diapositives, photos, scans \emph{(à confirmer)}. & Avant la première réponse, il faut les réunir, les trier et les préparer. Une photo floue ou un scan mal lu donne une mauvaise réponse. & \textbf{−}\,moyen \\
-\midrule[0.3pt]
-\textbf{Une mise à jour exigeante.} À chaque période, de nouveaux cours, PFE et articles à intégrer. & Un travail continu : sans lui, l'outil prend du retard, et les élèves retournent aux groupes de promo. & \textbf{−}\,fort \\
-\end{tableaucourt}
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4200}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1200}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Constat}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Avantage ou désavantage}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{+ / \ensuremath{-}}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Un coût de fonctionnement faible.} Avec des modèles ouverts et des logiciels libres (PESTEL ; Porter, 2.3), une fois le serveur acheté, il reste surtout l'électricité et le temps de maintenance : ni abonnement, ni paiement par élève. & Un argument pour la direction : un outil pour toute l'école, sans facture chaque mois, alors qu'une IA avancée coûte 24 à 59~DT par mois à un élève (PESTEL). & \textbf{+ moyen} \\
+\textbf{Aucun budget.} Research Studio est un projet d'élèves : il n'a ni argent ni revenus, et l'outil restera gratuit. Son coût n'est pas encore chiffré. & Tout achat (serveur, carte graphique) dépend d'un financement extérieur, avec un budget public serré (PESTEL). Et la direction, qui décide seule, voudra des chiffres (Porter, 2.5). & \textbf{\ensuremath{-} fort} \\
+\end{longtable}
+\endgroup
 
-\begin{tableaucourt}{2.7}{La R\&D : améliorer l'outil et prouver sa qualité}{Le cours : la recherche et développement. Ici : améliorer l'outil, et prouver qu'il répond juste.}
-\textbf{Savoir mesurer la qualité.} Des élèves en statistique savent construire un échantillon de questions, mesurer un taux d'erreur et comparer deux versions de l'outil. & Nous pouvons \textbf{prouver} la qualité avec des chiffres : taux de bonnes réponses, taux de sources justes. C'est la réponse au risque d'erreur (PESTEL), et un argument pour la direction et les enseignants. & \textbf{+}\,moyen \\
-\midrule[0.3pt]
-\textbf{Un graphe qui doit faire ses preuves.} Relier chaque notion à ses chapitres, à ses PFE et à ses articles demande beaucoup de travail. & On ne sait pas encore si le graphe donnera de meilleures réponses qu'un RAG simple : il faudra le tester tôt, sur un seul module. & \textbf{−}\,moyen \\
-\end{tableaucourt}
+\Needspace*{15\baselineskip}
+\hypertarget{la-fonction-ressources-humaines-luxe9quipe}{%
+\subsection{2.3 La fonction ressources humaines : l'équipe}\label{la-fonction-ressources-humaines-luxe9quipe}}
 
-\Needspace{11.5cm}
-\section{Bilan : la solidité de chaque fonction}
-\begin{bilan}
-Administrative & \pilN{Fragile} & Un cadre et une méthode, mais un périmètre large et pas de relève. \\
-\midrule[0.3pt]
-Financière et comptable & \pilN{Fragile} & Des coûts légers, mais aucun budget pour le serveur. \\
-\midrule[0.3pt]
-Ressources humaines & \pilN{Fragile} & Les bonnes bases, mais peu de temps et des compétences à acquérir. \\
-\midrule[0.3pt]
-Technique & \pilG{Solide} & Une conception unique, mais complexe à construire, et sans serveur. \\
-\midrule[0.3pt]
-Commerciale et marketing & \pilB{Moyenne} & Proches des élèves, mais un outil encore inconnu. \\
-\midrule[0.3pt]
-Logistique & \pilB{Moyenne} & Une mémoire durable, mais beaucoup de travail sur les documents. \\
-\midrule[0.3pt]
-R\&D & \pilB{Moyenne} & Nous savons mesurer la qualité ; le graphe doit encore faire ses preuves. \\
-\end{bilan}
-\begin{tcolorbox}[encadre]
-\textbf{Ce que le diagnostic interne nous apprend :} Research Studio est \textbf{solide sur l'idée} et \textbf{fragile sur les moyens}. Ses forces (les contenus de l'\mbox{ESSAI} reliés, la source exacte, le LLM local, la mémoire durable) sont justement ce que les géants n'ont pas : elles correspondent à la niche trouvée par Porter. Ses faiblesses viennent surtout de l'argent, du temps et de la relève. Piste pour la stratégie et les plans (étapes 6 et 7 de la méthode) : commencer petit, par un pilote sur un ou deux modules, et préparer la relève dès le départ.
-\end{tcolorbox}
+\emph{Le cours : la gestion du personnel. Ici : les compétences et le temps des quatre membres.}
 
-\Needspace{10cm}
-\section{Synthèse pour le SWOT}
-\begin{tcbraster}[raster columns=2, raster equal height, raster column skip=4mm]
-\begin{tcolorbox}[carte, title={Forces}]
-  \begin{enumerate}[leftmargin=*, itemsep=2pt, topsep=0pt]
-    \item Un \textbf{graphe qui relie les contenus de l'\mbox{ESSAI}} (cours, livres, PFE, articles), avec la \textbf{source exacte} à chaque réponse.~(\emph{fort})
-    \item Un \textbf{LLM local} : les données restent à l'école, et les données personnelles sont prévues dès le départ.~(\emph{fort})
-    \item Une \textbf{mémoire durable} : les documents ne se perdent plus d'une promotion à l'autre.~(\emph{fort})
-    \item \textbf{Deux services que personne n'offre à l'\mbox{ESSAI}} : le pont vers les alumni et l'aide aux enseignants.~(\emph{moyen})
-    \item Une \textbf{équipe d'élèves en statistique}, proche des utilisateurs (elle les joint sans frais) et capable de mesurer la qualité des réponses.~(\emph{moyen})
-    \item Un \textbf{coût de fonctionnement faible}, sans abonnement.~(\emph{moyen})
-  \end{enumerate}
-\end{tcolorbox}
-\begin{tcolorbox}[carte, title={Faiblesses}]
-  \begin{enumerate}[leftmargin=*, itemsep=2pt, topsep=0pt]
-    \item Une \textbf{équipe de passage} : sans relève, l'outil s'arrêtera après notre départ, en 2028.~(\emph{fort})
-    \item \textbf{Aucun budget}, et un serveur avec carte graphique à trouver.~(\emph{fort})
-    \item Un \textbf{outil complexe}, encore à construire et à tester, par une équipe qui a \textbf{peu de temps}.~(\emph{fort})
-    \item Une \textbf{mise à jour exigeante}, après un gros travail pour réunir et préparer les documents.~(\emph{fort})
-    \item Un \textbf{périmètre large}, avec des compétences encore à acquérir.~(\emph{moyen})
-  \end{enumerate}
-\end{tcolorbox}
-\end{tcbraster}
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4200}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1200}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Constat}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Avantage ou désavantage}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{+ / \ensuremath{-}}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Des élèves ingénieurs en statistique.} Quatre élèves de 2\textsuperscript{e} année de l'ESSAI, formés à la statistique, à l'analyse de données et à la programmation. & Les bonnes bases pour organiser les documents et, surtout, mesurer la qualité des réponses (voir 2.7). & \textbf{+ moyen} \\
+\textbf{Peu de temps.} Les quatre membres suivent tous les cours de 2\textsuperscript{e} année, avec les examens et d'autres projets. & Construire, tester puis faire vivre un outil demande des heures chaque semaine : c'est le temps qui manquera, pas les idées. & \textbf{\ensuremath{-} fort} \\
+\textbf{Des compétences à acquérir.} Installer un LLM (le modèle d'IA qui rédige les réponses), construire un graphe de connaissances (un réseau qui relie les notions entre elles), faire tourner un service pour toute une école (sécurité, sauvegardes, pannes) : l'équipe ne l'a pas encore fait à cette échelle \emph{(à confirmer)}. & Il faudra apprendre en construisant, ce qui ralentit le projet. En face, les géants (Porter, 2.1) ont des équipes entières pour cela. & \textbf{\ensuremath{-} moyen} \\
+\end{longtable}
+\endgroup
 
-\section{À compléter par l'équipe}
-{\begin{itemize}[leftmargin=*, itemsep=3pt, topsep=4pt]
-  \item \textbf{Les rôles et le temps :} qui prend quel chantier, et combien d'heures par semaine chacun peut donner ?
-  \item \textbf{Les compétences :} qu'est-ce que chacun sait déjà faire (analyse de textes, sites web, serveurs…) ?
-  \item \textbf{Les points « à confirmer » :} l'état de l'outil (rien n'est encore construit ?), les formats des documents, et la machine pour une démo.
-  \item \textbf{La relève :} quels élèves, ou quel club, pourraient reprendre l'outil ? Quel responsable côté école ? À demander à la direction.
-\end{itemize}}
+\Needspace*{15\baselineskip}
+\hypertarget{la-fonction-technique-loutil}{%
+\subsection{2.4 La fonction technique : l'outil}\label{la-fonction-technique-loutil}}
 
-\Needspace{5cm}
-\section*{À retenir}
-\begin{tcolorbox}[encadre]
-{\begin{itemize}[leftmargin=*, itemsep=3pt, topsep=4pt]
-  \item Le diagnostic interne regarde \textbf{dedans} : l'idée et l'équipe, fonction par fonction. Il donne les \textbf{forces} et les \textbf{faiblesses} du SWOT.
-  \item Research Studio est \textbf{solide sur l'idée} : contenus de l'\mbox{ESSAI} reliés, source exacte, LLM local, mémoire durable. C'est la niche protégée de Porter.
-  \item Il est \textbf{fragile sur les moyens} : pas de budget ni de serveur, peu de temps, et personne pour prendre la suite après 2028.
-  \item \textbf{Prochaine étape :} la matrice SWOT (étape 3), qui réunit le PESTEL, Porter et ce diagnostic.
-\end{itemize}}
-\end{tcolorbox}
+\emph{Le cours : la production. Ici : ce que l'outil fait (les choix de l'équipe, réunion de novembre 2026), et ce qu'il faut pour le construire.}
 
-\section*{Sources}
-{\small\begin{itemize}[leftmargin=*, itemsep=3pt, topsep=4pt]
-  \item Cours de Management des organisations : chapitre 3 (le diagnostic interne, la méthode type) et chapitre 4 (les fonctions de l'entreprise).
-  \item \mbox{ESSAI}, \emph{Cahier des charges — Projet Management des organisations}, 2026.
-  \item Équipe \mbox{ESSAI} Learning : décisions de la réunion de novembre 2026, et première fiche SWOT de Research Studio (novembre 2026).
-  \item \mbox{ESSAI} Learning — 03. Analyse PESTEL de \mbox{ESSAI} Research Studio, 18/11/2026 : les chiffres et les faits extérieurs cités ici y sont sourcés.
-  \item \mbox{ESSAI} Learning — 04. Analyse des 5 forces de Porter de \mbox{ESSAI} Research Studio, 19/11/2026 : idem.
-\end{itemize}}
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4200}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1200}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Constat}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Avantage ou désavantage}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{+ / \ensuremath{-}}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Trois couches reliées par un graphe.} D'une notion du cours au chapitre de livre qui l'approfondit, aux PFE qui l'ont appliquée et aux articles récents. & Aucun concurrent ne fait ces liens pour l'ESSAI : Gemini Notebook ne connaît que les documents que l'élève lui donne (Porter, 2.1). C'est le cœur de notre différence. & \textbf{+ fort} \\
+\textbf{La source exacte à chaque réponse.} Le RAG (l'IA cherche d'abord dans nos documents, puis répond) montre le passage à lire : module, chapitre, page ou article. & Un vrai avantage face à ChatGPT et à YouTube, et ce que demande la charte de l'UVT (PESTEL). Mais Gemini Notebook cite aussi ses sources : seule, la citation ne suffit pas. C'est la citation \textbf{des contenus de l'ESSAI} qui fait la différence. & \textbf{+ fort} \\
+\textbf{Un LLM local.} Le modèle tourne à l'école, sans service extérieur. & Les données restent à l'école, comme le veulent l'État et la charte de l'UVT (PESTEL). Avec Gemini Notebook, au contraire, les documents partent chez Google (Porter, 2.1) : un argument pour la direction et les enseignants. & \textbf{+ fort} \\
+\textbf{Deux services en plus.} Un pont vers les alumni (le profil LinkedIn et l'email d'un diplômé expert du domaine qui a accepté d'être contacté) et une aide aux enseignants (mettre à jour un cours, lancer une recherche, explorer un autre domaine). & Personne d'autre ne les offre à l'ESSAI. Le second aide à convaincre les enseignants, qui sont aussi nos fournisseurs (Porter, 2.4). & \textbf{+ moyen} \\
+\textbf{Les données personnelles prévues dès le départ.} L'accord des alumni avant d'afficher leurs contacts ; deux accords séparés pour les utilisateurs : le stockage à l'école (obligatoire) et l'amélioration du modèle (au choix). & Le projet suit la loi dès sa conception (PESTEL) : de quoi rassurer la direction. & \textbf{+ moyen} \\
+\textbf{Un outil complexe.} Un graphe, un RAG et un LLM à faire marcher ensemble, et rien n'est encore construit \emph{(à confirmer)}. & Beaucoup de travail avant la première réponse utile, alors que ChatGPT répond déjà en un clic. & \textbf{\ensuremath{-} fort} \\
+\textbf{Un serveur à trouver.} Le LLM local demande un serveur avec une carte graphique, et le projet n'en a pas. & Sans serveur, pas d'outil pour toute l'école, et le matériel coûte de plus en plus cher (PESTEL). Pour une démo, en revanche, un PC avec une carte graphique courante peut suffire (PESTEL). & \textbf{\ensuremath{-} fort} \\
+\end{longtable}
+\endgroup
+
+\Needspace*{15\baselineskip}
+\hypertarget{la-fonction-commerciale-et-marketing-faire-adopter-loutil}{%
+\subsection{2.5 La fonction commerciale et marketing : faire adopter l'outil}\label{la-fonction-commerciale-et-marketing-faire-adopter-loutil}}
+
+\emph{Le cours : achats, ventes, service après-vente, suivi de la concurrence et fidélisation. Research Studio est gratuit : « vendre », c'est le faire adopter, et « fidéliser », c'est faire revenir les élèves. Le suivi de la concurrence est déjà fait dans Porter.}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4200}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1200}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Constat}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Avantage ou désavantage}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{+ / \ensuremath{-}}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Une équipe qui fait partie de ses clients.} Les quatre membres sont des élèves de l'ESSAI : ils vivent eux-mêmes le besoin. & Nous savons ce que cherchent les élèves, et nous pouvons tester l'outil avec eux chaque jour. Aucun géant ne le fait pour l'ESSAI. & \textbf{+ moyen} \\
+\textbf{Des canaux directs et gratuits.} Les groupes de promo et les délégués de chaque groupe. & Faire connaître l'outil ne coûte rien : un lien dans les groupes suffit. Mais ce sont aussi les canaux des substituts (Porter, 2.2) : l'outil devra y être plus rapide qu'une recherche dans le groupe. & \textbf{+ moyen} \\
+\textbf{Un outil encore inconnu.} Pas de plan de lancement, ni de moyen de recueillir les avis et de répondre aux problèmes des utilisateurs (le « service après-vente »). & Face à des habitudes installées (ChatGPT, YouTube, groupes de promo), un bon outil peut rester ignoré. Le moment du lancement compte : avant les examens, par exemple. & \textbf{\ensuremath{-} moyen} \\
+\end{longtable}
+\endgroup
+
+\Needspace*{15\baselineskip}
+\hypertarget{la-fonction-logistique-les-documents}{%
+\subsection{2.6 La fonction logistique : les documents}\label{la-fonction-logistique-les-documents}}
+
+\emph{Le cours : la gestion des stocks. Pour Research Studio, le « stock », ce sont les documents. Les accords pour les utiliser sont dans Porter (les fournisseurs, 2.4).}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4200}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1200}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Constat}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Avantage ou désavantage}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{+ / \ensuremath{-}}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Une mémoire durable de l'école.} Cours, TD corrigés, PFE et PFA restent accessibles d'une promotion à l'autre, au lieu de se perdre. & Ce que les groupes de promo ne font pas : les documents y sont éparpillés, et presque rien n'est gardé d'une promotion à l'autre (Porter, 2.2). & \textbf{+ fort} \\
+\textbf{Un stock à réunir.} Les documents sont éparpillés, dans des formats variés : PDF, diapositives, photos, scans \emph{(à confirmer)}. & Avant la première réponse, il faut les réunir, les trier et les préparer. Une photo floue ou un scan mal lu donne une mauvaise réponse. & \textbf{\ensuremath{-} moyen} \\
+\textbf{Une mise à jour exigeante.} À chaque période, de nouveaux cours, PFE et articles à intégrer. & Un travail continu : sans lui, l'outil prend du retard, et les élèves retournent aux groupes de promo. & \textbf{\ensuremath{-} fort} \\
+\end{longtable}
+\endgroup
+
+\Needspace*{15\baselineskip}
+\hypertarget{la-rd-amuxe9liorer-loutil-et-prouver-sa-qualituxe9}{%
+\subsection{2.7 La R\&D : améliorer l'outil et prouver sa qualité}\label{la-rd-amuxe9liorer-loutil-et-prouver-sa-qualituxe9}}
+
+\emph{Le cours : la recherche et développement. Ici : améliorer l'outil, et prouver qu'il répond juste.}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.4200}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1200}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Constat}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Avantage ou désavantage}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{+ / \ensuremath{-}}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Savoir mesurer la qualité.} Des élèves en statistique savent construire un échantillon de questions, mesurer un taux d'erreur et comparer deux versions de l'outil. & Nous pouvons \textbf{prouver} la qualité avec des chiffres : taux de bonnes réponses, taux de sources justes. C'est la réponse au risque d'erreur (PESTEL), et un argument pour la direction et les enseignants. & \textbf{+ moyen} \\
+\textbf{Un graphe qui doit faire ses preuves.} Relier chaque notion à ses chapitres, à ses PFE et à ses articles demande beaucoup de travail. & On ne sait pas encore si le graphe donnera de meilleures réponses qu'un RAG simple : il faudra le tester tôt, sur un seul module. & \textbf{\ensuremath{-} moyen} \\
+\end{longtable}
+\endgroup
+
+\Needspace*{9\baselineskip}
+\hypertarget{bilan-la-solidituxe9-de-chaque-fonction}{%
+\section{3. Bilan : la solidité de chaque fonction}\label{bilan-la-solidituxe9-de-chaque-fonction}}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2400}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.1400}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.6200}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Fonction}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Bilan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{En une phrase}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Administrative & \textbf{Fragile} & Un cadre et une méthode, mais un périmètre large et pas de relève. \\
+Financière et comptable & \textbf{Fragile} & Des coûts légers, mais aucun budget pour le serveur. \\
+Ressources humaines & \textbf{Fragile} & Les bonnes bases, mais peu de temps et des compétences à acquérir. \\
+Technique & \textbf{Solide} & Une conception unique, mais complexe à construire, et sans serveur. \\
+Commerciale et marketing & \textbf{Moyenne} & Proches des élèves, mais un outil encore inconnu. \\
+Logistique & \textbf{Moyenne} & Une mémoire durable, mais beaucoup de travail sur les documents. \\
+R\&D & \textbf{Moyenne} & Nous savons mesurer la qualité ; le graphe doit encore faire ses preuves. \\
+\end{longtable}
+\endgroup
+
+\textbf{Ce que le diagnostic interne nous apprend :} Research Studio est \textbf{solide sur l'idée} et \textbf{fragile sur les moyens}. Ses forces (les contenus de l'ESSAI reliés, la source exacte, le LLM local, la mémoire durable) sont justement ce que les géants n'ont pas : elles correspondent à la niche trouvée par Porter. Ses faiblesses viennent surtout de l'argent, du temps et de la relève. Piste pour la stratégie et les plans (étapes 6 et 7 de la méthode) : commencer petit, par un pilote sur un ou deux modules, et préparer la relève dès le départ.
+
+\Needspace*{9\baselineskip}
+\hypertarget{synthuxe8se-pour-le-swot}{%
+\section{4. Synthèse pour le SWOT}\label{synthuxe8se-pour-le-swot}}
+
+\textbf{Forces}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Un \textbf{graphe qui relie les contenus de l'ESSAI} (cours, livres, PFE, articles), avec la \textbf{source exacte} à chaque réponse. (\emph{fort})
+\item
+  Un \textbf{LLM local} : les données restent à l'école, et les données personnelles sont prévues dès le départ. (\emph{fort})
+\item
+  Une \textbf{mémoire durable} : les documents ne se perdent plus d'une promotion à l'autre. (\emph{fort})
+\item
+  \textbf{Deux services que personne n'offre à l'ESSAI} : le pont vers les alumni et l'aide aux enseignants. (\emph{moyen})
+\item
+  Une \textbf{équipe d'élèves en statistique}, proche des utilisateurs (elle les joint sans frais) et capable de mesurer la qualité des réponses. (\emph{moyen})
+\item
+  Un \textbf{coût de fonctionnement faible}, sans abonnement. (\emph{moyen})
+\end{enumerate}
+
+\textbf{Faiblesses}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Une \textbf{équipe de passage} : sans relève, l'outil s'arrêtera après notre départ, en 2028. (\emph{fort})
+\item
+  \textbf{Aucun budget}, et un serveur avec carte graphique à trouver. (\emph{fort})
+\item
+  Un \textbf{outil complexe}, encore à construire et à tester, par une équipe qui a \textbf{peu de temps}. (\emph{fort})
+\item
+  Une \textbf{mise à jour exigeante}, après un gros travail pour réunir et préparer les documents. (\emph{fort})
+\item
+  Un \textbf{périmètre large}, avec des compétences encore à acquérir. (\emph{moyen})
+\end{enumerate}
+
+\Needspace*{9\baselineskip}
+\hypertarget{uxe0-compluxe9ter-par-luxe9quipe}{%
+\section{5. À compléter par l'équipe}\label{uxe0-compluxe9ter-par-luxe9quipe}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Les rôles et le temps :} qui prend quel chantier, et combien d'heures par semaine chacun peut donner ?
+\item
+  \textbf{Les compétences :} qu'est-ce que chacun sait déjà faire (analyse de textes, sites web, serveurs\ldots) ?
+\item
+  \textbf{Les points « à confirmer » :} l'état de l'outil (rien n'est encore construit ?), les formats des documents, et la machine pour une démo.
+\item
+  \textbf{La relève :} quels élèves, ou quel club, pourraient reprendre l'outil ? Quel responsable côté école ? À demander à la direction.
+\end{itemize}
+
+{\sloppy
+\Needspace*{9\baselineskip}
+\hypertarget{sources}{%
+\section{Sources}\label{sources}}
+
+\begin{itemize}
+\tightlist
+\item
+  Cours de Management des organisations : chapitre 3 (le diagnostic interne, la méthode type) et chapitre 4 (les fonctions de l'entreprise).
+\item
+  ESSAI, \emph{Cahier des charges --- Projet Management des organisations}, 2026.
+\item
+  Équipe ESSAI Learning : décisions de la réunion de novembre 2026, et première fiche SWOT de Research Studio (novembre 2026).
+\item
+  ESSAI Learning --- 03. Analyse PESTEL de ESSAI Research Studio, 18/11/2026 : les chiffres et les faits extérieurs cités ici y sont sourcés.
+\item
+  ESSAI Learning --- 04. Analyse des 5 forces de Porter de ESSAI Research Studio, 19/11/2026 : idem.
+\end{itemize}
+
+}
+\begin{enonce}{À retenir}
+\begin{itemize}
+\tightlist
+\item
+  Le diagnostic interne regarde \textbf{dedans} : l'idée et l'équipe, fonction par fonction. Il donne les \textbf{forces} et les \textbf{faiblesses} du SWOT.
+\item
+  Research Studio est \textbf{solide sur l'idée} : contenus de l'ESSAI reliés, source exacte, LLM local, mémoire durable. C'est la niche protégée de Porter.
+\item
+  Il est \textbf{fragile sur les moyens} : pas de budget ni de serveur, peu de temps, et personne pour prendre la suite après 2028.
+\item
+  \textbf{Prochaine étape :} la matrice SWOT (étape 3), qui réunit le PESTEL, Porter et ce diagnostic.
+\end{itemize}
+\end{enonce}
 
 \end{document}

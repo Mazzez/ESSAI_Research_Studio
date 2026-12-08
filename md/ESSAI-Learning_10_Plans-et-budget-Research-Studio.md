@@ -13,8 +13,8 @@ Le chapitre 3 résume la planification en trois questions. Voici les réponses d
 | Question | Réponse |
 | --- | --- |
 | **Quoi ?** | Un plan stratégique jusqu’en juin 2028, quatre plans tactiques (un par fonction) et un plan opérationnel pour chacun des dix-sept objectifs opérationnels du 08. |
-| **Quand ?** | De janvier 2027 (premiers accords des enseignants) à juin 2028 (passation à la relève), avec trois moments de décision : le financement du serveur (janvier à avril 2027), le bilan du pilote (début juillet 2027) et la relève (octobre 2027). |
-| **Combien ?** | Une seule dépense : **9 000 DT** pour acheter le serveur avec carte graphique (faiblesse Fa2 : aucun budget, et un serveur à trouver), en mai 2027, financés par l’ASIA (Association de la Statistique et de l’Intelligence Artificielle), l’association de l’école. Le matériel et la solution restent la propriété de l’ESSAI. Les activités ne coûtent que du temps : les élèves de l’équipe et de la relève sont des volontaires. |
+| **Quand ?** | De janvier 2027 (premiers accords des enseignants) à juin 2028 (passation à la relève), avec trois moments de décision : le serveur et son financement (janvier à avril 2027), le bilan du pilote (début juillet 2027) et la relève (octobre 2027). |
+| **Combien ?** | Une seule dépense, en mai 2027 : l’achat du serveur avec carte graphique (faiblesse Fa2 : aucun budget, et un serveur à trouver). L’équipe propose l’option A, à **9 000 DT** ; la direction de l’ESSAI choisira entre l’option A et l’option B, à **31 913 DT**. Le financement n’est pas encore accordé : l’équipe propose l’ASIA (Association de la Statistique et de l’Intelligence Artificielle), l’association de l’école, et la direction choisira entre l’ASIA et l’Université de Carthage. Le matériel et la solution restent la propriété de l’ESSAI. Les activités ne coûtent que du temps : les élèves de l’équipe et de la relève sont des volontaires. |
 
 ## Des objectifs aux plans
 
@@ -63,13 +63,13 @@ Le cours décrit le manager qui utilise quatre ressources : humaines, matériell
 - **Humaines** : les quatre membres de l’équipe, la relève (2 à 4 élèves), les enseignants des 10 modules, le service informatique et 20 élèves testeurs.
 - **Matérielles** : les PC de l’équipe pour construire l’outil, avec des documents publics seulement, puis, dès mai 2027, un serveur avec carte graphique, un onduleur et un disque de sauvegarde, installés à l’ESSAI.
 - **Informationnelles** : les cours et TD corrigés autorisés, les livres et PFE de la bibliothèque, les articles en accès libre, les modèles d’IA ouverts et les accords écrits.
-- **Financières** : le budget de la partie 5. L’argent, apporté par l’ASIA, sert seulement à acheter le serveur.
+- **Financières** : le budget de la partie 5, pour le seul achat du serveur. Le financeur reste à choisir par la direction : l’ASIA, proposée par l’équipe, ou l’Université de Carthage.
 
 ### 1.4 Trois moments de décision
 
 Le cours prévient qu’un plan peut devenir rigide. Trois moments servent donc à décider, chiffres à l’appui, de continuer ou d’ajuster.
 
-1. **Janvier à avril 2027 · Le financement du serveur.** La direction reçoit le dossier d’hébergement (OP1.2.3), et l’ASIA la demande de financement. Leurs réponses, attendues avant le 30 avril, fixent l’achat de mai ou la solution de repli (partie 5.4).
+1. **Janvier à avril 2027 · Le serveur et son financement.** La direction reçoit le dossier d’hébergement (OP1.2.3), puis choisit l’option de serveur (A, proposée par l’équipe, ou B) et le financeur (l’ASIA, proposée par l’équipe, ou l’Université de Carthage). La réponse du financeur, attendue avant le 30 avril, fixe l’achat de mai ou la solution de repli (partie 5.4).
 2. **Début juillet 2027 · Le bilan du pilote.** Le premier score (OT2.1), le test avec et sans notre prompt (OP2.1.3) et l’avis des 20 élèves (OT2.3) montrent ce qu’il faut corriger avant de passer à six modules.
 3. **Fin octobre 2027 · La relève.** Le nombre de volontaires confirmés (au moins deux, OP3.1.1) fixe les groupes de la formation de décembre.
 
@@ -86,7 +86,7 @@ Le diagnostic interne (05) a décrit les fonctions de Research Studio, et le 08 
 | **Qualité** (Qual.) | R&D, et commerciale : faire adopter l’outil | OT2.1 (première mesure du pilote et test avec et sans notre prompt), OT2.2 (qualité à chaque version) et OT2.3 (essai du pilote par des élèves) | … |
 | **Relève** (Rel.) | Ressources humaines | OT3.1 (former la relève), OT3.2 (vérifier son autonomie) et la passation | … |
 
-La **coordination** (la fonction administrative du 05 : suivi du plan et du budget, échanges avec la direction et l’ASIA) revient à l’un des quatre, choisi en équipe.
+La **coordination** (la fonction administrative du 05 : suivi du plan et du budget, échanges avec la direction et le financeur) revient à l’un des quatre, choisi en équipe.
 
 ### 2.1 Plan documentation · OS1 (réunir et relier)
 
@@ -128,7 +128,7 @@ Les échéances et les preuves sont celles du 08. Les tableaux ajoutent qui agit
 | --- | --- | --- | --- | --- |
 | **OP1.1.1** · Dossiers des deux modules pilotes | 11–29 janv. 2027 | Doc., avec les deux enseignants | Modules choisis en équipe avant le 11 janvier. À l’ESSAI, en rendez-vous : présenter l’outil en cinq minutes, faire signer la fiche d’accord (module, supports autorisés, droit de les joindre à une IA, date), lister les cours et TD corrigés autorisés. | 0 DT |
 | **OP1.1.2** · Supports consultables et six renvois | 17–28 mai 2027 | Doc. et Tech. | Charger les supports sur le serveur de l’ESSAI. À la bibliothèque, trouver un livre et un PFE par module ; en ligne, un article en accès libre. Noter chaque référence et le passage utile. | 0 DT |
-| **OP1.2.3** · Dossier d’hébergement | 5–16 avr. 2027 | Tech. et coordination, avec le service informatique | Trois pages : le coût (partie 5), la sécurité (accès réservé, sauvegardes, onduleur) et les accords (enseignants, données personnelles, déclaration à l’INPDP). Présentation à la direction et compte rendu daté. Le même dossier sert à demander le financement à l’ASIA, avec une réponse souhaitée avant le 30 avril. | Serveur (partie 5), acheté en mai 2027 |
+| **OP1.2.3** · Dossier d’hébergement | 5–16 avr. 2027 | Tech. et coordination, avec le service informatique | Trois pages : le coût des options A et B (partie 5), la sécurité (accès réservé, sauvegardes, onduleur) et les accords (enseignants, données personnelles, déclaration à l’INPDP). Présentation à la direction et compte rendu daté. Le même dossier sert à demander le financement au financeur choisi par la direction (l’ASIA, proposée par l’équipe, ou l’Université de Carthage), avec une réponse souhaitée avant le 30 avril. | Serveur (partie 5), acheté en mai 2027 |
 | **OP1.2.1** · Quatre modules de plus | 1er–26 nov. 2027 | Doc. | Même méthode que pour le pilote : accords, supports autorisés et au moins douze renvois. | 0 DT |
 | **OP1.2.2** · Une recherche par module sur le serveur | 17–28 janv. 2028 | Tech., avec le service informatique | Sur le serveur de l’ESSAI, six recherches, une par module. Noter le module, la question et le passage retrouvé. | 0 DT |
 
@@ -165,7 +165,7 @@ Les échéances et les preuves sont celles du 08. Les tableaux ajoutent qui agit
 | Déc. 2026 | Choix des deux modules pilotes | | | |
 | Janv. 2027 | OP1.1.1 : dossiers des deux modules pilotes | | | |
 | Févr.–mars 2027 | | | | Première version de l’outil sur les PC de l’équipe, avec des documents publics (jusqu’en avril) |
-| Avr. 2027 | | OP2.1.1 : vingt questions vérifiées | | OP1.2.3 : dossier d’hébergement ; réponses de la direction et de l’ASIA souhaitées avant le 30 avril |
+| Avr. 2027 | | OP2.1.1 : vingt questions vérifiées | | OP1.2.3 : dossier d’hébergement ; choix de la direction (option et financeur) et réponse du financeur souhaités avant le 30 avril |
 | Mai 2027 | OP1.1.2 : supports consultables et six renvois | OP2.3.1 : vingt élèves volontaires | | Commande du serveur (3 au 7 mai) et installation (10 au 14 mai) |
 | Juin–juil. 2027 | **2 modules** | OP2.1.2 (premier test), OP2.1.3 (test avec et sans notre prompt) et OP2.3.2 (essai par les vingt élèves), après les examens (21 juin au 2 juillet) : **bilan du pilote** | | |
 | Sept.–oct. 2027 | | OP2.2.1 : test de chaque version | OP3.1.1 : volontaires confirmés | |
@@ -187,11 +187,11 @@ Le budget est le plan opérationnel chiffré. Il ne compte qu’une dépense : l
 
 ### 5.1 Quel serveur choisir ?
 
-Le LLM local, le modèle d’IA qui cherche dans les documents, prépare les prompts et répond en local, tourne sur une carte graphique. D’après le PESTEL (03), un modèle de 4 à 14 milliards de paramètres tourne sur une carte graphique courante. Une carte de 16 Go de mémoire suffit donc, en principe, pour dix modules et pour les tests de 2028 ; le pilote dira quelle taille de modèle donne de bonnes réponses.
+Le LLM local, le modèle d’IA qui cherche dans les documents, prépare les prompts et répond en local, tourne sur une carte graphique. D’après le PESTEL (03), un modèle de 4 à 14 milliards de paramètres tourne sur une carte graphique courante. Une carte de 16 Go de mémoire suffit donc, en principe, pour dix modules et pour les tests de 2028 ; le pilote dira quelle taille de modèle donne de bonnes réponses. L’équipe propose donc l’option A ; la direction de l’ESSAI choisira entre les options A et B.
 
-**Pour combien de personnes ?** Research Studio doit servir environ **180 comptes** : environ 160 élèves ingénieurs (55 par niveau, en 1A, 2A et 3A) et environ 20 enseignants. Chacun se connecte avec son mail institutionnel (@essai.ucar.tn). Le nombre de comptes pèse peu sur le stockage : l’historique et les accords de 180 personnes prennent peu de place. Le SSD de 2 To garde surtout les documents des dix modules, l’index qui sert à retrouver les passages et les modèles d’IA à essayer. Ce qui compte, c’est le nombre de questions posées **en même temps**. Hypothèse à vérifier : aux heures chargées (avant les examens ou les rendus de PFE), une dizaine de personnes attendent une réponse au même moment. Une carte de 16 Go peut traiter plusieurs questions à la fois, surtout avec un modèle de 7 à 8 milliards de paramètres ; avec un modèle de 14 milliards, elle en traite moins et les réponses ralentissent. Le serveur sert dès le pilote : le choix entre A et B se fait donc avant l’achat, en avril 2027. L’essai des vingt élèves en salle (OP2.3.2) mesurera le temps de réponse sur ce serveur. S’il est trop long, l’équipe choisira un modèle plus petit.
+**Pour combien de personnes ?** Research Studio doit servir environ **180 comptes** : environ 160 élèves ingénieurs (55 par niveau, en 1A, 2A et 3A) et environ 20 enseignants. Chacun se connecte avec son mail institutionnel (@essai.ucar.tn). Le nombre de comptes pèse peu sur le stockage : l’historique et les accords de 180 personnes prennent peu de place. Le SSD de 2 To garde surtout les documents des dix modules, l’index qui sert à retrouver les passages et les modèles d’IA à essayer. Ce qui compte, c’est le nombre de questions posées **en même temps**. Hypothèse à vérifier : aux heures chargées (avant les examens ou les rendus de PFE), une dizaine de personnes attendent une réponse au même moment. Une carte de 16 Go peut traiter plusieurs questions à la fois, surtout avec un modèle de 7 à 8 milliards de paramètres ; avec un modèle de 14 milliards, elle en traite moins et les réponses ralentissent. Le serveur sert dès le pilote : la direction choisit donc entre A et B avant l’achat, en avril 2027. L’essai des vingt élèves en salle (OP2.3.2) mesurera le temps de réponse sur ce serveur. S’il est trop long, l’équipe choisira un modèle plus petit.
 
-| | **A · PC complet avec carte 16 Go** (recommandée) | **B · PC avec carte 32 Go** |
+| | **A · PC complet avec carte 16 Go** (proposée par l’équipe) | **B · PC avec carte 32 Go** |
 | --- | --- | --- |
 | Carte graphique | RTX 5060 Ti, 16 Go de mémoire | RTX 5090, 32 Go de mémoire |
 | Processeur | AMD Ryzen 7 5800X, 8 cœurs (unités de calcul) : il ne freine pas la carte | AMD Ryzen 7 9700X, 8 cœurs, sur une carte mère X870 avec un port PCIe 5.0 x16, la prise la plus rapide pour la carte |
@@ -204,7 +204,9 @@ Le LLM local, le modèle d’IA qui cherche dans les documents, prépare les pro
 
 Dans un serveur d’IA, c’est la carte graphique qui fait tourner le modèle. Le processeur prépare surtout les documents et les recherches : 8 cœurs suffisent. Le même PC avec un processeur plus récent (Ryzen 7 9700X) et de la mémoire DDR5 coûte 9 259 DT, soit 3 260 DT de plus pour un gain faible sur nos tâches.
 
-### 5.2 Le budget d’achat · option A
+### 5.2 Les budgets d’achat · options A et B
+
+L’option A, proposée par l’équipe :
 
 | Poste | Détail | Montant |
 | --- | --- | --- |
@@ -214,7 +216,19 @@ Dans un serveur d’IA, c’est la carte graphique qui fait tourner le modèle. 
 | Disque de sauvegarde | Un disque dur externe de 2 To, pour garder une copie des documents hors du serveur | 409 DT |
 | **Sous-total** | | **7 826 DT** |
 | Imprévus (15 %) | Le matériel d’IA devient plus cher (menace M5), et l’achat aura lieu en mai 2027, cinq mois après le relevé des prix | 1 174 DT |
-| **Total d’achat** | | **9 000 DT** |
+| **Total d’achat** | Achat en mai 2027 ; financeur choisi par la direction | **9 000 DT** |
+
+L’option B, pour comparer :
+
+| Poste | Détail | Montant |
+| --- | --- | --- |
+| Carte graphique | RTX 5090, 32 Go de mémoire | 18 599 DT |
+| Autres pièces | Ryzen 7 9700X, carte mère X870, 64 Go de mémoire vive DDR5, SSD de 2 To, alimentation de 1 000 W, boîtier et ventirad | 8 253 DT |
+| Onduleur | 1 500 VA, comme pour l’option A ; à vérifier, car ce serveur consomme plus | 489 DT |
+| Disque de sauvegarde | Un disque dur externe de 2 To, comme pour l’option A | 409 DT |
+| **Sous-total** | | **27 750 DT** |
+| Imprévus (15 %) | Le matériel d’IA devient plus cher (menace M5), et l’achat aura lieu en mai 2027, cinq mois après le relevé des prix | 4 163 DT |
+| **Total d’achat** | Achat en mai 2027 ; financeur choisi par la direction | **31 913 DT** |
 
 ### 5.3 Ce que le budget ne compte pas
 
@@ -226,11 +240,11 @@ Dans un serveur d’IA, c’est la carte graphique qui fait tourner le modèle. 
 
 ### 5.4 Le budget total et son financement
 
-Le budget total du plan est donc de **9 000 DT** : l’achat du serveur, en mai 2027. Financement proposé : l’**ASIA** (Association de la Statistique et de l’Intelligence Artificielle), l’association de l’école, paie cet achat, à partir du dossier d’hébergement d’avril 2027 (OP1.2.3). La propriété du matériel (serveur, onduleur, disque) et de la solution reste réservée à l’ESSAI : l’association finance, mais ne possède ni le matériel ni Research Studio.
+Le budget total du plan est donc l’achat du serveur, en mai 2027 : **9 000 DT** avec l’option A, proposée par l’équipe, ou **31 913 DT** avec l’option B ; la direction de l’ESSAI choisit. Le financement n’est pas encore accordé : l’équipe propose l’**ASIA** (Association de la Statistique et de l’Intelligence Artificielle), l’association de l’école, et la direction choisira entre l’ASIA et l’Université de Carthage, par qui passent déjà les changements de matériel. La demande part du dossier d’hébergement d’avril 2027 (OP1.2.3). Dans les deux cas, la propriété du matériel (serveur, onduleur, disque) et de la solution reste réservée à l’ESSAI : le financeur ne possède ni le matériel ni Research Studio.
 
-**Ce que cela représente par compte.** Si l’on répartit l’achat sur quatre ans (hypothèse), il coûte 9 000 ÷ 4 = 2 250 DT par an. Pour environ 180 comptes (160 élèves et 20 enseignants), cela fait environ **12,5 DT par compte et par an**, soit à peu près **1 DT par mois**. Un abonnement ChatGPT Plus coûte 20 $ par mois (environ 59 DT) à un seul élève (PESTEL). Ce n’est qu’un ordre de grandeur : Research Studio ne remplace pas ChatGPT, il lui apporte le contexte de l’ESSAI, que ChatGPT ne connaît pas. Cet ordre de grandeur montre pourtant que la solution est efficiente : elle atteint l’objectif à faible coût.
+**Ce que cela représente par compte.** Si l’on répartit l’achat sur quatre ans (hypothèse), l’option A coûte 9 000 ÷ 4 = 2 250 DT par an. Pour environ 180 comptes (160 élèves et 20 enseignants), cela fait environ **12,5 DT par compte et par an**, soit à peu près **1 DT par mois**. Avec l’option B, le même calcul donne environ **44 DT par compte et par an**, soit moins de 4 DT par mois. Un abonnement ChatGPT Plus coûte 20 $ par mois (environ 59 DT) à un seul élève (PESTEL). Ce n’est qu’un ordre de grandeur : Research Studio ne remplace pas ChatGPT, il lui apporte le contexte de l’ESSAI, que ChatGPT ne connaît pas. Cet ordre de grandeur montre pourtant que la solution est efficiente : elle atteint l’objectif à faible coût.
 
-**Si l’ASIA ne peut pas financer l’option A**, l’équipe demande d’abord l’appui de l’Université de Carthage, par qui passent déjà les changements de matériel. Plus tard, l’Université de Carthage pourrait reprendre le concept dans ses autres écoles, chacune avec son propre serveur local et ses propres données (Porter, 2.3). L’équipe cherche ensuite un soutien extérieur : un don de matériel d’une entreprise qui recrute des diplômés de l’ESSAI.
+**Si le financeur choisi refuse**, l’équipe proposera de solliciter l’autre. Plus tard, l’Université de Carthage pourrait reprendre le concept dans ses autres écoles, chacune avec son propre serveur local et ses propres données (Porter, 2.3). L’équipe cherche ensuite un soutien extérieur : un don de matériel d’une entreprise qui recrute des diplômés de l’ESSAI.
 
 *Repères — Document 03 (modèles ouverts, prix de ChatGPT Plus, matériel plus cher, INPDP). Document 04 (la direction décide seule ; l’Université de Carthage). Documents 05 et 06 (Fa2 : aucun budget ; Fa3 : peu de temps ; M5 : matériel d’IA plus cher). Prix : liste en fin de document.*
 
@@ -240,6 +254,7 @@ Le cours cite deux limites de la planification : la rigidité et l’incertitude
 
 | Signal d’alerte | Contrôle | Réponse prévue |
 | --- | --- | --- |
+| Le financeur choisi par la direction refuse | 30 avril 2027 | Proposer de solliciter l’autre financeur (ASIA ou Université de Carthage), puis un don de matériel. |
 | Un enseignant refuse son accord | À chaque demande | Choisir un autre module utile aux PFE, pour garder le même nombre de modules. |
 | Un pilote décevant : score loin des 85 % visés en février 2028, moins de 15 sur 20 au test avec et sans notre prompt, ou avis négatif des élèves | 2 juillet 2027 | Classer les erreurs (document manquant, mauvais passage, réponse fausse) et les corriger avant les quatre modules de novembre. Si le prompt n’aide pas assez, revoir avec les enseignants ce qu’il apporte (niveau, notions, méthode). |
 | Moins de 34 sur 40 en février 2028 | 18 février 2028 | La relève corrige les causes avant le test de mai, avec l’aide de l’équipe à distance. |
@@ -250,7 +265,7 @@ Ce document traduit les objectifs du 08 en plans et en budget (étape 7 de la m�
 
 Le serveur est installé à l’ESSAI en mai 2027, puis le pilote est testé après les examens, fin juin 2027, y compris le test « avec et sans notre prompt ». La relève est formée en décembre 2027 et travaille seule dès février 2028, quand l’équipe part en PFE, jusqu’à la passation de juin 2028.
 
-Le budget ne compte qu’une dépense : 9 000 DT, financés par l’ASIA, soit environ 12,5 DT par compte et par an. Le matériel, la solution et les données restent à l’ESSAI, pour ses seuls élèves et enseignants. Trois moments de décision et trois points de contrôle permettent d’ajuster le plan sans changer ses objectifs.
+Le budget ne compte qu’une dépense, le serveur : 9 000 DT pour l’option A, proposée par l’équipe (environ 12,5 DT par compte et par an), ou 31 913 DT pour l’option B ; la direction choisit l’option et le financeur. Le matériel, la solution et les données restent à l’ESSAI, pour ses seuls élèves et enseignants. Trois moments de décision et trois points de contrôle permettent d’ajuster le plan sans changer ses objectifs.
 
 ## Sources
 

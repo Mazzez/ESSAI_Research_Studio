@@ -1,0 +1,18 @@
+\begin{tikzpicture}[
+  boite/.style={draw=black, line width=0.8pt, rounded corners=4pt, minimum width=4.3cm,
+                minimum height=1.05cm, fill=white},
+  pastille/.style={fill=black, text=white, font=\bfseries, minimum size=6.2mm, inner sep=0pt,
+                   rounded corners=1.5pt},
+  nom/.style={anchor=west, font=\bfseries},
+  fleche/.style={-{Stealth[length=3.2mm, width=2.6mm]}, line width=1.1pt, shorten <=2pt, shorten >=3pt}]
+  \node[circle, fill=black, text=white, minimum size=3.1cm, align=center, inner sep=0pt] (C) at (0,0)
+    {{\Large\bfseries PESTEL}\\[1mm]{\footnotesize Research Studio}};
+  \foreach \id/\lettre/\x/\y/\texte in {P/P/-5.2/1.35/Politique, E1/E/0/2.75/Économique,
+      S/S/5.2/1.35/Socioculturel, T/T/-5.2/-1.35/Technologique, E2/E/0/-2.75/Écologique,
+      L/L/5.2/-1.35/Légal} {
+    \node[boite] (\id) at (\x,\y) {};
+    \node[pastille] at ([xshift=6.5mm]\id.west) {\lettre};
+    \node[nom] at ([xshift=11.5mm]\id.west) {\texte};
+    \draw[fleche] (\id) -- (C);
+  }
+\end{tikzpicture}

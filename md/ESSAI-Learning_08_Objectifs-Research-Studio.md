@@ -54,7 +54,7 @@ D’ici **janvier 2028**, rendre six modules consultables sur un hébergement lo
 | --- | --- | --- |
 | **OP1.2.1** · Préparer quatre modules supplémentaires selon les critères du pilote. | 1er au 26 novembre 2027 | Quatre dossiers avec accords, cours et TD corrigés autorisés, et au moins douze renvois documentés, trois par module. |
 | **OP1.2.2** · Effectuer une recherche par module sur l’hébergement local avec le service informatique. | 17 au 28 janvier 2028 | Six recherches réussies sur six. Pour chacune, consigner le module, la recherche et le passage retrouvé. |
-| **OP1.2.3** · Présenter à la direction et au service informatique un dossier d’hébergement : coût, sécurité et accords. | 5 au 16 avril 2027 | Le dossier daté et le compte rendu de sa présentation. |
+| **OP1.2.3** · Présenter à la direction et au service informatique un dossier d’hébergement : coût des options A et B, sécurité et accords. | 5 au 16 avril 2027 | Le dossier daté et le compte rendu de sa présentation ; la demande de financement à l’ASIA ou à l’Université de Carthage, selon le choix de la direction. |
 
 Les **quatre derniers modules**, de février à avril 2028, sont préparés par la relève : c’est son travail en autonomie (OT3.2). La couverture atteint ainsi dix modules avant juin 2028.
 

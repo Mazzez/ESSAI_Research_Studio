@@ -1,0 +1,36 @@
+\begin{tikzpicture}[font=\small,
+  ext/.style={draw, rounded corners=3pt, align=center, inner sep=4pt, text width=3.3cm, fill=white, execute at begin node={\hyphenpenalty=10000\relax}},
+  fp/.style={thick},
+  fc/.style={semithick, densely dashed},
+  lab/.style={font=\footnotesize\bfseries, fill=white, inner sep=1.2pt}]
+  \node[ellipse, minimum width=4.6cm, minimum height=1.7cm] (p) at (0,0) {};
+  \node[ext] (src) at ( 0.0, 4.5) {Sources de l'ESSAI\\{\footnotesize cours, TD, livres, PFE, articles}};
+  \node[ext] (dip) at ( 5.4, 3.2) {Diplômés (alumni)};
+  \node[ext] (ia)  at ( 6.0, 0.0) {IA de l'utilisateur\\{\footnotesize ChatGPT, Claude, Gemini}};
+  \node[ext] (bud) at ( 5.4,-3.2) {Budget du serveur\\{\footnotesize ASIA ou Université de Carthage}};
+  \node[ext] (pc)  at ( 2.1,-4.6) {PC de l'école};
+  \node[ext] (rel) at (-2.1,-4.6) {Équipe, puis relève};
+  \node[ext] (srv) at (-5.4,-3.2) {Serveur local de l'ESSAI};
+  \node[ext] (uti) at (-6.0, 0.0) {Élève ou enseignant};
+  \node[ext] (loi) at (-5.4, 3.2) {Lois, droit d'auteur et charte de l'UVT};
+  % fonctions principales : chacune relie deux éléments en traversant le produit
+  \draw[fp] ([yshift=-1.5mm]uti.east) -- ([yshift=-1.5mm]ia.west) node[lab, pos=0.86, above=1pt] {FP1};
+  \draw[fp] (uti.north east) to[out=15,in=-160] (-0.6,0.35) to[out=95,in=-90] (src.south west);
+  \draw[fp] ([yshift=1.5mm]uti.east) to[out=0,in=-170] (0.4,0.2) to[out=10,in=-130] (dip.south west);
+  \draw[fp] (rel.north) to[out=80,in=-95] (0,0) to[out=85,in=-90] (src.south);
+  % fonctions contraintes : le produit et un seul élément
+  \draw[fc] (p.-165) -- ([yshift=-3.5mm]uti.east) node[lab, midway, below=2pt] {FC2, FC6};
+  \draw[fc] (p.-15) -- ([yshift=-3.5mm]ia.west) node[lab, midway, below=2pt] {FC4};
+  \draw[fc] (p.150) -- (loi.south east) node[lab, pos=0.55] {FC3};
+  \draw[fc] (p.-150) -- (srv.north east) node[lab, pos=0.55] {FC1, FC8};
+  \draw[fc] (p.-118) -- (rel.north east) node[lab, pos=0.5, left=1pt] {FC7};
+  \draw[fc] (p.-62) -- (pc.north) node[lab, pos=0.5] {FC9};
+  \draw[fc] (p.-30) -- (bud.north west) node[lab, pos=0.55] {FC5};
+  % le produit, par-dessus les traits
+  \node[draw, very thick, ellipse, fill=white, minimum width=4.6cm, minimum height=1.7cm, font=\bfseries, align=center] at (p) {ESSAI\\Research Studio};
+  \node[lab, anchor=east] at (-1.8, 3.05) {FP2 à FP4};
+  \node[lab] at (0.45, 2.45) {FP6};
+  \node[lab] at (3.55, 1.65) {FP5};
+  \node[lab] at (-2.25,-3.0) {FP6};
+  \node[font=\footnotesize, align=center] at (0,-6.0) {Trait plein : fonction principale (FP), qui relie deux éléments en traversant le produit.\\ Trait pointillé : fonction contrainte (FC), que le produit doit respecter.};
+\end{tikzpicture}

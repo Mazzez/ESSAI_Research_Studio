@@ -1,0 +1,10 @@
+\begin{tikzpicture}[font=\small,
+  box/.style={draw, rounded corners=3pt, align=center, inner sep=5pt, text width=5.4cm, execute at begin node={\hyphenpenalty=10000\relax}}]
+  \node[box] (u) at (-4.3,0) {{\bfseries À qui rend-il service ?}\\[2pt] Aux élèves (1A, 2A, 3A) et aux enseignants de l'ESSAI};
+  \node[box] (m) at (4.3,0) {{\bfseries Sur quoi agit-il ?}\\[2pt] Sur les questions posées à l'IA et sur les sources de l'ESSAI};
+  \node[draw, very thick, ellipse, minimum width=5.2cm, minimum height=1.3cm, font=\bfseries] (p) at (0,-2.5) {ESSAI Research Studio};
+  \node[box, text width=13.4cm] (b) at (0,-4.8) {{\bfseries Dans quel but ?}\\[2pt] Poser la bonne question à l'IA de son choix, puis vérifier la réponse dans la bonne source, sans faire sortir les documents de l'école};
+  \draw[thick] (u.south) to[out=-90,in=180] (p.west);
+  \draw[thick] (m.south) to[out=-90,in=0] (p.east);
+  \draw[thick,-{Stealth[length=2.6mm]}] (p.south) -- (b.north);
+\end{tikzpicture}

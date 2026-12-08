@@ -25,28 +25,31 @@ Le projet suit la méthode type du chapitre 3 du cours. Chaque étape a donné u
 | 09 | Choix de la stratégie |
 | 10 | Plans et budget |
 
-Le rapport final reprend ces huit documents. Chaque document existe en .md, qui fait référence, en PDF couleur et en version LaTeX noir et blanc ; le 06 n'a pas de version LaTeX, et le 08 et le 09 n'ont pas de PDF couleur.
+Le rapport final reprend ces huit documents. Chaque document existe en .md, qui fait référence, en PDF couleur et en version LaTeX noir et blanc ; le 08 et le 09 n'ont pas de PDF couleur.
 
-## État au 6 décembre 2026
+Deux documents décrivent ensuite l'outil lui-même : le **cahier des charges fonctionnel** de Research Studio (7 décembre 2026, mis à jour le 8 décembre), établi selon la démarche de la norme NF EN 16271, et sa **fiche technique** (8 décembre 2026), un résumé de trois pages suivi de quatre annexes techniques. Ils existent en .md et en version LaTeX ; la fiche technique a aussi un PDF couleur.
 
-Les documents 03 à 10 et le rapport sont dans leur version finale du 5 décembre 2026. La soutenance est prévue le lundi 7 décembre 2026.
+## État au 8 décembre 2026
+
+Le prototype a été présenté à la séance du 7 décembre 2026. Le 8 décembre 2026, les documents 03 à 10 ont été mis en cohérence avec le rapport, le cahier des charges fonctionnel et la fiche technique. La direction de l'ESSAI choisira l'option du serveur (A, proposée par l'équipe, ou B) et le financeur (l'ASIA, proposée par l'équipe, ou l'Université de Carthage), et Research Studio est présenté comme le complément de ChatGPT, Claude et Gemini. Les versions LaTeX ont pris la mise en page de la fiche technique.
 
 ## Contenu du dépôt
 
 | Chemin | Contenu |
 |---|---|
-| `md/` | Sources .md des documents 03 à 10 |
-| `PDF_couleur/` | PDF couleur des documents 03, 04, 05, 06, 07 et 10 |
-| `LaTeX/` | Versions LaTeX noir et blanc (.tex et .pdf) des documents 03, 04, 05, 07, 08, 09 et 10 |
+| `md/` | Sources .md des documents 03 à 10, du cahier des charges fonctionnel et de la fiche technique, avec leurs figures dans `md/figures/` |
+| `PDF_couleur/` | PDF couleur des documents 03, 04, 05, 06, 07 et 10, et de la fiche technique |
+| `LaTeX/` | Versions LaTeX noir et blanc (.tex et .pdf) des documents 03 à 10, du cahier des charges fonctionnel et de la fiche technique |
 | `Rapport/` | Rapport final en PDF, et ses sources LaTeX dans `Rapport_LaTeX/` |
-| `Outils-PDF/` | Scripts qui refont les PDF à partir des .md, avec leur LISEZ-MOI |
+| `Outils-PDF/` | Scripts qui refont les PDF et les versions LaTeX à partir des .md, avec leur LISEZ-MOI |
+| `prototype/` | Code du prototype de décembre 2026, sans aucun document |
 | `Discussions/08_Objectifs/` | Documents de travail sur les objectifs, des 24 et 28 novembre 2026 |
 | `Analyse_site_ESSAI/` | Analyse des actualités du site de l'ESSAI, du 28 septembre 2026 |
-| `Cahier_des_charges_Projet_Management_des_Organisations_ESSAI.pdf` | Cahier des charges du projet |
+| `Cahier_des_charges_Projet_Management_des_Organisations_ESSAI.pdf` | Cahier des charges du cours, qui propose les sujets du projet |
 
 ## Refaire un PDF
 
-Les commandes sont dans `Outils-PDF/LISEZ-MOI-outils.md`. Avant de changer le texte d'un .md, vérifier qu'avec l'ancien texte le script redonne exactement l'ancien PDF. Après chaque changement d'un .md, refaire son PDF couleur et sa version LaTeX.
+Les commandes sont dans `Outils-PDF/LISEZ-MOI-outils.md`. Avant de changer le texte d'un .md, vérifier qu'avec l'ancien texte le script redonne exactement l'ancien PDF. Après chaque changement d'un .md, refaire son PDF couleur et sa version LaTeX. Les versions LaTeX se compilent avec XeLaTeX, trois fois de suite.
 
 ## Un historique reconstruit
 

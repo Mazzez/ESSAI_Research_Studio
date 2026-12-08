@@ -14,7 +14,7 @@ La **concentration** proposée vise un public précis, les étudiants de toutes 
 
 Le nombre d’élèves change peu, mais l’outil peut grandir autrement : chaque promotion ajoute des cours et des PFE, et il devient plus utile chaque année. Plus tard, l’Université de Carthage pourrait reprendre le concept dans ses autres écoles, chacune avec son propre serveur local et ses propres données (Porter, 2.3).
 
-**Le positionnement face aux assistants d’IA.** Research Studio ne cherche pas à remplacer ChatGPT, Claude ou Gemini, que les étudiants utilisent déjà : ces assistants deviennent des compléments. L’outil prépare le prompt (la consigne donnée à l’IA) avec le contexte de l’ESSAI ; l’étudiant le pose à l’IA de son choix, puis vérifie la réponse dans les sources de l’école. Gemini Notebook reste un concurrent pour la vérification, mais il n’a ni les TD corrigés, ni les PFE, ni la bibliothèque de l’ESSAI.
+**Le positionnement face aux assistants d’IA.** Research Studio ne cherche pas à remplacer ChatGPT, Claude ou Gemini, que les étudiants utilisent déjà : il en est le complément. L’outil prépare le prompt (la consigne donnée à l’IA) avec le contexte de l’ESSAI ; l’étudiant le pose à l’IA de son choix, puis vérifie la réponse dans les sources de l’école. Gemini Notebook reste un concurrent pour la vérification, mais il n’a ni les TD corrigés, ni les PFE, ni la bibliothèque de l’ESSAI.
 
 > « Pour les étudiants et les enseignants de l’ESSAI qui utilisent déjà une IA, Research Studio est l’outil de l’école qui prépare la bonne question et montre où vérifier la réponse. Contrairement à un assistant général, il connaît les cours, les TD corrigés, les PFE et la bibliothèque de l’ESSAI, et il ne les fait jamais sortir de l’école. »
 

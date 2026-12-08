@@ -1,0 +1,40 @@
+{\tikzset{
+  pilN/.style={fill=black, text=white, rounded corners=4pt, font=\scriptsize\bfseries, inner xsep=4pt, inner ysep=1.6pt},
+  pilB/.style={draw=black, line width=0.6pt, fill=white, rounded corners=4pt, font=\scriptsize\bfseries,
+               inner xsep=4pt, inner ysep=1.6pt},
+  pilG/.style={fill=black!15, rounded corners=4pt, font=\scriptsize\bfseries, inner xsep=4pt, inner ysep=1.6pt}}
+\begin{tikzpicture}[
+  boite/.style={draw=black, line width=0.8pt, rounded corners=4pt, fill=white,
+                minimum width=4.5cm, minimum height=1.3cm},
+  lien/.style={line width=0.9pt, draw=black!45}]
+  \node[circle, fill=black, text=white, minimum size=3.2cm, align=center, inner sep=0pt] (C) at (0,0)
+    {{\bfseries Research}\\{\bfseries Studio}\\[0.8mm]{\footnotesize diagnostic interne}};
+  \draw[lien] (C) -- (0.00,2.85);
+  \node[boite] (B0) at (0.00,2.85) {};
+  \node[font=\footnotesize\bfseries] at ([yshift=3mm]B0.center) {Administrative};
+  \node[pilN] at ([yshift=-3.2mm]B0.center) {Fragile};
+  \draw[lien] (C) -- (4.81,1.78);
+  \node[boite] (B1) at (4.81,1.78) {};
+  \node[font=\footnotesize\bfseries] at ([yshift=3mm]B1.center) {Financière et comptable};
+  \node[pilN] at ([yshift=-3.2mm]B1.center) {Fragile};
+  \draw[lien] (C) -- (6.00,-0.63);
+  \node[boite] (B2) at (6.00,-0.63) {};
+  \node[font=\footnotesize\bfseries] at ([yshift=3mm]B2.center) {Ressources humaines};
+  \node[pilN] at ([yshift=-3.2mm]B2.center) {Fragile};
+  \draw[lien] (C) -- (2.67,-2.57);
+  \node[boite] (B3) at (2.67,-2.57) {};
+  \node[font=\footnotesize\bfseries] at ([yshift=3mm]B3.center) {Technique};
+  \node[pilG] at ([yshift=-3.2mm]B3.center) {Solide};
+  \draw[lien] (C) -- (-2.67,-2.57);
+  \node[boite] (B4) at (-2.67,-2.57) {};
+  \node[font=\footnotesize\bfseries] at ([yshift=3mm]B4.center) {Commerciale et marketing};
+  \node[pilB] at ([yshift=-3.2mm]B4.center) {Moyenne};
+  \draw[lien] (C) -- (-6.00,-0.63);
+  \node[boite] (B5) at (-6.00,-0.63) {};
+  \node[font=\footnotesize\bfseries] at ([yshift=3mm]B5.center) {Logistique};
+  \node[pilB] at ([yshift=-3.2mm]B5.center) {Moyenne};
+  \draw[lien] (C) -- (-4.81,1.78);
+  \node[boite] (B6) at (-4.81,1.78) {};
+  \node[font=\footnotesize\bfseries] at ([yshift=3mm]B6.center) {R\&D};
+  \node[pilB] at ([yshift=-3.2mm]B6.center) {Moyenne};
+\end{tikzpicture}}

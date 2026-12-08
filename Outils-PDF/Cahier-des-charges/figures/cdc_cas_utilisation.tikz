@@ -1,0 +1,46 @@
+\begin{tikzpicture}[font=\footnotesize,
+  uc/.style={draw, ellipse, align=center, minimum width=3.75cm, minimum height=0.9cm, inner sep=1pt, fill=white},
+  assoc/.style={semithick},
+  dep/.style={densely dashed, -{Stealth[length=2mm]}},
+  gen/.style={semithick, -{Triangle[open, length=2.6mm, width=2.6mm]}},
+  actor/.pic={
+    \draw[semithick] (0,0.42) circle (0.14);
+    \draw[semithick] (0,0.28) -- (0,-0.12);
+    \draw[semithick] (-0.25,0.14) -- (0.25,0.14);
+    \draw[semithick] (0,-0.12) -- (-0.2,-0.45);
+    \draw[semithick] (0,-0.12) -- (0.2,-0.45);}]
+  % le système
+  \draw[semithick] (-4.15,-4.75) rectangle (5.85,4.55);
+  \node[font=\footnotesize\bfseries, anchor=north west] at (-4.1,4.5) {ESSAI Research Studio};
+  % cas des utilisateurs
+  \node[uc] (uc1) at (-1.95, 3.45) {UC1 · Se connecter\\et donner ses accords};
+  \node[uc] (uc2) at (-1.95, 2.1) {UC2 · Préparer\\un prompt};
+  \node[uc] (uc3) at (-1.95, 0.75) {UC3 · Vérifier\\dans la source};
+  \node[uc] (uc4) at (-1.95,-0.6) {UC4 · Obtenir une\\réponse en local};
+  \node[uc] (uc5) at (-1.95,-2.0) {UC5 · Explorer\\le graphe\\et les parcours};
+  \node[uc] (uc7) at (-1.95,-3.6) {UC7 · Explorer\\un article et faire\\une recherche};
+  % autres cas
+  \node[uc] (uc6) at (3.2, 3.45) {UC6 · Obtenir le contact\\d'un diplômé expert};
+  \node[uc] (uc11) at (3.2, 0.75) {UC11 · Rechercher\\les passages};
+  \node[uc] (uc8) at (3.2,-1.3) {UC8 · Ajouter ou mettre\\à jour un module};
+  \node[uc] (uc9) at (3.2,-2.55) {UC9 · Tester\\une version};
+  \node[uc] (uc10) at (3.2,-3.8) {UC10 · Gérer les comptes\\et les sauvegardes};
+  % acteurs de gauche
+  \pic at (-7.3, 1.35) {actor}; \node[align=center] at (-7.3, 0.65) {Élève};
+  \pic at (-7.3,-1.75) {actor}; \node[align=center] at (-7.3,-2.45) {Enseignant};
+  \pic at (-5.55, 0.0) {actor}; \node[align=center, anchor=north] at (-5.55,-0.55) {Utilisateur\\de l'ESSAI};
+  \draw[gen] (-7.0, 1.2) -- (-5.85, 0.25);
+  \draw[gen] (-7.0,-1.6) -- (-5.85,-0.2);
+  \foreach \u in {uc1,uc2,uc3,uc4,uc5} \draw[assoc] (-5.25,0.12) -- (\u.west);
+  \draw[assoc] (-7.0,-1.85) -- (uc7.west);
+  % acteurs de droite
+  \pic at (7.7,-1.75) {actor}; \node[align=center] at (7.7,-2.55) {Équipe,\\puis relève};
+  \pic at (7.7,-3.75) {actor}; \node[align=center] at (7.7,-4.5) {Administrateur};
+  \draw[assoc] (7.4,-1.65) -- (uc8.east);
+  \draw[assoc] (7.4,-1.75) -- (uc9.east);
+  \draw[assoc] (7.4,-3.65) -- (uc10.east);
+  % relations entre cas
+  \draw[dep] (uc2.east) -- node[above, sloped, font=\scriptsize] {«include»} (uc11.north west);
+  \draw[dep] (uc4.east) -- node[below, sloped, font=\scriptsize] {«include»} (uc11.south west);
+  \draw[dep] (uc6.west) -- node[above, sloped, font=\scriptsize] {«extend»} (uc2.north east);
+\end{tikzpicture}
